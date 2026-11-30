@@ -89,7 +89,7 @@ function ContractorWebsitesPage() {
         </div>
       </section>
 
-      <CTA title="Need a site for the trade?" sub="Call 754-233-4037. A South Florida studio, since 2014."/>
+      <CTA/>
     </PageShell>
   );
 }

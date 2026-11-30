@@ -104,7 +104,7 @@ function WebDesignPage() {
         </div>
       </section>
 
-      <CTA title="Need a site in Fort Lauderdale?" sub="Call 754-233-4037 or send a note. A studio in Lauderhill, since 2014."/>
+      <CTA/>
     </PageShell>
   );
 }

@@ -11,7 +11,13 @@ function ContactForm() {
   const [submitted, setSubmitted] = React.useState(false);
   const [sending, setSending] = React.useState(false);
   const [error, setError] = React.useState("");
-  const [fields, setFields] = React.useState({ name: "", company: "", email: "", phone: "", service: "", message: "" });
+  const [fields, setFields] = React.useState(() => {
+    let service = "";
+    try {
+      if (new URLSearchParams(window.location.search).get("interest") === "consultation") service = "Consultation";
+    } catch (e) {}
+    return { name: "", company: "", email: "", phone: "", service, message: "" };
+  });
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -85,6 +91,7 @@ function ContactForm() {
                 <span>My project needs help with…</span>
                 <select required value={fields.service} onChange={e => setFields({...fields, service: e.target.value})}>
                   <option value="" disabled>Pick one</option>
+                  <option>Consultation</option>
                   <option>Web Design</option>
                   <option>Web Development</option>
                   <option>Local Search / SEO</option>

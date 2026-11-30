@@ -24,13 +24,12 @@ function Hero() {
         <div>
           <p className="re-hero-kicker">Est. 2014 · Fort Lauderdale · Rated 5.0 on Google</p>
           <h1 className="re-hero-title">
-            Websites that <span className="re-hit">work.</span>
-            <span className="gold">Built for South Florida.</span>
+            AI and business solutions that <span className="re-hit">grow</span> your company.
           </h1>
-          <p className="re-hero-sub">A web studio with twelve years in the work. WordPress, custom sites, marketing.</p>
+          <p className="re-hero-sub">AI automation, growth strategy, and fractional CMO/CTO leadership for South Florida businesses, plus the websites to back it up. Est. 2014.</p>
           <div className="re-hero-ctas">
-            <a href="/work" className="btn btn-ink">See Our Work <span aria-hidden="true">→</span></a>
-            <a href="/contact" className="re-text-link">Book a free 30-min call</a>
+            <a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a>
+            <a href="/work" className="btn btn-ink">See Our Work</a>
           </div>
           <a href="tel:+17542334037" className="re-hero-phone">754-233-4037</a>
         </div>
@@ -74,7 +73,7 @@ function Studio() {
             </div>
           </div>
           <div className="re-studio-ctas">
-            <a href="/contact" className="btn btn-gold">Book a conversation</a>
+            <a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a>
             <a href="tel:+17542334037" className="btn btn-ghost">754-233-4037</a>
           </div>
         </div>
@@ -119,16 +118,17 @@ function LineIcon({ children }) {
 
 function Pillars() {
   const pillars = [
-    { href: "/web-design", t: "Web Design", d: "WordPress and custom sites from the Lauderhill studio, since 2014. Designed, built, then looked after.", icon: <LineIcon><rect x="5" y="6" width="22" height="15" rx="1"/><path d="M12 26h8M16 21v5M11 13l2.5 2.5L11 18M17 16h5"/></LineIcon> },
+    { href: "/consulting#ai-consulting", t: "AI Consulting & Automations", d: "Practical AI for a small business. Workflow automation, assistants, lead follow-up, and connecting the tools you already use.", icon: <LineIcon><circle cx="8" cy="16" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="24" cy="16" r="2"/><circle cx="16" cy="24" r="2"/><path d="M10 16h4M16 10v4M20 16h-4M16 20v-4"/></LineIcon> },
     { href: "/consulting", t: "Fractional CMO/CTO", d: "Part-time marketing and technical leadership. Strategy, search, ads oversight, the stack, vendors, and a roadmap.", icon: <LineIcon><circle cx="12" cy="11" r="3"/><circle cx="21" cy="12" r="2.3"/><path d="M6 25c.9-3.4 3-5.2 6-5.2s5.1 1.8 6 5.2M18.5 25c.5-2.2 1.8-3.4 3.8-3.4 1.5 0 2.6.6 3.3 2"/></LineIcon> },
-    { href: "/consulting#ai-consulting", t: "AI Consulting", d: "Practical AI for a small business. Workflow automation, assistants, lead follow-up, and connecting the tools you already use.", icon: <LineIcon><circle cx="8" cy="16" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="24" cy="16" r="2"/><circle cx="16" cy="24" r="2"/><path d="M10 16h4M16 10v4M20 16h-4M16 20v-4"/></LineIcon> },
+    { href: "/service?s=marketing", t: "Marketing & Growth Strategy", d: "Local SEO, search, and paid ads oversight when that is the right spend. The pages and the follow-up that match the offer.", icon: <LineIcon><circle cx="14" cy="14" r="6"/><path d="M18.5 18.5L25 25M14 11v3M14 17h.01"/></LineIcon> },
+    { href: "/web-design", t: "Web Design & Development", d: "WordPress and custom sites from the Lauderhill studio, since 2014. Designed, built, then looked after.", icon: <LineIcon><rect x="5" y="6" width="22" height="15" rx="1"/><path d="M12 26h8M16 21v5M11 13l2.5 2.5L11 18M17 16h5"/></LineIcon> },
   ];
   return (
     <section className="re-band" id="consulting" aria-labelledby="pillars-title">
       <div className="re-band-head">
         <div>
           <p className="re-band-k">What we do</p>
-          <h2 id="pillars-title" className="re-band-title">Three ways to hire the studio.</h2>
+          <h2 id="pillars-title" className="re-band-title">Four ways to hire the studio.</h2>
           <p className="re-band-lede">Consulting is Roy Bachar — Director of Marketing and Web at a business lending company, and the person who has run this practice since 2014. <a href="/consulting">Read the consulting page</a>.</p>
         </div>
         <a href="/services" className="re-band-more">All services</a>
@@ -205,7 +205,7 @@ function HomePage() {
   React.useEffect(() => {
     applyPageSeo({
       title: "Web Design in Fort Lauderdale, FL | Royal Eagle",
-      description: "Websites that work. Built for South Florida. A Fort Lauderdale studio, since 2014. WordPress, custom sites, marketing. Rated 5.0 on Google. 754-233-4037.",
+      description: "AI automation, growth strategy, and fractional leadership for South Florida businesses, plus the websites to back it up. Est. 2014. Rated 5.0 on Google.",
       canonical: "/",
       keywords: "web design fort lauderdale, wordpress fort lauderdale, royal eagle",
       breadcrumbs: [{ name: "Home" }]

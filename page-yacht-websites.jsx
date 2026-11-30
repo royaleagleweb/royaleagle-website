@@ -82,7 +82,7 @@ function YachtWebsitesPage() {
         </div>
       </section>
 
-      <CTA title="Need a marine site from a studio?" sub="Call 754-233-4037. Fort Lauderdale area, since 2014."/>
+      <CTA/>
     </PageShell>
   );
 }

@@ -105,7 +105,7 @@ function Nav({ active }) {
               </div>
             ))}
           </div>
-          <a href="/contact" className="site-nav-cta">Book a Call <span aria-hidden="true">→</span></a>
+          <a href="/contact?interest=consultation" className="site-nav-cta">Schedule a Consultation</a>
           <button
             type="button"
             className={`nav-burger ${open ? "is-open" : ""}`}
@@ -121,7 +121,7 @@ function Nav({ active }) {
         {NAV_LINKS.flatMap(l => l.children ? l.children : [{ t: l.t, h: l.h }]).map(l => (
           <a key={l.t} href={l.h} onClick={() => setOpen(false)}>{l.t}</a>
         ))}
-        <a href="/contact" className="nav-drawer-call" onClick={() => setOpen(false)}>Book a Call</a>
+        <a href="/contact?interest=consultation" className="nav-drawer-call" onClick={() => setOpen(false)}>Schedule a Consultation</a>
         <a href="tel:+17542334037" className="nav-drawer-phone" onClick={() => setOpen(false)}>Call 754-233-4037</a>
       </div>
     </>
@@ -190,7 +190,7 @@ function Footer() {
   );
 }
 
-function PageHero({ kicker, title, sub, eyebrow }) {
+function PageHero({ kicker, title, sub, eyebrow, actions }) {
   return (
     <section className="page-hero">
       <div className="hero-bg">
@@ -202,12 +202,13 @@ function PageHero({ kicker, title, sub, eyebrow }) {
         <div className="kicker"><span className="kicker-dot"></span>{kicker}</div>
         <h1 className="page-hero-title" dangerouslySetInnerHTML={{ __html: title }}></h1>
         <p className="page-hero-sub">{sub}</p>
+        {actions}
       </div>
     </section>
   );
 }
 
-function CTA({ title = "Book a conversation.", sub = "A Fort Lauderdale studio, since 2014. Call 754-233-4037 or send a note.", primary = "Book a conversation" } = {}) {
+function CTA({ title = "Ready to grow? Let's talk.", sub = "Tell us what you need. The first conversation is free.", primary = "Schedule a Consultation" } = {}) {
   return (
     <section className="section cta">
       <div className="cta-card">
@@ -216,8 +217,8 @@ function CTA({ title = "Book a conversation.", sub = "A Fort Lauderdale studio, 
         <h2 className="cta-title" dangerouslySetInnerHTML={{ __html: title }}></h2>
         <p className="cta-sub">{sub}</p>
         <div style={{ display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'wrap', position: 'relative', zIndex: 2 }}>
-          <a href="/contact" className="btn btn-gold">{primary}</a>
-          <a href="tel:+17542334037" className="btn btn-ghost">Call the studio</a>
+          <a href="/contact?interest=consultation" className="btn btn-gold">{primary}</a>
+          <a href="tel:+17542334037" className="btn btn-ghost">754-233-4037</a>
         </div>
       </div>
     </section>

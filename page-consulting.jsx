@@ -50,6 +50,7 @@ function ConsultingPage() {
         kicker="Consulting"
         title='Fractional CMO, CTO,<br/><span class="gradient-text">and practical AI.</span>'
         sub={<>A Fort Lauderdale studio, since 2014. Book a free consultation. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. <a href="/services">Services</a> · <a href="/web-design">Web design</a> · <a href="/work">Work</a> · <a href="/contact">Contact</a></>}
+        actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
 
       <section className="section">
@@ -142,11 +143,7 @@ function ConsultingPage() {
         </div>
       </section>
 
-      <CTA
-        title="Book a free consultation."
-        sub="Call 754-233-4037 or send a note. A Fort Lauderdale studio, since 2014. Rated 5.0 on Google."
-        primary="Book a free consultation"
-      />
+      <CTA title="Ready to grow? Let's talk." sub="Tell us which seat you need. The first conversation is free. Rated 5.0 on Google."/>
     </PageShell>
   );
 }
