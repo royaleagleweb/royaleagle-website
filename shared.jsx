@@ -36,15 +36,23 @@ const EagleCrest = ({ size = 280, glow = false }) => (
 );
 
 const EagleMark = () => (
-  <svg viewBox="0 0 40 40" width="32" height="32">
-    <g fill="var(--gold)">
+  <svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true">
+    <g fill="#0A5CFF">
       <path d="M20 6 L17 11 L22 12 L20 16 L25 17 L20 22 L26 21 L24 26 L20 25 L16 26 L14 21 L20 22 L15 17 L20 16 L18 12 L23 11 Z" transform="scale(1.2) translate(-3 -2)"/>
     </g>
   </svg>
 );
 
+function BrandLockup() {
+  return (
+    <span className="brand-lockup">
+      <span className="brand-name">Royal Eagle Web</span>
+      <span className="brand-sub">Design Studio</span>
+    </span>
+  );
+}
+
 const NAV_LINKS = [
-  { t: "Work", h: "/work", keys: ["work", "case-studies", "portfolio"] },
   {
     t: "Services",
     h: "/services",
@@ -58,7 +66,9 @@ const NAV_LINKS = [
       { t: "Yacht websites", h: "/yacht-websites" },
     ],
   },
-  { t: "Studio", h: "/about", keys: ["about", "our-story", "team"] },
+  { t: "Work", h: "/work", keys: ["work", "case-studies", "portfolio"] },
+  { t: "About", h: "/about", keys: ["about", "our-story", "team"] },
+  { t: "Process", h: "/#process", keys: ["process"] },
   { t: "Contact", h: "/contact", keys: ["contact"] },
 ];
 
@@ -79,7 +89,7 @@ function Nav({ active }) {
         <div className="site-nav-inner">
           <a href="/" className="brand">
             <EagleMark/>
-            <span className="brand-lockup">Royal Eagle</span>
+            <BrandLockup/>
           </a>
           <div className="site-nav-links">
             {NAV_LINKS.map(l => (
@@ -95,7 +105,7 @@ function Nav({ active }) {
               </div>
             ))}
           </div>
-          <a href="/contact" className="site-nav-cta">Book a conversation</a>
+          <a href="/contact" className="site-nav-cta">Book a Call <span aria-hidden="true">→</span></a>
           <button
             type="button"
             className={`nav-burger ${open ? "is-open" : ""}`}
@@ -111,7 +121,7 @@ function Nav({ active }) {
         {NAV_LINKS.flatMap(l => l.children ? l.children : [{ t: l.t, h: l.h }]).map(l => (
           <a key={l.t} href={l.h} onClick={() => setOpen(false)}>{l.t}</a>
         ))}
-        <a href="/contact" className="nav-drawer-call" onClick={() => setOpen(false)}>Book a conversation</a>
+        <a href="/contact" className="nav-drawer-call" onClick={() => setOpen(false)}>Book a Call</a>
         <a href="tel:+17542334037" className="nav-drawer-phone" onClick={() => setOpen(false)}>Call 754-233-4037</a>
       </div>
     </>
@@ -149,7 +159,7 @@ function Footer() {
         <div className="site-foot-brand">
           <a href="/" className="brand">
             <EagleMark/>
-            <span className="brand-lockup">Royal Eagle</span>
+            <BrandLockup/>
           </a>
           <p>A Fort Lauderdale studio, since 2014. Rated 5.0 on Google.</p>
           <address>

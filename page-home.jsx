@@ -1,20 +1,40 @@
+function HeroCollage() {
+  const shots = CASE_STUDIES.slice(0, 3);
+  return (
+    <div className="re-collage">
+      <a className="re-frame re-frame-desk" href={shots[0].url} target="_blank" rel="noopener">
+        <div className="re-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        <img src={shots[0].shot} alt={`${shots[0].brand} live website`}/>
+      </a>
+      <a className="re-frame re-frame-phone" href={shots[1].url} target="_blank" rel="noopener">
+        <img src={shots[1].shot} alt={`${shots[1].brand} live website`}/>
+      </a>
+      <a className="re-frame re-frame-side" href={shots[2].url} target="_blank" rel="noopener">
+        <div className="re-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        <img src={shots[2].shot} alt={`${shots[2].brand} live website`}/>
+      </a>
+    </div>
+  );
+}
+
 function Hero() {
   return (
     <section className="re-hero">
       <div className="re-hero-inner">
         <div>
-          <p className="re-hero-kicker">Est. 2014 · Fort Lauderdale</p>
+          <p className="re-hero-kicker">Est. 2014 · Fort Lauderdale · Rated 5.0 on Google</p>
           <h1 className="re-hero-title">
-            Websites that work.
+            Websites that <span className="re-hit">work.</span>
             <span className="gold">Built for South Florida.</span>
           </h1>
           <p className="re-hero-sub">A web studio with twelve years in the work. WordPress, custom sites, marketing.</p>
           <div className="re-hero-ctas">
-            <a href="/contact" className="btn btn-gold">Book a conversation</a>
-            <a href="/work" className="btn btn-ghost">Selected work</a>
+            <a href="/work" className="btn btn-ink">See Our Work <span aria-hidden="true">→</span></a>
+            <a href="/contact" className="re-text-link">Book a free 30-min call</a>
           </div>
           <a href="tel:+17542334037" className="re-hero-phone">754-233-4037</a>
         </div>
+        <HeroCollage/>
       </div>
     </section>
   );
@@ -89,35 +109,40 @@ function Credibility() {
   );
 }
 
+function LineIcon({ children }) {
+  return (
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="#111" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {children}
+    </svg>
+  );
+}
+
 function Pillars() {
   const pillars = [
-    { href: "/web-design", n: "01", t: "Web Design & Development", d: "WordPress and custom sites from the Lauderhill studio, since 2014. Designed, built, then looked after." },
-    { href: "/consulting", n: "02", t: "Fractional CMO / CTO Consulting", d: "Part-time marketing and technical leadership. Strategy, search, ads oversight, the stack, vendors, and a roadmap." },
-    { href: "/consulting#ai-consulting", n: "03", t: "AI Consulting & Automations", d: "Practical AI for a small business. Workflow automation, assistants, lead follow-up, and connecting the tools you already use." },
+    { href: "/web-design", t: "Web Design", d: "WordPress and custom sites from the Lauderhill studio, since 2014. Designed, built, then looked after.", icon: <LineIcon><rect x="5" y="6" width="22" height="15" rx="1"/><path d="M12 26h8M16 21v5M11 13l2.5 2.5L11 18M17 16h5"/></LineIcon> },
+    { href: "/consulting", t: "Fractional CMO/CTO", d: "Part-time marketing and technical leadership. Strategy, search, ads oversight, the stack, vendors, and a roadmap.", icon: <LineIcon><circle cx="12" cy="11" r="3"/><circle cx="21" cy="12" r="2.3"/><path d="M6 25c.9-3.4 3-5.2 6-5.2s5.1 1.8 6 5.2M18.5 25c.5-2.2 1.8-3.4 3.8-3.4 1.5 0 2.6.6 3.3 2"/></LineIcon> },
+    { href: "/consulting#ai-consulting", t: "AI Consulting", d: "Practical AI for a small business. Workflow automation, assistants, lead follow-up, and connecting the tools you already use.", icon: <LineIcon><circle cx="8" cy="16" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="24" cy="16" r="2"/><circle cx="16" cy="24" r="2"/><path d="M10 16h4M16 10v4M20 16h-4M16 20v-4"/></LineIcon> },
   ];
   return (
     <section className="re-band" id="consulting" aria-labelledby="pillars-title">
       <div className="re-band-head">
         <div>
-          <p className="re-band-k">Services</p>
+          <p className="re-band-k">What we do</p>
           <h2 id="pillars-title" className="re-band-title">Three ways to hire the studio.</h2>
           <p className="re-band-lede">Consulting is Roy Bachar — Director of Marketing and Web at a business lending company, and the person who has run this practice since 2014. <a href="/consulting">Read the consulting page</a>.</p>
         </div>
         <a href="/services" className="re-band-more">All services</a>
       </div>
-      <ol className="re-svc-list">
+      <div className="re-do">
         {pillars.map(p => (
-          <li key={p.t}>
-            <a href={p.href}>
-              <span>{p.n}</span>
-              <div>
-                <h3>{p.t}</h3>
-                <p>{p.d}</p>
-              </div>
-            </a>
-          </li>
+          <a key={p.t} href={p.href} className="re-do-col">
+            <span className="re-do-ico" aria-hidden="true">{p.icon}</span>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+            <span className="re-do-more">Learn more →</span>
+          </a>
         ))}
-      </ol>
+      </div>
     </section>
   );
 }
@@ -130,7 +155,7 @@ function Process() {
     { n: "04", t: "After it ships", d: "We stay reachable. The site, the vendors, and the next decision still have a person on the line." },
   ];
   return (
-    <section className="re-band re-process" aria-labelledby="process-title">
+    <section className="re-band re-process" id="process" aria-labelledby="process-title">
       <p className="re-band-k">How we work</p>
       <h2 id="process-title" className="re-band-title">Four steps. No theater.</h2>
       <ol className="re-steps">
