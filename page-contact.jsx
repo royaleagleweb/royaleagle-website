@@ -94,6 +94,9 @@ function ContactForm() {
                   <option>Email Marketing</option>
                   <option>Hosting & Maintenance</option>
                   <option>Automation Strategy</option>
+                  <option>Fractional CMO</option>
+                  <option>Fractional CTO</option>
+                  <option>AI consulting</option>
                   <option>Other</option>
                 </select>
               </label>

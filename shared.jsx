@@ -4,7 +4,7 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "palette": "atelier"
 }/*EDITMODE-END*/;
 
-const ATELIER = { bg: "#0B0C0F", bg2: "#111318", surface: "#16181E", ink: "#F4F1EA", inkDim: "#A39E91", gold: "#C4A35A", goldHi: "#D0B36A", accent: "#C4A35A", line: "rgba(196,163,90,0.16)" };
+const ATELIER = { bg: "#F6F7FB", bg2: "#FFFFFF", surface: "#FFFFFF", ink: "#10131A", inkDim: "#5C6578", gold: "#C8962E", goldHi: "#E0B15A", accent: "#4F46E5", line: "rgba(16,19,26,0.08)" };
 
 const PALETTES = {
   atelier: ATELIER,
@@ -17,7 +17,7 @@ const PALETTES = {
 function applyPalette(p, name) {
   const r = document.documentElement;
   if (name) r.setAttribute('data-pal', name);
-  Object.entries({ '--bg': p.bg, '--bg2': p.bg2, '--surface': p.surface, '--ink': p.ink, '--ink-dim': p.inkDim, '--gold': p.gold, '--gold-hi': p.goldHi, '--accent': p.accent, '--line': p.line }).forEach(([k, v]) => r.style.setProperty(k, v));
+  Object.entries({ '--bg': p.bg, '--bg2': p.bg2, '--surface': p.surface, '--ink': p.ink, '--ink-dim': p.inkDim, '--gold': p.gold, '--gold-hi': p.goldHi, '--accent': p.accent, '--accent-hi': '#7C3AED', '--line': p.line }).forEach(([k, v]) => r.style.setProperty(k, v));
 }
 
 const EagleCrest = ({ size = 280, glow = false }) => (
@@ -48,9 +48,10 @@ const NAV_LINKS = [
   {
     t: "Services",
     h: "/services",
-    keys: ["services", "service", "web-design", "wordpress", "contractor-websites", "yacht-websites"],
+    keys: ["services", "service", "consulting", "web-design", "wordpress", "contractor-websites", "yacht-websites"],
     children: [
       { t: "All services", h: "/services" },
+      { t: "Consulting", h: "/consulting" },
       { t: "Web design", h: "/web-design" },
       { t: "WordPress", h: "/wordpress" },
       { t: "Contractor websites", h: "/contractor-websites" },
@@ -137,6 +138,7 @@ function Footer() {
       </div>
       <div className="site-foot-legal">
         <span>© 2026 Royal Eagle · Mon–Fri 9–6 ET</span>
+        <a href="/consulting">Consulting</a>
         <a href="/legal?s=privacy">Privacy</a>
         <a href="/legal?s=terms">Terms</a>
         <a href="/sitemap">Sitemap</a>
@@ -162,7 +164,7 @@ function PageHero({ kicker, title, sub, eyebrow }) {
   );
 }
 
-function CTA({ title = "Book a conversation.", sub = "A Fort Lauderdale studio, since 2014. Call 754-233-4037 or send a note." } = {}) {
+function CTA({ title = "Book a conversation.", sub = "A Fort Lauderdale studio, since 2014. Call 754-233-4037 or send a note.", primary = "Book a conversation" } = {}) {
   return (
     <section className="section cta">
       <div className="cta-card">
@@ -171,7 +173,7 @@ function CTA({ title = "Book a conversation.", sub = "A Fort Lauderdale studio, 
         <h2 className="cta-title" dangerouslySetInnerHTML={{ __html: title }}></h2>
         <p className="cta-sub">{sub}</p>
         <div style={{ display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'wrap', position: 'relative', zIndex: 2 }}>
-          <a href="/contact" className="btn btn-gold">Book a conversation</a>
+          <a href="/contact" className="btn btn-gold">{primary}</a>
           <a href="tel:+17542334037" className="btn btn-ghost">Call the studio</a>
         </div>
       </div>

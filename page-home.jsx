@@ -86,6 +86,32 @@ function Studio() {
   );
 }
 
+function ConsultingOffer() {
+  const offers = [
+    { href: "/consulting#fractional-cmo", t: "Fractional CMO", d: "Marketing strategy, SEO, ads oversight, funnels, analytics, and the team or vendors who run them." },
+    { href: "/consulting#fractional-cto", t: "Fractional CTO", d: "Stack decisions, hosting, vendor and developer oversight, security basics, and a roadmap." },
+    { href: "/consulting#ai-consulting", t: "AI consulting", d: "Practical AI for a small business. Workflow automation, assistants, lead follow-up, and connecting the tools you already use." },
+  ];
+  return (
+    <section className="re-consult" id="consulting" aria-label="Consulting">
+      <p className="re-studio-kicker">Consulting</p>
+      <h2 className="re-studio-title">Fractional CMO, CTO, and AI.</h2>
+      <div className="kw-copy">
+        <p>A new offer from the same studio. Roy Bachar — Director of Marketing and Web at a business lending company, and the person who has run this practice since 2014. <a href="/consulting">Read the consulting page</a>.</p>
+      </div>
+      <div className="kw-feature-grid">
+        {offers.map(o => (
+          <a key={o.href} href={o.href} className="kw-feature">
+            <h3>{o.t}</h3>
+            <p>{o.d}</p>
+            <span>Consulting →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function SEOBlock() {
   return (
     <section className="seo-block" aria-label="Service areas and details">
@@ -103,6 +129,7 @@ function SEOBlock() {
           <h2>What we actually ship</h2>
           <p>Based in Lauderhill. Working across Broward, Miami-Dade, and Palm Beach — without a city-page mill.</p>
           <ul>
+            <li><a href="/consulting">Fractional CMO, CTO, and AI consulting</a></li>
             <li><a href="/wordpress">WordPress web design</a></li>
             <li><a href="/contractor-websites">Contractor websites</a></li>
             <li><a href="/yacht-websites">Yacht websites</a></li>
@@ -130,6 +157,7 @@ function HomePage() {
       <Hero/>
       <SelectWork/>
       <Studio/>
+      <ConsultingOffer/>
       <SEOBlock/>
       <CTA/>
     </PageShell>
