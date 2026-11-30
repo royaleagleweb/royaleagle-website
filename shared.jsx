@@ -4,7 +4,7 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "palette": "atelier"
 }/*EDITMODE-END*/;
 
-const ATELIER = { bg: "#F6F7FB", bg2: "#FFFFFF", surface: "#FFFFFF", ink: "#10131A", inkDim: "#5C6578", gold: "#C8962E", goldHi: "#E0B15A", accent: "#4F46E5", line: "rgba(16,19,26,0.08)" };
+const ATELIER = { bg: "#F7F4EE", bg2: "#FFFFFF", surface: "#FFFFFF", ink: "#16140F", inkDim: "#5E584E", gold: "#A6853A", goldHi: "#C4A35A", accent: "#8C6B2E", line: "rgba(22,20,15,0.10)" };
 
 const PALETTES = {
   atelier: ATELIER,
@@ -17,7 +17,7 @@ const PALETTES = {
 function applyPalette(p, name) {
   const r = document.documentElement;
   if (name) r.setAttribute('data-pal', name);
-  Object.entries({ '--bg': p.bg, '--bg2': p.bg2, '--surface': p.surface, '--ink': p.ink, '--ink-dim': p.inkDim, '--gold': p.gold, '--gold-hi': p.goldHi, '--accent': p.accent, '--accent-hi': '#7C3AED', '--line': p.line }).forEach(([k, v]) => r.style.setProperty(k, v));
+  Object.entries({ '--bg': p.bg, '--bg2': p.bg2, '--surface': p.surface, '--ink': p.ink, '--ink-dim': p.inkDim, '--gold': p.gold, '--gold-hi': p.goldHi, '--accent': p.accent, '--accent-hi': '#C4A35A', '--line': p.line }).forEach(([k, v]) => r.style.setProperty(k, v));
 }
 
 const EagleCrest = ({ size = 280, glow = false }) => (
@@ -95,7 +95,7 @@ function Nav({ active }) {
               </div>
             ))}
           </div>
-          <a href="tel:+17542334037" className="site-nav-cta">Call the studio</a>
+          <a href="/contact" className="site-nav-cta">Book a conversation</a>
           <button
             type="button"
             className={`nav-burger ${open ? "is-open" : ""}`}
@@ -111,34 +111,67 @@ function Nav({ active }) {
         {NAV_LINKS.flatMap(l => l.children ? l.children : [{ t: l.t, h: l.h }]).map(l => (
           <a key={l.t} href={l.h} onClick={() => setOpen(false)}>{l.t}</a>
         ))}
-        <a href="tel:+17542334037" className="nav-drawer-call">Call 754-233-4037</a>
+        <a href="/contact" className="nav-drawer-call" onClick={() => setOpen(false)}>Book a conversation</a>
+        <a href="tel:+17542334037" className="nav-drawer-phone" onClick={() => setOpen(false)}>Call 754-233-4037</a>
       </div>
     </>
   );
 }
 
 function Footer() {
+  const cols = [
+    { title: "Practice", links: [
+      { t: "Work", h: "/work" },
+      { t: "Studio", h: "/about" },
+      { t: "Consulting", h: "/consulting" },
+      { t: "Contact", h: "/contact" },
+      { t: "FAQ", h: "/faq" },
+    ]},
+    { title: "Services", links: [
+      { t: "All services", h: "/services" },
+      { t: "Web design", h: "/web-design" },
+      { t: "WordPress", h: "/wordpress" },
+      { t: "Contractor websites", h: "/contractor-websites" },
+      { t: "Yacht websites", h: "/yacht-websites" },
+    ]},
+    { title: "More", links: [
+      { t: "Testimonials", h: "/testimonials" },
+      { t: "Pricing", h: "/pricing" },
+      { t: "Where we work", h: "/locations" },
+      { t: "Sitemap", h: "/sitemap" },
+      { t: "Privacy", h: "/legal?s=privacy" },
+      { t: "Terms", h: "/legal?s=terms" },
+    ]},
+  ];
   return (
     <footer className="site-foot">
-      <div className="site-foot-row">
-        <span className="site-foot-ico" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 22s-7-6-7-13a7 7 0 0 1 14 0c0 7-7 13-7 13z" stroke="currentColor" strokeWidth="1.6"/><circle cx="12" cy="9" r="2.2" stroke="currentColor" strokeWidth="1.6"/></svg>
-        </span>
-        <a href="https://share.google/idV4zjUrBGsrRtZ19" target="_blank" rel="noopener">4440 Inverrary Blvd</a>
-        <span className="site-foot-dot">·</span>
-        <span className="site-foot-ico" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.86 19.86 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" strokeWidth="1.6"/></svg>
-        </span>
-        <a href="tel:+17542334037">754-233-4037</a>
-        <span className="site-foot-dot">·</span>
-        <span className="site-foot-ico" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 8l9 6 9-6M3 7h18v10c0 1-.4 1.4-1.4 1.4H4.4C3.4 18.4 3 18 3 17z" stroke="currentColor" strokeWidth="1.6"/></svg>
-        </span>
-        <a href="mailto:roy@royaleagleweb.com">roy@royaleagleweb.com</a>
+      <div className="site-foot-grid">
+        <div className="site-foot-brand">
+          <a href="/" className="brand">
+            <EagleMark/>
+            <span className="brand-lockup">Royal Eagle</span>
+          </a>
+          <p>A Fort Lauderdale studio, since 2014. Rated 5.0 on Google.</p>
+          <address>
+            <a href="https://share.google/idV4zjUrBGsrRtZ19" target="_blank" rel="noopener">4440 Inverrary Blvd<br/>Lauderhill, FL 33319</a>
+            <a href="tel:+17542334037">754-233-4037</a>
+            <a href="mailto:roy@royaleagleweb.com">roy@royaleagleweb.com</a>
+            <span>Mon–Fri, 9–6 ET</span>
+          </address>
+        </div>
+        {cols.map(col => (
+          <nav key={col.title} className="site-foot-col" aria-label={col.title}>
+            <h2>{col.title}</h2>
+            <ul>
+              {col.links.map(l => (
+                <li key={l.h}><a href={l.h}>{l.t}</a></li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
       <div className="site-foot-legal">
-        <span>© 2026 Royal Eagle · Mon–Fri 9–6 ET</span>
-        <a href="/consulting">Consulting</a>
+        <span>© 2026 Royal Eagle</span>
         <a href="/legal?s=privacy">Privacy</a>
         <a href="/legal?s=terms">Terms</a>
         <a href="/sitemap">Sitemap</a>
@@ -327,10 +360,11 @@ function PageShell({ active, children }) {
   React.useEffect(() => { applyPalette(PALETTES.atelier, "atelier"); }, []);
   return (
     <>
+      <a href="#main" className="skip-link">Skip to content</a>
       <ScrollProgress/>
       <CustomCursor/>
       <Nav active={active}/>
-      <main>{children}</main>
+      <main id="main">{children}</main>
       <Footer/>
       <FloatingCTA/>
     </>

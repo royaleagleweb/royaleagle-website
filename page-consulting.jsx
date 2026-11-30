@@ -49,7 +49,7 @@ function ConsultingPage() {
       <PageHero
         kicker="Consulting"
         title='Fractional CMO, CTO,<br/><span class="gradient-text">and practical AI.</span>'
-        sub={<>A Fort Lauderdale studio, since 2014. Book a free consultation. 754-233-4037. <a href="/services">Services</a> · <a href="/web-design">Web design</a> · <a href="/work">Work</a> · <a href="/contact">Contact</a></>}
+        sub={<>A Fort Lauderdale studio, since 2014. Book a free consultation. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. <a href="/services">Services</a> · <a href="/web-design">Web design</a> · <a href="/work">Work</a> · <a href="/contact">Contact</a></>}
       />
 
       <section className="section">
