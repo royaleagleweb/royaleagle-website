@@ -1,5 +1,4 @@
 function Hero() {
-  const featured = CASE_STUDIES[0];
   return (
     <section className="re-hero">
       <div className="re-hero-inner">
@@ -15,14 +14,6 @@ function Hero() {
             <a href="/work" className="btn btn-ghost">Selected work</a>
           </div>
           <a href="tel:+17542334037" className="re-hero-phone">754-233-4037</a>
-        </div>
-        <div className="re-device">
-          <a href={featured.url} target="_blank" rel="noopener" className="re-device-frame" aria-label={`Visit ${featured.brand}`}>
-            <div className="re-chrome" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <img src={featured.shot} alt={`${featured.brand} live website`}/>
-          </a>
         </div>
       </div>
     </section>
@@ -94,14 +85,6 @@ function Credibility() {
         <li><strong>Rated 5.0</strong><span>on Google</span></li>
         <li><strong>Lauderhill</strong><span>4440 Inverrary Blvd</span></li>
       </ul>
-      <div className="re-cred-work">
-        <p>Live sites from the studio</p>
-        <ul>
-          {CASE_STUDIES.map(cs => (
-            <li key={cs.slug}><a href={cs.url} target="_blank" rel="noopener">{cs.brand}</a></li>
-          ))}
-        </ul>
-      </div>
     </section>
   );
 }
@@ -122,16 +105,19 @@ function Pillars() {
         </div>
         <a href="/services" className="re-band-more">All services</a>
       </div>
-      <div className="re-pillars">
+      <ol className="re-svc-list">
         {pillars.map(p => (
-          <a key={p.t} href={p.href} className="re-pillar">
-            <span className="re-pillar-n">{p.n}</span>
-            <h3>{p.t}</h3>
-            <p>{p.d}</p>
-            <span className="re-pillar-go">View</span>
-          </a>
+          <li key={p.t}>
+            <a href={p.href}>
+              <span>{p.n}</span>
+              <div>
+                <h3>{p.t}</h3>
+                <p>{p.d}</p>
+              </div>
+            </a>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }
@@ -203,10 +189,10 @@ function HomePage() {
   return (
     <PageShell active="home">
       <Hero/>
+      <SelectWork/>
       <Credibility/>
       <Pillars/>
       <Process/>
-      <SelectWork/>
       <Studio/>
       <SEOBlock/>
       <CTA/>
