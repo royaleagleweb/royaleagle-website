@@ -1,17 +1,24 @@
-function HeroCollage() {
-  const shots = CASE_STUDIES.slice(0, 3);
+function HeroFloats() {
+  const site = CASE_STUDIES[0];
   return (
-    <div className="re-collage">
-      <a className="re-frame re-frame-desk" href={shots[0].url} target="_blank" rel="noopener">
-        <div className="re-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-        <img src={shots[0].shot} alt={`${shots[0].brand} live website`}/>
-      </a>
-      <a className="re-frame re-frame-phone" href={shots[1].url} target="_blank" rel="noopener">
-        <img src={shots[1].shot} alt={`${shots[1].brand} live website`}/>
-      </a>
-      <a className="re-frame re-frame-side" href={shots[2].url} target="_blank" rel="noopener">
-        <div className="re-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-        <img src={shots[2].shot} alt={`${shots[2].brand} live website`}/>
+    <div className="re-floats">
+      <div className="re-float re-float-a">
+        <h3>Lead follow-up</h3>
+        <ol>
+          <li><span>1</span> A form comes in</li>
+          <li><span>2</span> A next step goes out</li>
+          <li><span>3</span> A person can take the call</li>
+        </ol>
+      </div>
+      <div className="re-float re-float-b">
+        <h3>How the work moves</h3>
+        <svg viewBox="0 0 240 72" aria-hidden="true">
+          <polyline points="8,58 48,50 88,46 128,38 168,28 208,18 232,12" fill="none" stroke="#0A5CFF" strokeWidth="2"/>
+        </svg>
+      </div>
+      <a className="re-float re-float-c" href={site.url} target="_blank" rel="noopener">
+        <img src={site.shot} alt={`${site.brand} live website`}/>
+        <span>{site.brand}</span>
       </a>
     </div>
   );
@@ -20,9 +27,15 @@ function HeroCollage() {
 function Hero() {
   return (
     <section className="re-hero">
+      <div className="re-hero-lines" aria-hidden="true">
+        <svg viewBox="0 0 1200 420" preserveAspectRatio="none">
+          <path className="re-line" d="M0 90 C 220 90, 300 170, 520 150 S 860 40, 1200 100"/>
+          <path className="re-line re-line-2" d="M0 240 C 260 210, 400 300, 680 260 S 980 180, 1200 240"/>
+        </svg>
+      </div>
       <div className="re-hero-inner">
         <div>
-          <p className="re-hero-kicker">Est. 2014 · Fort Lauderdale · Rated 5.0 on Google</p>
+          <p className="re-chips"><span>Est. 2014</span><span>Rated 5.0 on Google</span></p>
           <h1 className="re-hero-title">
             AI and business solutions that <span className="re-hit">grow</span> your company.
           </h1>
@@ -33,9 +46,19 @@ function Hero() {
           </div>
           <a href="tel:+17542334037" className="re-hero-phone">754-233-4037</a>
         </div>
-        <HeroCollage/>
+        <HeroFloats/>
       </div>
     </section>
+  );
+}
+
+function Marquee() {
+  const names = ["AI Consulting & Automations", "Fractional CMO/CTO", "Marketing & Growth Strategy", "Web Design & Development"];
+  const line = (suffix) => names.map((n) => <span key={n + suffix}>{n}</span>);
+  return (
+    <div className="re-marquee" aria-hidden="true">
+      <div className="re-marquee-track">{line("a")}{line("b")}</div>
+    </div>
   );
 }
 
@@ -46,7 +69,7 @@ function SelectWork() {
         <div className="re-select-k">Selected work</div>
         <a href="/work" className="re-select-all">View the portfolio →</a>
       </div>
-      <div className="re-work-grid">
+      <div className="re-rail" tabIndex={0} aria-label="Selected work, scroll sideways">
         {CASE_STUDIES.map((cs, i) => <WorkCard key={cs.slug} cs={cs} index={i}/>)}
       </div>
     </section>
@@ -135,11 +158,13 @@ function Pillars() {
       </div>
       <div className="re-do">
         {pillars.map(p => (
-          <a key={p.t} href={p.href} className="re-do-col">
+          <a key={p.t} href={p.href} className="re-do-col" data-reveal>
+            <span className="re-do-n">{String(pillars.indexOf(p) + 1).padStart(2, "0")}</span>
             <span className="re-do-ico" aria-hidden="true">{p.icon}</span>
             <h3>{p.t}</h3>
             <p>{p.d}</p>
-            <span className="re-do-more">Learn more →</span>
+            <span className="re-flow" aria-hidden="true"></span>
+            <span className="re-do-more">Learn more</span>
           </a>
         ))}
       </div>
@@ -158,6 +183,7 @@ function Process() {
     <section className="re-band re-process" id="process" aria-labelledby="process-title">
       <p className="re-band-k">How we work</p>
       <h2 id="process-title" className="re-band-title">Four steps. No theater.</h2>
+      <div className="re-proc-track" aria-hidden="true"><span></span></div>
       <ol className="re-steps">
         {steps.map(s => (
           <li key={s.n}>
@@ -214,6 +240,7 @@ function HomePage() {
   return (
     <PageShell active="home">
       <Hero/>
+      <Marquee/>
       <SelectWork/>
       <Credibility/>
       <Pillars/>
