@@ -4,7 +4,7 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "palette": "atelier"
 }/*EDITMODE-END*/;
 
-const ATELIER = { bg: "#F7F4EE", bg2: "#FFFFFF", surface: "#FFFFFF", ink: "#16140F", inkDim: "#5E584E", gold: "#A6853A", goldHi: "#C4A35A", accent: "#8C6B2E", line: "rgba(22,20,15,0.10)" };
+const ATELIER = { bg: "#F6F7FB", bg2: "#FFFFFF", surface: "#FFFFFF", ink: "#10131C", inkDim: "#5C6578", gold: "#5B4DFF", goldHi: "#8B7CFF", accent: "#5B4DFF", line: "rgba(16,19,28,0.08)" };
 
 const PALETTES = {
   atelier: ATELIER,
@@ -17,7 +17,7 @@ const PALETTES = {
 function applyPalette(p, name) {
   const r = document.documentElement;
   if (name) r.setAttribute('data-pal', name);
-  Object.entries({ '--bg': p.bg, '--bg2': p.bg2, '--surface': p.surface, '--ink': p.ink, '--ink-dim': p.inkDim, '--gold': p.gold, '--gold-hi': p.goldHi, '--accent': p.accent, '--accent-hi': '#C4A35A', '--line': p.line }).forEach(([k, v]) => r.style.setProperty(k, v));
+  Object.entries({ '--bg': p.bg, '--bg2': p.bg2, '--surface': p.surface, '--ink': p.ink, '--ink-dim': p.inkDim, '--gold': p.gold, '--gold-hi': p.goldHi, '--accent': p.accent, '--accent-hi': '#7C3AED', '--line': p.line }).forEach(([k, v]) => r.style.setProperty(k, v));
 }
 
 const EagleCrest = ({ size = 280, glow = false }) => (
