@@ -10,11 +10,8 @@ function HeroFloats() {
           <li><span>3</span> A person can take the call</li>
         </ol>
       </div>
-      <div className="re-float re-float-b">
-        <h3>How the work moves</h3>
-        <svg viewBox="0 0 240 72" aria-hidden="true">
-          <polyline points="8,58 48,50 88,46 128,38 168,28 208,18 232,12" fill="none" stroke="#0A5CFF" strokeWidth="2"/>
-        </svg>
+      <div className="re-float re-float-b re-float-photo">
+        <img src="images/people/meeting.webp" width="960" height="640" alt="People gathered around a table reviewing work on a tablet"/>
       </div>
       <a className="re-float re-float-c" href={site.url} target="_blank" rel="noopener">
         <img src={site.shot} alt={`${site.brand} live website`}/>
@@ -53,7 +50,7 @@ function Hero() {
 }
 
 function Marquee() {
-  const names = ["AI Consulting & Automations", "Fractional CMO/CTO", "Marketing & Growth Strategy", "Web Design & Development"];
+  const names = ["AI Consulting & Automations", "Fractional CMO/CTO", "Marketing & Growth Strategy", "Web Design & Development", "Email Marketing", "South Florida"];
   const line = (suffix) => names.map((n) => <span key={n + suffix}>{n}</span>);
   return (
     <div className="re-marquee" aria-hidden="true">
@@ -139,34 +136,48 @@ function LineIcon({ children }) {
   );
 }
 
+function DoCard({ p, n }) {
+  return (
+    <a href={p.href} className="re-do-col" data-reveal>
+      <span className="re-do-n">{n}</span>
+      <span className="re-do-ico" aria-hidden="true">{p.icon}</span>
+      <h3>{p.t}</h3>
+      <p>{p.d}</p>
+      <span className="re-flow" aria-hidden="true"></span>
+      <span className="re-do-more">Learn more</span>
+    </a>
+  );
+}
+
 function Pillars() {
   const pillars = [
     { href: "/consulting#ai-consulting", t: "AI Consulting & Automations", d: "Practical AI for a small business. Workflow automation, assistants, lead follow-up, and connecting the tools you already use.", icon: <LineIcon><circle cx="8" cy="16" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="24" cy="16" r="2"/><circle cx="16" cy="24" r="2"/><path d="M10 16h4M16 10v4M20 16h-4M16 20v-4"/></LineIcon> },
     { href: "/consulting", t: "Fractional CMO/CTO", d: "Part-time marketing and technical leadership. Strategy, search, ads oversight, the stack, vendors, and a roadmap.", icon: <LineIcon><circle cx="12" cy="11" r="3"/><circle cx="21" cy="12" r="2.3"/><path d="M6 25c.9-3.4 3-5.2 6-5.2s5.1 1.8 6 5.2M18.5 25c.5-2.2 1.8-3.4 3.8-3.4 1.5 0 2.6.6 3.3 2"/></LineIcon> },
     { href: "/service?s=marketing", t: "Marketing & Growth Strategy", d: "Local SEO, search, and paid ads oversight when that is the right spend. The pages and the follow-up that match the offer.", icon: <LineIcon><circle cx="14" cy="14" r="6"/><path d="M18.5 18.5L25 25M14 11v3M14 17h.01"/></LineIcon> },
     { href: "/web-design", t: "Web Design & Development", d: "WordPress and custom sites from the Lauderhill studio, since 2014. Designed, built, then looked after.", icon: <LineIcon><rect x="5" y="6" width="22" height="15" rx="1"/><path d="M12 26h8M16 21v5M11 13l2.5 2.5L11 18M17 16h5"/></LineIcon> },
+    { href: "/email-marketing", t: "Email Marketing", d: "Campaign strategy, list building, newsletters, and simple automated sequences. Setup so mail can land, and a report of opens and clicks.", icon: <LineIcon><rect x="5" y="8" width="22" height="16" rx="1"/><path d="M5 9l11 8 11-8"/></LineIcon> },
   ];
   return (
     <section className="re-band" id="consulting" aria-labelledby="pillars-title">
       <div className="re-band-head">
         <div>
           <p className="re-band-k">What we do</p>
-          <h2 id="pillars-title" className="re-band-title">Four ways to hire the studio.</h2>
+          <h2 id="pillars-title" className="re-band-title">Five ways to hire the studio.</h2>
           <p className="re-band-lede">Consulting is Roy Bachar — Director of Marketing and Web at a business lending company, and the person who has run this practice since 2014. <a href="/consulting">Read the consulting page</a>.</p>
         </div>
         <a href="/services" className="re-band-more">All services</a>
       </div>
-      <div className="re-do">
-        {pillars.map(p => (
-          <a key={p.t} href={p.href} className="re-do-col" data-reveal>
-            <span className="re-do-n">{String(pillars.indexOf(p) + 1).padStart(2, "0")}</span>
-            <span className="re-do-ico" aria-hidden="true">{p.icon}</span>
-            <h3>{p.t}</h3>
-            <p>{p.d}</p>
-            <span className="re-flow" aria-hidden="true"></span>
-            <span className="re-do-more">Learn more</span>
-          </a>
-        ))}
+      <div className="re-do-split">
+        <figure className="re-people-fig">
+          <img src="images/people/laptop-review.webp" width="1100" height="734" alt="Two colleagues reviewing work on a laptop" loading="lazy"/>
+          <figcaption>Stock photograph. Not the studio and not a client.</figcaption>
+        </figure>
+        <div className="re-do-lead">
+          {pillars.slice(0, 2).map((p, i) => <DoCard key={p.t} p={p} n={String(i + 1).padStart(2, "0")}/>)}
+        </div>
+      </div>
+      <div className="re-do re-do-rest">
+        {pillars.slice(2).map((p, i) => <DoCard key={p.t} p={p} n={String(i + 3).padStart(2, "0")}/>)}
       </div>
     </section>
   );
@@ -176,7 +187,7 @@ function Process() {
   const steps = [
     { n: "01", t: "A conversation", d: "Call 754-233-4037 or use the contact page. The first conversation is free." },
     { n: "02", t: "A clear scope", d: "We say whether it is a fit, and what the work actually is. The quote is custom. We do not publish a price." },
-    { n: "03", t: "The work", d: "Design and build, or the marketing, technical, or AI seat. Roy stays in it. When a project needs extra hands, we say so." },
+    { n: "03", t: "The work", d: "Design and build, or the marketing, email, technical, or AI seat. Roy stays in it. When a project needs extra hands, we say so." },
     { n: "04", t: "After it ships", d: "We stay reachable. The site, the vendors, and the next decision still have a person on the line." },
   ];
   return (
@@ -247,7 +258,10 @@ function HomePage() {
       <Process/>
       <Studio/>
       <SEOBlock/>
-      <CTA/>
+      <CTA
+        sub="Tell us what you need. The first conversation is free. Rated 5.0 on Google."
+        photo={{ src: "images/people/workshop.webp", alt: "A facilitator pointing at notes during a working session", w: 1280, h: 854 }}
+      />
     </PageShell>
   );
 }

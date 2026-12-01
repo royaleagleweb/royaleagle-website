@@ -56,10 +56,11 @@ const NAV_LINKS = [
   {
     t: "Services",
     h: "/services",
-    keys: ["services", "service", "consulting", "web-design", "wordpress", "contractor-websites", "yacht-websites"],
+    keys: ["services", "service", "consulting", "email-marketing", "web-design", "wordpress", "contractor-websites", "yacht-websites"],
     children: [
       { t: "All services", h: "/services" },
       { t: "Consulting", h: "/consulting" },
+      { t: "Email marketing", h: "/email-marketing" },
       { t: "Web design", h: "/web-design" },
       { t: "WordPress", h: "/wordpress" },
       { t: "Contractor websites", h: "/contractor-websites" },
@@ -139,6 +140,7 @@ function Footer() {
     ]},
     { title: "Services", links: [
       { t: "All services", h: "/services" },
+      { t: "Email marketing", h: "/email-marketing" },
       { t: "Web design", h: "/web-design" },
       { t: "WordPress", h: "/wordpress" },
       { t: "Contractor websites", h: "/contractor-websites" },
@@ -208,17 +210,20 @@ function PageHero({ kicker, title, sub, eyebrow, actions }) {
   );
 }
 
-function CTA({ title = "Ready to grow? Let's talk.", sub = "Tell us what you need. The first conversation is free.", primary = "Schedule a Consultation" } = {}) {
+function CTA({ title = "Ready to grow? Let's talk.", sub = "Tell us what you need. The first conversation is free.", primary = "Schedule a Consultation", photo = null } = {}) {
   return (
     <section className="section cta">
-      <div className="cta-card">
-        <div className="cta-eagle"><EagleCrest size={120} glow={false}/></div>
-        <div className="kicker kicker-center"><span className="kicker-dot"></span>The studio</div>
-        <h2 className="cta-title" dangerouslySetInnerHTML={{ __html: title }}></h2>
-        <p className="cta-sub">{sub}</p>
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'wrap', position: 'relative', zIndex: 2 }}>
-          <a href="/contact?interest=consultation" className="btn btn-gold">{primary}</a>
-          <a href="tel:+17542334037" className="btn btn-ghost">754-233-4037</a>
+      <div className={photo ? "cta-card cta-has-photo" : "cta-card"}>
+        {photo && <img className="cta-photo" src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} loading="lazy"/>}
+        <div>
+          <div className="cta-eagle"><EagleCrest size={120} glow={false}/></div>
+          <div className="kicker kicker-center"><span className="kicker-dot"></span>The studio</div>
+          <h2 className="cta-title" dangerouslySetInnerHTML={{ __html: title }}></h2>
+          <p className="cta-sub">{sub}</p>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'wrap', position: 'relative', zIndex: 2 }}>
+            <a href="/contact?interest=consultation" className="btn btn-gold">{primary}</a>
+            <a href="tel:+17542334037" className="btn btn-ghost">754-233-4037</a>
+          </div>
         </div>
       </div>
     </section>

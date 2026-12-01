@@ -53,15 +53,21 @@ function ConsultingPage() {
         actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
 
-      <section className="section">
-        <div className="section-head">
-          <div className="kicker"><span className="kicker-dot"></span>The operator</div>
-          <h2 className="section-title">The experience is not new. The offer is.</h2>
-        </div>
-        <div className="kw-copy">
-          <p>Royal Eagle is a Fort Lauderdale–area studio at <strong>4440 Inverrary Blvd in Lauderhill</strong>. Founded in 2014. Roy Bachar does the work. Rated 5.0 on Google.</p>
-          <p>Roy is Director of Marketing and Web at a business lending company, and he has run his own web and marketing businesses — including this studio. Consulting is that operator experience, offered part-time. Not a new agency with a new logo, and not a slide deck from someone who has never had to ship.</p>
-          <p>The studio still designs and builds websites. Consulting is for the owner who also needs someone in the marketing seat, the technical seat, or both. <a href="/web-design">Web design</a> stays its own page.</p>
+      <section className="section re-consult-people">
+        <figure className="re-people-fig">
+          <img src="images/people/workshop.webp" width="1280" height="854" alt="A facilitator pointing at notes during a working session" loading="lazy"/>
+          <figcaption>Stock photograph. Not the studio and not a client.</figcaption>
+        </figure>
+        <div>
+          <div className="section-head">
+            <div className="kicker"><span className="kicker-dot"></span>The operator</div>
+            <h2 className="section-title">The experience is not new. The offer is.</h2>
+          </div>
+          <div className="kw-copy">
+            <p>Royal Eagle is a Fort Lauderdale–area studio at <strong>4440 Inverrary Blvd in Lauderhill</strong>. Founded in 2014. Roy Bachar does the work. Rated 5.0 on Google.</p>
+            <p>Roy is Director of Marketing and Web at a business lending company, and he has run his own web and marketing businesses — including this studio. Consulting is that operator experience, offered part-time. Not a new agency with a new logo, and not a slide deck from someone who has never had to ship.</p>
+            <p>The studio still designs and builds websites. Consulting is for the owner who also needs someone in the marketing seat, the technical seat, or both. <a href="/web-design">Web design</a> stays its own page. <a href="/email-marketing">Email marketing</a> is its own page too.</p>
+          </div>
         </div>
       </section>
 

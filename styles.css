@@ -10323,7 +10323,8 @@ body { background: #fff; }
 .re-float li span { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #0A5CFF; color: #0A5CFF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; }
 .re-float-a { position: absolute; top: 0; right: 0; width: min(360px, 86%); animation: re-float 7s ease-in-out infinite; }
 .re-float-b { position: absolute; top: 176px; left: 0; width: min(300px, 74%); animation: re-float 8s ease-in-out 0.4s infinite; }
-.re-float-b svg { width: 100%; height: 64px; display: block; }
+.re-float-photo { padding: 8px; }
+.re-float-photo img { width: 100%; height: 148px; object-fit: cover; object-position: center; display: block; border-radius: 8px; }
 .re-float-c { position: absolute; right: 12px; bottom: 0; width: min(280px, 70%); padding: 8px; display: block; color: inherit; animation: re-float 7.6s ease-in-out 0.8s infinite; }
 .re-float-c img { width: 100%; height: 120px; object-fit: cover; object-position: top; display: block; border-radius: 8px; }
 .re-float-c span { display: block; font-size: 13px; font-weight: 600; margin-top: 8px; }
@@ -10367,11 +10368,25 @@ body { background: #fff; }
 .cta .cta-title, .cta .cta-sub, .cta .kicker { color: #fff; }
 .cta .btn-gold { background: #fff !important; color: #0A2A8A !important; }
 .cta .btn-ghost { color: #fff; border-color: rgba(255,255,255,0.75); background: transparent; }
+.cta-has-photo { display: grid; grid-template-columns: minmax(200px, 32%) 1fr; gap: 28px; align-items: center; text-align: left; }
+.cta-has-photo .cta-eagle { display: none; }
+.cta-photo { width: 100%; height: 100%; min-height: 220px; object-fit: cover; display: block; }
+.re-do-split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; margin-top: 28px; align-items: stretch; }
+.re-do-lead { display: grid; gap: 18px; }
+.re-do-rest { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 18px; }
+.re-people-fig { margin: 0; background: #fff; border: 1px solid rgba(17,17,17,0.14); }
+.re-people-fig img { width: 100%; height: 100%; max-height: 460px; object-fit: cover; display: block; }
+.re-people-fig figcaption { margin: 0; padding: 10px 14px; font-size: 12px; color: #5c6570; }
+.re-consult-people { display: grid; grid-template-columns: minmax(240px, 0.9fr) 1.2fr; gap: 36px; align-items: center; }
+.re-consult-people .re-people-fig img { max-height: 420px; }
 @media (max-width: 900px) {
   .re-floats { min-height: 0; display: grid; gap: 12px; }
   .re-float-a, .re-float-b, .re-float-c { position: static; width: auto; animation: none; }
   .re-hero { padding: 108px 20px 40px; }
   .page-hero { padding: 108px 20px 32px; }
+  .re-do-split, .re-do-rest, .cta-has-photo, .re-consult-people { grid-template-columns: 1fr; }
+  .re-people-fig img, .re-consult-people .re-people-fig img { max-height: 240px; }
+  .cta-photo { min-height: 0; height: 200px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .re-line, .re-float, .re-marquee-track, .re-do-col, .re-rail .re-card { animation: none !important; transition: none !important; }
