@@ -1,6 +1,8 @@
 // SERVICES HUB page — categorized cards into all service detail pages
 
 const KEYWORD_PAGES = [
+  { href: "/consulting", t: "Consulting", d: "Fractional CMO, fractional CTO, and practical AI consulting. Operator experience. A free consultation to start." },
+  { href: "/email-marketing", t: "Email marketing", d: "Campaign strategy, list building, newsletters, and simple automated sequences. A free consultation to start." },
   { href: "/web-design", t: "Web design", d: "Web design in Fort Lauderdale. WordPress and custom sites from a Lauderhill studio, since 2014." },
   { href: "/wordpress", t: "WordPress", d: "Build and maintain WordPress and Elementor sites. Fort Lauderdale studio, Lauderhill address." },
   { href: "/contractor-websites", t: "Contractor websites", d: "Construction, plumbing, and windows sites — a South Florida studio, not a national factory." },
@@ -28,7 +30,7 @@ function ServicesHub() {
       <section className="section" id="keyword-pages">
         <div className="section-head">
           <div className="kicker"><span className="kicker-dot"></span>Start here</div>
-          <h2 className="section-title">Four pages worth reading.</h2>
+          <h2 className="section-title">Five pages worth reading.</h2>
         </div>
         <div className="svc-hub-grid">
           {KEYWORD_PAGES.map(p => (
