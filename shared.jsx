@@ -4,7 +4,7 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "palette": "atelier"
 }/*EDITMODE-END*/;
 
-const ATELIER = { bg: "#0B0C0F", bg2: "#111318", surface: "#16181E", ink: "#F4F1EA", inkDim: "#A39E91", gold: "#C4A35A", goldHi: "#D0B36A", accent: "#C4A35A", line: "rgba(196,163,90,0.16)" };
+const ATELIER = { bg: "#FFFFFF", bg2: "#FFFFFF", surface: "#FFFFFF", ink: "#111111", inkDim: "#4A4A4A", gold: "#111111", goldHi: "#111111", accent: "#1A2744", line: "rgba(17,17,17,0.12)" };
 
 const PALETTES = {
   atelier: ATELIER,
@@ -17,7 +17,7 @@ const PALETTES = {
 function applyPalette(p, name) {
   const r = document.documentElement;
   if (name) r.setAttribute('data-pal', name);
-  Object.entries({ '--bg': p.bg, '--bg2': p.bg2, '--surface': p.surface, '--ink': p.ink, '--ink-dim': p.inkDim, '--gold': p.gold, '--gold-hi': p.goldHi, '--accent': p.accent, '--line': p.line }).forEach(([k, v]) => r.style.setProperty(k, v));
+  Object.entries({ '--bg': p.bg, '--bg2': p.bg2, '--surface': p.surface, '--ink': p.ink, '--ink-dim': p.inkDim, '--gold': p.gold, '--gold-hi': p.goldHi, '--accent': p.accent, '--accent-hi': '#111111', '--line': p.line }).forEach(([k, v]) => r.style.setProperty(k, v));
 }
 
 const EagleCrest = ({ size = 280, glow = false }) => (
@@ -36,28 +36,41 @@ const EagleCrest = ({ size = 280, glow = false }) => (
 );
 
 const EagleMark = () => (
-  <svg viewBox="0 0 40 40" width="32" height="32">
-    <g fill="var(--gold)">
+  <svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true">
+    <g fill="#0A5CFF">
       <path d="M20 6 L17 11 L22 12 L20 16 L25 17 L20 22 L26 21 L24 26 L20 25 L16 26 L14 21 L20 22 L15 17 L20 16 L18 12 L23 11 Z" transform="scale(1.2) translate(-3 -2)"/>
     </g>
   </svg>
 );
 
+function BrandLockup() {
+  return (
+    <span className="brand-lockup">
+      <span className="brand-name">Royal Eagle Web</span>
+      <span className="brand-sub">Design Studio</span>
+    </span>
+  );
+}
+
 const NAV_LINKS = [
-  { t: "Work", h: "/work", keys: ["work", "case-studies", "portfolio"] },
   {
     t: "Services",
     h: "/services",
-    keys: ["services", "service", "web-design", "wordpress", "contractor-websites", "yacht-websites"],
+    keys: ["services", "service", "consulting", "ai-services", "email-marketing", "web-design", "wordpress", "contractor-websites", "yacht-websites"],
     children: [
       { t: "All services", h: "/services" },
+      { t: "AI services", h: "/ai-services" },
+      { t: "Consulting", h: "/consulting" },
+      { t: "Email marketing", h: "/email-marketing" },
       { t: "Web design", h: "/web-design" },
       { t: "WordPress", h: "/wordpress" },
       { t: "Contractor websites", h: "/contractor-websites" },
       { t: "Yacht websites", h: "/yacht-websites" },
     ],
   },
-  { t: "Studio", h: "/about", keys: ["about", "our-story", "team"] },
+  { t: "Work", h: "/work", keys: ["work", "case-studies", "portfolio"] },
+  { t: "About", h: "/about", keys: ["about", "our-story", "team"] },
+  { t: "Process", h: "/#process", keys: ["process"] },
   { t: "Contact", h: "/contact", keys: ["contact"] },
 ];
 
@@ -78,7 +91,7 @@ function Nav({ active }) {
         <div className="site-nav-inner">
           <a href="/" className="brand">
             <EagleMark/>
-            <span className="brand-lockup">Royal Eagle</span>
+            <BrandLockup/>
           </a>
           <div className="site-nav-links">
             {NAV_LINKS.map(l => (
@@ -94,7 +107,7 @@ function Nav({ active }) {
               </div>
             ))}
           </div>
-          <a href="tel:+17542334037" className="site-nav-cta">Call the studio</a>
+          <a href="/contact?interest=consultation" className="site-nav-cta">Schedule a Consultation</a>
           <button
             type="button"
             className={`nav-burger ${open ? "is-open" : ""}`}
@@ -110,33 +123,76 @@ function Nav({ active }) {
         {NAV_LINKS.flatMap(l => l.children ? l.children : [{ t: l.t, h: l.h }]).map(l => (
           <a key={l.t} href={l.h} onClick={() => setOpen(false)}>{l.t}</a>
         ))}
-        <a href="tel:+17542334037" className="nav-drawer-call">Call 754-233-4037</a>
+        <a href="/contact?interest=consultation" className="nav-drawer-call" onClick={() => setOpen(false)}>Schedule a Consultation</a>
+        <a href="tel:+17542334037" className="nav-drawer-phone" onClick={() => setOpen(false)}>Call 754-233-4037</a>
       </div>
     </>
   );
 }
 
 function Footer() {
+  const cols = [
+    { title: "Practice", links: [
+      { t: "Work", h: "/work" },
+      { t: "Studio", h: "/about" },
+      { t: "Consulting", h: "/consulting" },
+      { t: "Contact", h: "/contact" },
+      { t: "FAQ", h: "/faq" },
+    ]},
+    { title: "Services", links: [
+      { t: "All services", h: "/services" },
+      { t: "AI services", h: "/ai-services" },
+      { t: "Email marketing", h: "/email-marketing" },
+      { t: "Web design", h: "/web-design" },
+      { t: "WordPress", h: "/wordpress" },
+      { t: "Contractor websites", h: "/contractor-websites" },
+      { t: "Yacht websites", h: "/yacht-websites" },
+    ]},
+    { title: "AI areas", links: [
+      { t: "AI services", h: "/ai-services" },
+      { t: "Fort Lauderdale", h: "/ai-consulting-fort-lauderdale" },
+      { t: "Miami", h: "/ai-consulting-miami" },
+      { t: "Boca Raton", h: "/ai-consulting-boca-raton" },
+      { t: "Lauderhill automation", h: "/ai-automation-lauderhill" },
+    ]},
+    { title: "More", links: [
+      { t: "Testimonials", h: "/testimonials" },
+      { t: "Pricing", h: "/pricing" },
+      { t: "Where we work", h: "/locations" },
+      { t: "Sitemap", h: "/sitemap" },
+      { t: "Privacy", h: "/legal?s=privacy" },
+      { t: "Terms", h: "/legal?s=terms" },
+    ]},
+  ];
   return (
     <footer className="site-foot">
-      <div className="site-foot-row">
-        <span className="site-foot-ico" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 22s-7-6-7-13a7 7 0 0 1 14 0c0 7-7 13-7 13z" stroke="currentColor" strokeWidth="1.6"/><circle cx="12" cy="9" r="2.2" stroke="currentColor" strokeWidth="1.6"/></svg>
-        </span>
-        <a href="https://share.google/idV4zjUrBGsrRtZ19" target="_blank" rel="noopener">4440 Inverrary Blvd</a>
-        <span className="site-foot-dot">·</span>
-        <span className="site-foot-ico" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.86 19.86 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" strokeWidth="1.6"/></svg>
-        </span>
-        <a href="tel:+17542334037">754-233-4037</a>
-        <span className="site-foot-dot">·</span>
-        <span className="site-foot-ico" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 8l9 6 9-6M3 7h18v10c0 1-.4 1.4-1.4 1.4H4.4C3.4 18.4 3 18 3 17z" stroke="currentColor" strokeWidth="1.6"/></svg>
-        </span>
-        <a href="mailto:roy@royaleagleweb.com">roy@royaleagleweb.com</a>
+      <div className="site-foot-grid">
+        <div className="site-foot-brand">
+          <a href="/" className="brand">
+            <EagleMark/>
+            <BrandLockup/>
+          </a>
+          <p>A Fort Lauderdale studio, since 2014. Rated 5.0 on Google.</p>
+          <address>
+            <a href="https://share.google/idV4zjUrBGsrRtZ19" target="_blank" rel="noopener">4440 Inverrary Blvd<br/>Lauderhill, FL 33319</a>
+            <a href="tel:+17542334037">754-233-4037</a>
+            <a href="mailto:roy@royaleagleweb.com">roy@royaleagleweb.com</a>
+            <span>Mon–Fri, 9–6 ET</span>
+          </address>
+        </div>
+        {cols.map(col => (
+          <nav key={col.title} className="site-foot-col" aria-label={col.title}>
+            <h2>{col.title}</h2>
+            <ul>
+              {col.links.map(l => (
+                <li key={l.h}><a href={l.h}>{l.t}</a></li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
       <div className="site-foot-legal">
-        <span>© 2026 Royal Eagle · Mon–Fri 9–6 ET</span>
+        <span>© 2026 Royal Eagle</span>
         <a href="/legal?s=privacy">Privacy</a>
         <a href="/legal?s=terms">Terms</a>
         <a href="/sitemap">Sitemap</a>
@@ -145,7 +201,7 @@ function Footer() {
   );
 }
 
-function PageHero({ kicker, title, sub, eyebrow }) {
+function PageHero({ kicker, title, sub, eyebrow, actions }) {
   return (
     <section className="page-hero">
       <div className="hero-bg">
@@ -157,22 +213,26 @@ function PageHero({ kicker, title, sub, eyebrow }) {
         <div className="kicker"><span className="kicker-dot"></span>{kicker}</div>
         <h1 className="page-hero-title" dangerouslySetInnerHTML={{ __html: title }}></h1>
         <p className="page-hero-sub">{sub}</p>
+        {actions}
       </div>
     </section>
   );
 }
 
-function CTA({ title = "Book a conversation.", sub = "A Fort Lauderdale studio, since 2014. Call 754-233-4037 or send a note." } = {}) {
+function CTA({ title = "Ready to grow? Let's talk.", sub = "Tell us what you need. The first conversation is free.", primary = "Schedule a Consultation", photo = null } = {}) {
   return (
     <section className="section cta">
-      <div className="cta-card">
-        <div className="cta-eagle"><EagleCrest size={120} glow={false}/></div>
-        <div className="kicker kicker-center"><span className="kicker-dot"></span>The studio</div>
-        <h2 className="cta-title" dangerouslySetInnerHTML={{ __html: title }}></h2>
-        <p className="cta-sub">{sub}</p>
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'wrap', position: 'relative', zIndex: 2 }}>
-          <a href="/contact" className="btn btn-gold">Book a conversation</a>
-          <a href="tel:+17542334037" className="btn btn-ghost">Call the studio</a>
+      <div className={photo ? "cta-card cta-has-photo" : "cta-card"}>
+        {photo && <img className="cta-photo" src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} loading="lazy"/>}
+        <div>
+          <div className="cta-eagle"><EagleCrest size={120} glow={false}/></div>
+          <div className="kicker kicker-center"><span className="kicker-dot"></span>The studio</div>
+          <h2 className="cta-title" dangerouslySetInnerHTML={{ __html: title }}></h2>
+          <p className="cta-sub">{sub}</p>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'wrap', position: 'relative', zIndex: 2 }}>
+            <a href="/contact?interest=consultation" className="btn btn-gold">{primary}</a>
+            <a href="tel:+17542334037" className="btn btn-ghost">754-233-4037</a>
+          </div>
         </div>
       </div>
     </section>
@@ -325,10 +385,11 @@ function PageShell({ active, children }) {
   React.useEffect(() => { applyPalette(PALETTES.atelier, "atelier"); }, []);
   return (
     <>
+      <a href="#main" className="skip-link">Skip to content</a>
       <ScrollProgress/>
       <CustomCursor/>
       <Nav active={active}/>
-      <main>{children}</main>
+      <main id="main">{children}</main>
       <Footer/>
       <FloatingCTA/>
     </>

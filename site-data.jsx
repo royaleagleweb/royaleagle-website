@@ -310,6 +310,13 @@ const SITE_MAP = [
   ]},
   { title: "Services", links: [
     { t: "All services", h: "/services" },
+    { t: "AI services", h: "/ai-services" },
+    { t: "AI consulting in Fort Lauderdale", h: "/ai-consulting-fort-lauderdale" },
+    { t: "AI consulting in Miami", h: "/ai-consulting-miami" },
+    { t: "AI consulting in Boca Raton", h: "/ai-consulting-boca-raton" },
+    { t: "AI automation in Lauderhill", h: "/ai-automation-lauderhill" },
+    { t: "Consulting", h: "/consulting" },
+    { t: "Email marketing", h: "/email-marketing" },
     { t: "Web design", h: "/web-design" },
     { t: "WordPress", h: "/wordpress" },
     { t: "Contractor websites", h: "/contractor-websites" },

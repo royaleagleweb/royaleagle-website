@@ -48,7 +48,7 @@ function WebDesignPage() {
       <PageHero
         kicker="Web design"
         title='Web design<br/><span class="gradient-text">in Fort Lauderdale.</span>'
-        sub={<>A Fort Lauderdale studio, since 2014. WordPress and custom sites. 754-233-4037. <a href="/services">Services</a> · <a href="/wordpress">WordPress</a> · <a href="/contractor-websites">Contractor websites</a> · <a href="/yacht-websites">Yacht websites</a> · <a href="/work">Work</a> · <a href="/contact">Contact</a></>}
+        sub={<>A Fort Lauderdale studio, since 2014. WordPress and custom sites. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. <a href="/services">Services</a> · <a href="/wordpress">WordPress</a> · <a href="/contractor-websites">Contractor websites</a> · <a href="/yacht-websites">Yacht websites</a> · <a href="/work">Work</a> · <a href="/contact">Contact</a></>}
       />
 
       <section className="section">
@@ -104,7 +104,7 @@ function WebDesignPage() {
         </div>
       </section>
 
-      <CTA title="Need a site in Fort Lauderdale?" sub="Call 754-233-4037 or send a note. A studio in Lauderhill, since 2014."/>
+      <CTA/>
     </PageShell>
   );
 }

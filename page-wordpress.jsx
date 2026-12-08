@@ -99,7 +99,7 @@ function WordpressPage() {
         </div>
       </section>
 
-      <CTA title="Need a WordPress site — or one looked after?" sub="Call 754-233-4037 or send a note. A Fort Lauderdale studio, since 2014."/>
+      <CTA/>
     </PageShell>
   );
 }

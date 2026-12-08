@@ -31,11 +31,20 @@ const LIBS = [
   "lib-seo.jsx",
   "lib-conversion.jsx",
   "lib-delicate.jsx",
+  "lib-ai.jsx",
+  "lib-ai-areas.jsx",
 ];
 
 const PAGES = [
   { html: "index.html", jsx: "page-home.jsx", component: "HomePage", url: "https://royaleagleweb.com/" },
   { html: "web-design.html", jsx: "page-web-design.jsx", component: "WebDesignPage", url: "https://royaleagleweb.com/web-design" },
+  { html: "consulting.html", jsx: "page-consulting.jsx", component: "ConsultingPage", url: "https://royaleagleweb.com/consulting" },
+  { html: "email-marketing.html", jsx: "page-email-marketing.jsx", component: "EmailMarketingPage", url: "https://royaleagleweb.com/email-marketing" },
+  { html: "ai-services.html", jsx: "page-ai-services.jsx", component: "AiServicesPage", url: "https://royaleagleweb.com/ai-services" },
+  { html: "ai-consulting-fort-lauderdale.html", jsx: "page-ai-consulting-fort-lauderdale.jsx", component: "AiConsultingFortLauderdalePage", url: "https://royaleagleweb.com/ai-consulting-fort-lauderdale" },
+  { html: "ai-consulting-miami.html", jsx: "page-ai-consulting-miami.jsx", component: "AiConsultingMiamiPage", url: "https://royaleagleweb.com/ai-consulting-miami" },
+  { html: "ai-consulting-boca-raton.html", jsx: "page-ai-consulting-boca-raton.jsx", component: "AiConsultingBocaRatonPage", url: "https://royaleagleweb.com/ai-consulting-boca-raton" },
+  { html: "ai-automation-lauderhill.html", jsx: "page-ai-automation-lauderhill.jsx", component: "AiAutomationLauderhillPage", url: "https://royaleagleweb.com/ai-automation-lauderhill" },
   { html: "wordpress.html", jsx: "page-wordpress.jsx", component: "WordpressPage", url: "https://royaleagleweb.com/wordpress" },
   { html: "contractor-websites.html", jsx: "page-contractor-websites.jsx", component: "ContractorWebsitesPage", url: "https://royaleagleweb.com/contractor-websites" },
   { html: "yacht-websites.html", jsx: "page-yacht-websites.jsx", component: "YachtWebsitesPage", url: "https://royaleagleweb.com/yacht-websites" },

@@ -1,6 +1,6 @@
 # Royal Eagle Web Design & Marketing
 
-> A Fort Lauderdale–area web studio. WordPress, custom sites, and marketing. Founded 2014.
+> A Fort Lauderdale–area web studio. WordPress, custom sites, marketing, and consulting. Founded 2014.
 
 - Name: Royal Eagle Web Design & Marketing (Royal Eagle)
 - URL: https://royaleagleweb.com/
@@ -25,6 +25,13 @@
 - [Home](https://royaleagleweb.com/)
 - [Work](https://royaleagleweb.com/work)
 - [Services](https://royaleagleweb.com/services)
+- [AI services](https://royaleagleweb.com/ai-services) — set up, fix, improve, or move the assistant a business already uses
+- [AI consulting in Fort Lauderdale](https://royaleagleweb.com/ai-consulting-fort-lauderdale) — served from the Lauderhill office
+- [AI consulting in Miami](https://royaleagleweb.com/ai-consulting-miami) — served from the Lauderhill office, no Miami address
+- [AI consulting in Boca Raton](https://royaleagleweb.com/ai-consulting-boca-raton) — served from the Lauderhill office, no Boca address
+- [AI automation in Lauderhill](https://royaleagleweb.com/ai-automation-lauderhill) — the studio address, 4440 Inverrary Blvd
+- [Consulting](https://royaleagleweb.com/consulting) — fractional CMO, fractional CTO, and practical AI consulting
+- [Email marketing](https://royaleagleweb.com/email-marketing) — campaign strategy, lists, newsletters, and automated sequences
 - [Web design](https://royaleagleweb.com/web-design)
 - [WordPress](https://royaleagleweb.com/wordpress)
 - [Contractor websites](https://royaleagleweb.com/contractor-websites)
@@ -33,6 +40,22 @@
 - [Contact](https://royaleagleweb.com/contact)
 - [FAQ](https://royaleagleweb.com/faq)
 - [Testimonials](https://royaleagleweb.com/testimonials)
+
+## Consulting
+
+Roy Bachar offers fractional CMO, fractional CTO, and practical AI consulting for small businesses. He is Director of Marketing and Web at a business lending company, and he has run his own web and marketing businesses, including this studio since 2014. The studio does not publish consulting prices. Book a free consultation at https://royaleagleweb.com/contact or call 754-233-4037.
+
+## AI services
+
+Hands-on help with the assistant a business already uses: ChatGPT, Claude, Gemini, Grok, or Copilot. The work is set up, fix, improve, or move. Two ways: done with you on your computer, or done for you and handed over working. The studio does not sell its own AI and does not publish a price. Meet in person in South Florida or online. Details: https://royaleagleweb.com/ai-services
+
+## Email marketing
+
+Email marketing covers campaign strategy, list building and segmentation, newsletters and promotional campaigns, automated sequences, deliverability setup, and reporting on opens and clicks. The studio does not buy lists and does not publish open-rate benchmarks. Details: https://royaleagleweb.com/email-marketing
+
+## Areas
+
+One office: 4440 Inverrary Blvd, Lauderhill, FL 33319. Fort Lauderdale, Miami, and Boca Raton are served from that office, in person or online. There is no second address.
 
 ## How to hire
 

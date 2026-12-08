@@ -23,6 +23,19 @@ const SITE = {
   founder: "Roy Bachar",
   founded: "2014",
   socials: ["https://share.google/1081gc2LSDc6FXpcZ"],
+  knowsAbout: [
+    "AI consulting",
+    "AI automation",
+    "AI assistant setup",
+    "ChatGPT setup",
+    "Claude setup",
+    "Gemini setup",
+    "Grok setup",
+    "fractional CMO",
+    "fractional CTO",
+    "email marketing",
+    "web design",
+  ],
   defaultOgImage: "https://royaleagleweb.com/og-image.png",
   // Service-area cities (top markets)
   serviceArea: [
@@ -82,14 +95,14 @@ function setJsonLd(id, data) {
 // LocalBusiness — site-wide schema present on every page
 const LOCAL_BUSINESS_LD = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": ["ProfessionalService", "Organization"],
   "@id": SITE.domain + "/#business",
   name: SITE.name,
   alternateName: SITE.shortName,
   url: SITE.domain,
   logo: SITE.domain + "/logo.png",
   image: SITE.defaultOgImage,
-  description: "Hands-on web design, web development, and digital marketing for South Florida businesses. Fort Lauderdale–area studio, founded 2014. WordPress, custom builds, SEO, PPC, and AI services.",
+  description: "Hands-on web design, web development, marketing, and AI services for South Florida businesses. Fort Lauderdale–area studio in Lauderhill, founded 2014.",
   telephone: SITE.phone,
   email: SITE.email,
   foundingDate: SITE.founded,
@@ -103,7 +116,12 @@ const LOCAL_BUSINESS_LD = {
     addressCountry: SITE.address.country,
   },
   geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },
-  areaServed: SITE.serviceArea.map(c => ({ "@type": "City", name: c })),
+  knowsAbout: SITE.knowsAbout,
+  areaServed: SITE.serviceArea.map(c => ({ "@type": "City", name: c })).concat([
+    { "@type": "AdministrativeArea", name: "Broward County" },
+    { "@type": "AdministrativeArea", name: "Miami-Dade County" },
+    { "@type": "AdministrativeArea", name: "Palm Beach County" },
+  ]),
   openingHoursSpecification: [{
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],

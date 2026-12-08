@@ -414,4 +414,41 @@ function InteractiveDotGrid() {
   return <canvas ref={ref} className="dot-grid-canvas" aria-hidden="true"></canvas>;
 }
 
-Object.assign(window, { CustomCursor, ScrollProgress, useMagnetic, Magnetic, useTilt, TiltCard, RevealText, EagleParticleField, InteractiveDotGrid });
+function initMotion() {
+  if (typeof IntersectionObserver === "undefined") return;
+  var reduce = false;
+  try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  if (reduce) return;
+  document.documentElement.classList.add("js-motion");
+  var nodes = document.querySelectorAll("[data-reveal]");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-in");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.16 });
+  nodes.forEach(function (el, i) {
+    el.style.transitionDelay = (i % 4) * 70 + "ms";
+    io.observe(el);
+  });
+  var proc = document.querySelector(".re-process");
+  if (!proc) return;
+  var onScroll = function () {
+    var r = proc.getBoundingClientRect();
+    var h = window.innerHeight || 800;
+    var p = (h * 0.85 - r.top) / (h * 0.6);
+    if (p < 0) p = 0;
+    if (p > 1) p = 1;
+    proc.style.setProperty("--p", String(p));
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+}
+if (typeof document !== "undefined") {
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initMotion);
+  else initMotion();
+}
+
+Object.assign(window, { CustomCursor, ScrollProgress, useMagnetic, Magnetic, useTilt, TiltCard, RevealText, EagleParticleField, InteractiveDotGrid, initMotion });
