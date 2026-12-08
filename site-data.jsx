@@ -310,6 +310,7 @@ const SITE_MAP = [
   ]},
   { title: "Services", links: [
     { t: "All services", h: "/services" },
+    { t: "AI services", h: "/ai-services" },
     { t: "Consulting", h: "/consulting" },
     { t: "Email marketing", h: "/email-marketing" },
     { t: "Web design", h: "/web-design" },

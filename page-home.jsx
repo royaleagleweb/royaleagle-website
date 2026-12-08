@@ -50,7 +50,7 @@ function Hero() {
 }
 
 function Marquee() {
-  const names = ["AI Consulting & Automations", "Fractional CMO/CTO", "Marketing & Growth Strategy", "Web Design & Development", "Email Marketing", "South Florida"];
+  const names = ["Set up. Fix. Improve. Move.", "AI Consulting & Automations", "Fractional CMO/CTO", "Marketing & Growth Strategy", "Web Design & Development", "Email Marketing", "South Florida"];
   const line = (suffix) => names.map((n) => <span key={n + suffix}>{n}</span>);
   return (
     <div className="re-marquee" aria-hidden="true">
@@ -151,7 +151,7 @@ function DoCard({ p, n }) {
 
 function Pillars() {
   const pillars = [
-    { href: "/consulting#ai-consulting", t: "AI Consulting & Automations", d: "Practical AI for a small business. Workflow automation, assistants, lead follow-up, and connecting the tools you already use.", icon: <LineIcon><circle cx="8" cy="16" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="24" cy="16" r="2"/><circle cx="16" cy="24" r="2"/><path d="M10 16h4M16 10v4M20 16h-4M16 20v-4"/></LineIcon> },
+    { href: "/ai-services", t: "AI Consulting & Automations", d: "Set up, fix, improve, or move the assistant you already use. ChatGPT, Claude, Gemini, Grok, or Copilot, on your accounts.", icon: <LineIcon><circle cx="8" cy="16" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="24" cy="16" r="2"/><circle cx="16" cy="24" r="2"/><path d="M10 16h4M16 10v4M20 16h-4M16 20v-4"/></LineIcon> },
     { href: "/consulting", t: "Fractional CMO/CTO", d: "Part-time marketing and technical leadership. Strategy, search, ads oversight, the stack, vendors, and a roadmap.", icon: <LineIcon><circle cx="12" cy="11" r="3"/><circle cx="21" cy="12" r="2.3"/><path d="M6 25c.9-3.4 3-5.2 6-5.2s5.1 1.8 6 5.2M18.5 25c.5-2.2 1.8-3.4 3.8-3.4 1.5 0 2.6.6 3.3 2"/></LineIcon> },
     { href: "/service?s=marketing", t: "Marketing & Growth Strategy", d: "Local SEO, search, and paid ads oversight when that is the right spend. The pages and the follow-up that match the offer.", icon: <LineIcon><circle cx="14" cy="14" r="6"/><path d="M18.5 18.5L25 25M14 11v3M14 17h.01"/></LineIcon> },
     { href: "/web-design", t: "Web Design & Development", d: "WordPress and custom sites from the Lauderhill studio, since 2014. Designed, built, then looked after.", icon: <LineIcon><rect x="5" y="6" width="22" height="15" rx="1"/><path d="M12 26h8M16 21v5M11 13l2.5 2.5L11 18M17 16h5"/></LineIcon> },
@@ -225,6 +225,7 @@ function SEOBlock() {
           <h2>What we actually ship</h2>
           <p>Based in Lauderhill. Working across Broward, Miami-Dade, and Palm Beach — without a city-page mill.</p>
           <ul>
+            <li><a href="/ai-services">AI services: set up, fix, improve, move</a></li>
             <li><a href="/consulting">Fractional CMO, CTO, and AI consulting</a></li>
             <li><a href="/wordpress">WordPress web design</a></li>
             <li><a href="/contractor-websites">Contractor websites</a></li>
@@ -245,7 +246,8 @@ function HomePage() {
       description: "AI automation, growth strategy, and fractional leadership for South Florida businesses, plus the websites to back it up. Est. 2014. Rated 5.0 on Google.",
       canonical: "/",
       keywords: "web design fort lauderdale, wordpress fort lauderdale, royal eagle",
-      breadcrumbs: [{ name: "Home" }]
+      breadcrumbs: [{ name: "Home" }],
+      faq: AI_FAQS,
     });
   }, []);
   return (
@@ -254,6 +256,7 @@ function HomePage() {
       <Marquee/>
       <SelectWork/>
       <Credibility/>
+      <AiServices/>
       <Pillars/>
       <Process/>
       <Studio/>

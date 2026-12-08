@@ -40,7 +40,7 @@ function ConsultingPage() {
         name: "Fractional CMO, CTO, and AI consulting",
         description: "Fractional CMO, fractional CTO, and practical AI consulting from a Fort Lauderdale–area studio. Marketing strategy, technical oversight, and automations for small businesses.",
       },
-      faq: CONSULTING_FAQS,
+      faq: AI_FAQS.concat(CONSULTING_FAQS),
     });
   }, []);
 
@@ -66,7 +66,7 @@ function ConsultingPage() {
           <div className="kw-copy">
             <p>Royal Eagle is a Fort Lauderdale–area studio at <strong>4440 Inverrary Blvd in Lauderhill</strong>. Founded in 2014. Roy Bachar does the work. Rated 5.0 on Google.</p>
             <p>Roy is Director of Marketing and Web at a business lending company, and he has run his own web and marketing businesses — including this studio. Consulting is that operator experience, offered part-time. Not a new agency with a new logo, and not a slide deck from someone who has never had to ship.</p>
-            <p>The studio still designs and builds websites. Consulting is for the owner who also needs someone in the marketing seat, the technical seat, or both. <a href="/web-design">Web design</a> stays its own page. <a href="/email-marketing">Email marketing</a> is its own page too.</p>
+            <p>The studio still designs and builds websites. Consulting is for the owner who also needs someone in the marketing seat, the technical seat, or both. <a href="/ai-services">AI services</a>, <a href="/web-design">web design</a>, and <a href="/email-marketing">email marketing</a> stay their own pages.</p>
           </div>
         </div>
       </section>
@@ -122,6 +122,8 @@ function ConsultingPage() {
           <li><strong>Connecting tools</strong> The few systems you already run, talking to each other. We do not resell a platform, and we do not name one as the product.</li>
         </ul>
       </section>
+
+      <AiServices/>
 
       <section className="section">
         <div className="section-head">

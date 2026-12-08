@@ -56,9 +56,10 @@ const NAV_LINKS = [
   {
     t: "Services",
     h: "/services",
-    keys: ["services", "service", "consulting", "email-marketing", "web-design", "wordpress", "contractor-websites", "yacht-websites"],
+    keys: ["services", "service", "consulting", "ai-services", "email-marketing", "web-design", "wordpress", "contractor-websites", "yacht-websites"],
     children: [
       { t: "All services", h: "/services" },
+      { t: "AI services", h: "/ai-services" },
       { t: "Consulting", h: "/consulting" },
       { t: "Email marketing", h: "/email-marketing" },
       { t: "Web design", h: "/web-design" },
@@ -140,6 +141,7 @@ function Footer() {
     ]},
     { title: "Services", links: [
       { t: "All services", h: "/services" },
+      { t: "AI services", h: "/ai-services" },
       { t: "Email marketing", h: "/email-marketing" },
       { t: "Web design", h: "/web-design" },
       { t: "WordPress", h: "/wordpress" },

@@ -30,7 +30,7 @@ Connected to this repo via Cloudflare Pages. Every push to `main` auto-deploys.
 
 ## Prerendered page body
 
-`/`, `/web-design`, `/consulting`, `/email-marketing`, `/wordpress`, `/contractor-websites`, `/yacht-websites`, and `/locations` ship the React tree inside `#root`, so the first HTML response contains the same copy the app renders. `scripts/prerender.cjs` renders those page components with React and writes the markup. `mountPage` in `shared.jsx` hydrates it. Deploy does not run the script — the committed HTML is what ships.
+`/`, `/web-design`, `/consulting`, `/email-marketing`, `/ai-services`, `/wordpress`, `/contractor-websites`, `/yacht-websites`, and `/locations` ship the React tree inside `#root`, so the first HTML response contains the same copy the app renders. `scripts/prerender.cjs` renders those page components with React and writes the markup. `mountPage` in `shared.jsx` hydrates it. Deploy does not run the script — the committed HTML is what ships.
 
 After editing one of those pages, the shared chrome, or the data they read:
 

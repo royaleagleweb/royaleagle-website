@@ -1,6 +1,7 @@
 // SERVICES HUB page — categorized cards into all service detail pages
 
 const KEYWORD_PAGES = [
+  { href: "/ai-services", t: "AI services", d: "Set up, fix, improve, or move the assistant you already use. Done with you, or done for you. A free consultation to start." },
   { href: "/consulting", t: "Consulting", d: "Fractional CMO, fractional CTO, and practical AI consulting. Operator experience. A free consultation to start." },
   { href: "/email-marketing", t: "Email marketing", d: "Campaign strategy, list building, newsletters, and simple automated sequences. A free consultation to start." },
   { href: "/web-design", t: "Web design", d: "Web design in Fort Lauderdale. WordPress and custom sites from a Lauderhill studio, since 2014." },

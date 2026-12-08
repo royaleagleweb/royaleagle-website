@@ -31,6 +31,7 @@ const LIBS = [
   "lib-seo.jsx",
   "lib-conversion.jsx",
   "lib-delicate.jsx",
+  "lib-ai.jsx",
 ];
 
 const PAGES = [
@@ -38,6 +39,7 @@ const PAGES = [
   { html: "web-design.html", jsx: "page-web-design.jsx", component: "WebDesignPage", url: "https://royaleagleweb.com/web-design" },
   { html: "consulting.html", jsx: "page-consulting.jsx", component: "ConsultingPage", url: "https://royaleagleweb.com/consulting" },
   { html: "email-marketing.html", jsx: "page-email-marketing.jsx", component: "EmailMarketingPage", url: "https://royaleagleweb.com/email-marketing" },
+  { html: "ai-services.html", jsx: "page-ai-services.jsx", component: "AiServicesPage", url: "https://royaleagleweb.com/ai-services" },
   { html: "wordpress.html", jsx: "page-wordpress.jsx", component: "WordpressPage", url: "https://royaleagleweb.com/wordpress" },
   { html: "contractor-websites.html", jsx: "page-contractor-websites.jsx", component: "ContractorWebsitesPage", url: "https://royaleagleweb.com/contractor-websites" },
   { html: "yacht-websites.html", jsx: "page-yacht-websites.jsx", component: "YachtWebsitesPage", url: "https://royaleagleweb.com/yacht-websites" },
