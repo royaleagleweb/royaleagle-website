@@ -62,6 +62,7 @@ function LocationsPage() {
           <li><strong>The studio</strong> 4440 Inverrary Blvd, Lauderhill — about eight minutes from the Sawgrass, twenty from downtown Fort Lauderdale.</li>
           <li><strong>The work</strong> WordPress, custom sites, and marketing. See <a href="/wordpress">WordPress web design</a>, <a href="/contractor-websites">contractor websites</a>, and <a href="/yacht-websites">yacht websites</a>.</li>
           <li><strong>The proof</strong> Six live sites on <a href="/work">selected work</a>. Rated 5.0 on Google. <a href="/contact">Contact the studio</a>.</li>
+          <li><strong>AI from this office</strong> <a href="/ai-services">AI services</a>, <a href="/ai-automation-lauderhill">AI automation in Lauderhill</a>, <a href="/ai-consulting-fort-lauderdale">AI consulting in Fort Lauderdale</a>, <a href="/ai-consulting-miami">AI consulting in Miami</a>, and <a href="/ai-consulting-boca-raton">AI consulting in Boca Raton</a>. Same studio. No second address.</li>
         </ul>
       </section>
       <CTA title="In Lauderhill or nearby?" sub="Call 754-233-4037 or send a note. We reply within one business day."/>

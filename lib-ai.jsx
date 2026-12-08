@@ -138,6 +138,17 @@ function AiServices({ lead = true }) {
       </div>
 
       <div className="ai-block-inner">
+        <nav className="ai-areas" aria-label="Areas we serve">
+          <p className="re-band-k">Areas we serve</p>
+          <h3 className="ai-subhead">From the Lauderhill office.</h3>
+          <p>No second address. These pages are the same studio, serving that city in person or online.</p>
+          <ul>
+            <li><a href="/ai-consulting-fort-lauderdale">AI consulting in Fort Lauderdale</a></li>
+            <li><a href="/ai-consulting-miami">AI consulting in Miami</a></li>
+            <li><a href="/ai-consulting-boca-raton">AI consulting in Boca Raton</a></li>
+            <li><a href="/ai-automation-lauderhill">AI automation in Lauderhill</a></li>
+          </ul>
+        </nav>
         <div className="ai-faq">
           <p className="re-band-k">Questions</p>
           <h3 className="ai-subhead">Straight answers.</h3>

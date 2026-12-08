@@ -148,6 +148,13 @@ function Footer() {
       { t: "Contractor websites", h: "/contractor-websites" },
       { t: "Yacht websites", h: "/yacht-websites" },
     ]},
+    { title: "AI areas", links: [
+      { t: "AI services", h: "/ai-services" },
+      { t: "Fort Lauderdale", h: "/ai-consulting-fort-lauderdale" },
+      { t: "Miami", h: "/ai-consulting-miami" },
+      { t: "Boca Raton", h: "/ai-consulting-boca-raton" },
+      { t: "Lauderhill automation", h: "/ai-automation-lauderhill" },
+    ]},
     { title: "More", links: [
       { t: "Testimonials", h: "/testimonials" },
       { t: "Pricing", h: "/pricing" },

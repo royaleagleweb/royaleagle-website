@@ -10081,7 +10081,7 @@ body {
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  grid-template-columns: 1.3fr repeat(4, 1fr);
   gap: 36px 28px;
 }
 .site-foot-brand .brand-lockup { color: #FFFFFF; }
@@ -10444,6 +10444,15 @@ body { background: #fff; }
 .ai-industries-track span { font-size: clamp(22px, 2.4vw, 32px); font-weight: 650; letter-spacing: -0.03em; white-space: nowrap; }
 .ai-industries-track span::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 28px; border-radius: 50%; background: #7eb0ff; transform: translateY(-3px); }
 .ai-faq { margin-top: 12px; padding-bottom: 36px; }
+.ai-areas { margin: 36px 0 8px; }
+.ai-areas ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+.ai-areas a { color: #0A2A8A; font-weight: 650; }
+.ai-answers h2 { font-family: var(--serif); font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.03em; line-height: 1.05; margin: 28px 0 10px; }
+.ai-answers p, .ai-glossary dd { max-width: 68ch; line-height: 1.55; color: #1c2433; }
+.ai-glossary { margin-top: 8px; }
+.ai-glossary dt { font-weight: 700; margin-top: 14px; }
+.ai-glossary dd { margin: 4px 0 0; }
+@media (max-width: 800px) { .ai-areas ul { grid-template-columns: 1fr; } }
 .js-motion .ai-verb { animation: ai-rise .55s ease both; }
 @keyframes ai-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @media (max-width: 980px) {

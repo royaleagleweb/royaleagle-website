@@ -1,10 +1,19 @@
 // AI SERVICES page — set up, fix, improve, or move the assistant you already use.
 
+const AI_ANSWER = "Royal Eagle sets up, fixes, improves, and moves the AI assistant a small business already uses, including ChatGPT, Claude, Gemini, Grok, and Copilot. The work is for owners in Fort Lauderdale, Lauderhill, and the rest of South Florida. We meet in person or online from our Lauderhill office. Est. 2014.";
+
+const AI_ENGINE_FAQS = [
+  { q: "Who sets up ChatGPT for a small business in Fort Lauderdale?", a: "Royal Eagle does, from the studio at 4440 Inverrary Blvd in Lauderhill. Roy Bachar does the work. We meet in Fort Lauderdale, at the studio, or online. The assistant stays on your account." },
+  { q: "How much does AI consulting cost?", a: "The first consultation is free. After that the quote is hourly or by the project, and it is custom. We do not publish a number. Call 754-233-4037." },
+  { q: "Can you connect ChatGPT or Claude to my Gmail, calendar, and CRM?", a: "Yes, when that assistant supports the connection and you can sign in. We connect the accounts you already use. We do not sell a CRM, and we do not name one as the product." },
+  { q: "What is a fractional CTO and do I need one?", a: "A fractional CTO is a part-time technical lead: the website, the hosting, the vendors, and the roadmap. You need one when those decisions have outgrown the owner. Many businesses do not. Consulting is that seat. Automations are the build. We say which one the call is about." },
+];
+
 function AiServicesPage() {
   React.useEffect(() => {
     applyPageSeo({
       title: "AI Services | Royal Eagle",
-      description: "Set up, fix, improve, or move the AI your business already uses. ChatGPT, Claude, Gemini, Grok, or Copilot. Fort Lauderdale studio, Est. 2014. Rated 5.0 on Google. 754-233-4037.",
+      description: "Set up, fix, improve, or move the AI a South Florida business already uses. In person or online from Lauderhill. Est. 2014. Rated 5.0 on Google.",
       canonical: "/ai-services",
       keywords: "ai services fort lauderdale, chatgpt setup, claude migration, business ai automation south florida",
       breadcrumbs: [
@@ -16,7 +25,7 @@ function AiServicesPage() {
         name: "AI services",
         description: "Hands-on setup, repair, improvement, and migration for the AI assistant a South Florida business already uses.",
       },
-      faq: AI_FAQS,
+      faq: AI_ENGINE_FAQS.concat(AI_FAQS),
     });
   }, []);
 
@@ -25,9 +34,36 @@ function AiServicesPage() {
       <PageHero
         kicker="AI services"
         title='Set up. Fix.<br/><span class="gradient-text">Improve. Move.</span>'
-        sub={<>Hands-on help with the assistant your business already uses. ChatGPT, Claude, Gemini, Grok, or Copilot. Est. 2014. Rated 5.0 on Google. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. <a href="/consulting">Consulting</a> · <a href="/services">Services</a> · <a href="/contact">Contact</a></>}
+        sub={<>{AI_ANSWER} <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. Rated 5.0 on Google.</>}
         actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
+
+      <section className="section ai-answers" aria-label="Answers">
+        <h2>Who sets up ChatGPT for a small business in Fort Lauderdale?</h2>
+        <p>Royal Eagle does. The studio is at 4440 Inverrary Blvd in Lauderhill, about twenty minutes from downtown Fort Lauderdale. Roy Bachar does the work. We set up the assistant you already pay for, on your computer, in person or online. We do not sell an assistant of our own.</p>
+
+        <h2>How much does AI consulting cost?</h2>
+        <p>The first consultation is free. If we continue, the quote is hourly or by the project, and it is written for that job. We do not publish a price. Call <a href="tel:+17542334037">754-233-4037</a> or <a href="/contact?interest=consultation">schedule a consultation</a>.</p>
+
+        <h2>Can you connect ChatGPT or Claude to my Gmail, calendar, and CRM?</h2>
+        <p>Yes, when the assistant you use allows that connection and you can sign in to the account. Gmail or Outlook, Google Calendar, the CRM you already run, phone or SMS, and Slack are the usual set. We connect them. We do not sell a CRM.</p>
+
+        <h2>What is a fractional CTO and do I need one?</h2>
+        <p>A fractional CTO is part-time technical leadership: the site, the hosting, the vendors, and what to build next. You need one when those decisions have gotten ahead of the people running the business. You do not need one just to set up an assistant. <a href="/consulting">Consulting</a> is the seat. The build is on this page.</p>
+
+        <h2>Definitions</h2>
+        <dl className="ai-glossary">
+          <dt>AI connector</dt>
+          <dd>A link that lets the assistant read or act in an account you already have, such as email or a calendar.</dd>
+          <dt>AI automation</dt>
+          <dd>A repeatable step that runs after a trigger, such as a follow-up when a form comes in, without you starting it each time.</dd>
+          <dt>AI agent</dt>
+          <dd>The assistant doing a task inside rules you set. It is still the product you subscribe to, not software we sell.</dd>
+          <dt>MCP</dt>
+          <dd>A standard way for an assistant to talk to a tool. We set it up when your assistant supports it. We do not sell an MCP product.</dd>
+        </dl>
+      </section>
+
       <AiServices lead={false}/>
       <CTA sub="Tell us which assistant, and whether it needs a setup, a fix, an improvement, or a move. The first conversation is free. Rated 5.0 on Google."/>
     </PageShell>
