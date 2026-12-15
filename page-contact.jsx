@@ -19,16 +19,41 @@ function ContactForm() {
     return { name: "", company: "", email: "", phone: "", service, message: "" };
   });
 
+  const [errors, setErrors] = React.useState({});
+
+  function validate(next = fields) {
+    const e = {};
+    if (next.name.trim().length < 2) e.name = "Add your name.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(next.email.trim())) e.email = "Use an email address we can reply to.";
+    const digits = next.phone.replace(/\D/g, "");
+    if (digits && digits.length < 7) e.phone = "That phone number looks short. You can leave it blank.";
+    if (!next.service) e.service = "Pick what you need help with.";
+    return e;
+  }
+
+  function blur(key) {
+    const next = validate();
+    setErrors(prev => ({ ...prev, [key]: next[key] || "" }));
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
+    const next = validate();
+    setErrors(next);
+    if (Object.keys(next).length) return;
     setSending(true); setError("");
-    const result = await submitForm({
-      _subject: `New enquiry from ${fields.name} — Royal Eagle`,
-      ...fields,
-    });
-    setSending(false);
-    if (result.success) { setSubmitted(true); }
-    else { setError("Something went wrong. Please try again or call us at 754-233-4037."); }
+    try {
+      const result = await submitForm({
+        _subject: `New enquiry from ${fields.name} — Royal Eagle`,
+        ...fields,
+      });
+      setSending(false);
+      if (result.success) setSubmitted(true);
+      else setError("Something went wrong. Please try again or call us at 754-233-4037.");
+    } catch (err) {
+      setSending(false);
+      setError("Something went wrong. Please try again or call us at 754-233-4037.");
+    }
   }
 
   return (
@@ -60,7 +85,7 @@ function ContactForm() {
             <span>30-day money-back guarantee on every plan</span>
           </div>
         </div>
-        <form className="contact-form" onSubmit={handleSubmit}>
+        <form className="contact-form" onSubmit={handleSubmit} noValidate>
           {submitted ? (
             <div className="contact-success">
               <EagleCrest size={100} glow={false}/>
@@ -70,26 +95,29 @@ function ContactForm() {
           ) : (
             <>
               <div className="field-row">
-                <label>
+                <label htmlFor="contact-name">
                   <span>Your name</span>
-                  <input type="text" placeholder="Jane Smith" required value={fields.name} onChange={e => setFields({...fields, name: e.target.value})}/>
+                  <input id="contact-name" name="name" type="text" autoComplete="name" placeholder="Jane Smith" required aria-invalid={errors.name ? "true" : "false"} aria-describedby={errors.name ? "contact-name-error" : undefined} value={fields.name} onChange={e => setFields({...fields, name: e.target.value})} onBlur={() => blur("name")}/>
+                  {errors.name ? <span id="contact-name-error" className="field-error">{errors.name}</span> : null}
                 </label>
-                <label>
+                <label htmlFor="contact-company">
                   <span>Company</span>
-                  <input type="text" placeholder="Acme Co." value={fields.company} onChange={e => setFields({...fields, company: e.target.value})}/>
+                  <input id="contact-company" name="company" type="text" autoComplete="organization" placeholder="Acme Co." value={fields.company} onChange={e => setFields({...fields, company: e.target.value})}/>
                 </label>
               </div>
-              <label>
+              <label htmlFor="contact-email">
                 <span>Email</span>
-                <input type="email" placeholder="you@yourbrand.com" required value={fields.email} onChange={e => setFields({...fields, email: e.target.value})}/>
+                <input id="contact-email" name="email" type="email" autoComplete="email" placeholder="you@yourbrand.com" required aria-invalid={errors.email ? "true" : "false"} aria-describedby={errors.email ? "contact-email-error" : undefined} value={fields.email} onChange={e => setFields({...fields, email: e.target.value})} onBlur={() => blur("email")}/>
+                {errors.email ? <span id="contact-email-error" className="field-error">{errors.email}</span> : null}
               </label>
-              <label>
+              <label htmlFor="contact-phone">
                 <span>Phone (optional)</span>
-                <input type="tel" placeholder="(555) 123-4567" value={fields.phone} onChange={e => setFields({...fields, phone: e.target.value})}/>
+                <input id="contact-phone" name="phone" type="tel" autoComplete="tel" placeholder="(555) 123-4567" aria-invalid={errors.phone ? "true" : "false"} aria-describedby={errors.phone ? "contact-phone-error" : undefined} value={fields.phone} onChange={e => setFields({...fields, phone: e.target.value})} onBlur={() => blur("phone")}/>
+                {errors.phone ? <span id="contact-phone-error" className="field-error">{errors.phone}</span> : null}
               </label>
-              <label>
+              <label htmlFor="contact-service">
                 <span>My project needs help with…</span>
-                <select required value={fields.service} onChange={e => setFields({...fields, service: e.target.value})}>
+                <select id="contact-service" name="service" required aria-invalid={errors.service ? "true" : "false"} aria-describedby={errors.service ? "contact-service-error" : undefined} value={fields.service} onChange={e => setFields({...fields, service: e.target.value})} onBlur={() => blur("service")}>
                   <option value="" disabled>Pick one</option>
                   <option>Consultation</option>
                   <option>Web Design</option>
@@ -106,10 +134,11 @@ function ContactForm() {
                   <option>AI consulting</option>
                   <option>Other</option>
                 </select>
+                {errors.service ? <span id="contact-service-error" className="field-error">{errors.service}</span> : null}
               </label>
-              <label>
+              <label htmlFor="contact-message">
                 <span>Tell us a bit more</span>
-                <textarea rows="5" placeholder="What are you trying to do? What's working? What isn't?" value={fields.message} onChange={e => setFields({...fields, message: e.target.value})}></textarea>
+                <textarea id="contact-message" name="message" rows="5" placeholder="What are you trying to do? What's working? What isn't?" value={fields.message} onChange={e => setFields({...fields, message: e.target.value})}></textarea>
               </label>
               {error && <p style={{ color: '#e55', fontSize: '0.9rem', margin: '0' }}>{error}</p>}
               <button type="submit" className="btn btn-gold" style={{ width: '100%', justifyContent: 'center' }} disabled={sending}>

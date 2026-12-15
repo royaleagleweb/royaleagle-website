@@ -69,6 +69,7 @@ function SelectWork() {
       <div className="re-rail" tabIndex={0} aria-label="Selected work, scroll sideways">
         {CASE_STUDIES.map((cs, i) => <WorkCard key={cs.slug} cs={cs} index={i}/>)}
       </div>
+      <p className="re-next"><a href="/work">See the full portfolio</a></p>
     </section>
   );
 }
@@ -179,6 +180,7 @@ function Pillars() {
       <div className="re-do re-do-rest">
         {pillars.slice(2).map((p, i) => <DoCard key={p.t} p={p} n={String(i + 3).padStart(2, "0")}/>)}
       </div>
+      <p className="re-next"><a href="/contact?interest=consultation">Schedule a consultation</a></p>
     </section>
   );
 }
@@ -204,6 +206,7 @@ function Process() {
           </li>
         ))}
       </ol>
+      <p className="re-next"><a href="/contact?interest=consultation">Book the first conversation</a></p>
     </section>
   );
 }

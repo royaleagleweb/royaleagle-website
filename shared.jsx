@@ -76,10 +76,17 @@ const NAV_LINKS = [
 
 function Nav({ active }) {
   const [open, setOpen] = React.useState(false);
+  const [condensed, setCondensed] = React.useState(false);
   React.useEffect(() => {
     document.body.classList.toggle("nav-lock", open);
     return () => document.body.classList.remove("nav-lock");
   }, [open]);
+  React.useEffect(() => {
+    const onScroll = () => setCondensed(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   React.useEffect(() => {
     const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
     window.addEventListener("keydown", onKey);
@@ -87,7 +94,7 @@ function Nav({ active }) {
   }, []);
   return (
     <>
-      <nav className="site-nav" aria-label="Primary">
+      <nav className={`site-nav${condensed ? " is-condensed" : ""}`} aria-label="Primary">
         <div className="site-nav-inner">
           <a href="/" className="brand">
             <EagleMark/>
@@ -96,7 +103,7 @@ function Nav({ active }) {
           <div className="site-nav-links">
             {NAV_LINKS.map(l => (
               <div key={l.t} className={l.children ? "site-nav-item has-drop" : "site-nav-item"}>
-                <a href={l.h} className={`site-nav-top${l.keys.includes(active) ? " is-active" : ""}`}>{l.t}</a>
+                <a href={l.h} className={`site-nav-top${l.keys.includes(active) ? " is-active" : ""}`} aria-current={l.keys.includes(active) ? "page" : undefined}>{l.t}</a>
                 {l.children && (
                   <div className="site-nav-drop">
                     {l.children.map(c => (
@@ -392,6 +399,10 @@ function PageShell({ active, children }) {
       <main id="main">{children}</main>
       <Footer/>
       <FloatingCTA/>
+      <div className="re-mobile-bar">
+        <a href="tel:+17542334037">Call 754-233-4037</a>
+        <a href="/contact?interest=consultation">Schedule a Consultation</a>
+      </div>
     </>
   );
 }

@@ -15,9 +15,9 @@ function EmailMarketingPage() {
       canonical: "/email-marketing",
       keywords: "email marketing fort lauderdale, newsletter campaigns, email sequences south florida",
       breadcrumbs: [
-        { name: "Home", item: "/" },
-        { name: "Services", item: "/services" },
-        { name: "Email marketing", item: "/email-marketing" },
+        { name: "Home", url: "/" },
+        { name: "Services", url: "/services" },
+        { name: "Email marketing", url: "/email-marketing" },
       ],
       service: {
         type: "Email marketing",

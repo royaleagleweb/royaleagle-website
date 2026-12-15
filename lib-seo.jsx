@@ -219,12 +219,14 @@ function applyPageSeo(opts) {
     setJsonLd("breadcrumbs", {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
-      itemListElement: breadcrumbs.map((b, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        name: b.name,
-        item: b.url ? toCanonicalUrl(b.url) : undefined,
-      })),
+      itemListElement: breadcrumbs.map((b, i) => {
+        const entry = { "@type": "ListItem", position: i + 1, name: b.name };
+        const href = b.url || b.item;
+        // Every crumb except a URL-less current page needs item. The last crumb may omit it.
+        if (href && i < breadcrumbs.length - 1) entry.item = toCanonicalUrl(href);
+        else if (href && breadcrumbs.length === 1) entry.item = toCanonicalUrl(href);
+        return entry;
+      }),
     });
   }
 
