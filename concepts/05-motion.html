@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Concept 5 — Motion showcase</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;650&family=Inter:wght@400;600&display=swap"/>
+<style>
+* { box-sizing:border-box; }
+body { margin:0; background:#070b14; color:#fff; font-family:Inter,system-ui,sans-serif; }
+a { color:inherit; }
+.stage { position:relative; min-height:900px; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+.marquee { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; gap:18px; opacity:.55; }
+.track { display:flex; gap:16px; width:max-content; animation:slide 28s linear infinite; }
+.track.reverse { animation-direction:reverse; animation-duration:34s; }
+.device { width:280px; background:#111; border-radius:16px; padding:10px; border:1px solid rgba(255,255,255,.2); }
+.device img { width:100%; height:150px; object-fit:cover; object-position:top; display:block; border-radius:8px; }
+.device span { display:block; font-size:12px; padding:6px 2px 2px; }
+@keyframes slide { to { transform:translateX(-50%); } }
+.veil { position:absolute; inset:0; background:radial-gradient(circle at 50% 45%, rgba(7,11,20,.2), rgba(7,11,20,.82) 70%); }
+.copy { position:relative; z-index:1; text-align:center; padding:24px; }
+h1 { font-family:Outfit,sans-serif; font-weight:650; font-size:clamp(52px,6vw,88px); letter-spacing:-.045em; line-height:.92; margin:0; }
+.copy p { max-width:46ch; margin:16px auto; line-height:1.5; color:#d5def2; }
+.btns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.btns a { text-decoration:none; padding:14px 16px; border-radius:12px; font-weight:650; }
+.btns .primary { background:#fff; color:#07122e; }
+.btns .ghost { border:1px solid #fff; }
+.strip { display:grid; grid-template-columns:repeat(5,1fr); background:#0A5CFF; }
+.strip a { color:#fff; text-decoration:none; padding:28px 16px; border-right:1px solid rgba(255,255,255,.25); }
+.strip strong { display:block; font-family:Outfit,sans-serif; font-size:18px; margin-bottom:6px; }
+.strip span { font-size:13px; color:#e7efff; }
+.more { padding:48px 32px 64px; }
+.more h2 { font-family:Outfit,sans-serif; font-size:36px; margin:0 0 8px; }
+.more p { color:#c5d0e6; max-width:62ch; line-height:1.5; }
+@media (prefers-reduced-motion:reduce) { .track { animation:none; } }
+@media (max-width:800px) {
+  .stage { min-height:844px; }
+  .strip { grid-template-columns:1fr; }
+  .device { width:200px; }
+}
+</style>
+</head>
+<body>
+<section class="stage">
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <div class="device"><img src="../work/doctor-yachts.png" alt=""/><span>Doctor Yachts</span></div>
+      <div class="device"><img src="../work/florida-impact.png" alt=""/><span>Florida Impact</span></div>
+      <div class="device"><img src="../work/construction-95.png" alt=""/><span>Construction 95</span></div>
+      <div class="device"><img src="../work/yellow-plumbing.png" alt=""/><span>Yellow Plumbing</span></div>
+      <div class="device"><img src="../work/capital-business-funding.png" alt=""/><span>Capital Business Funding</span></div>
+      <div class="device"><img src="../work/green-coast.png" alt=""/><span>Green Coast Capital</span></div>
+      <div class="device"><img src="../work/doctor-yachts.png" alt=""/><span>Doctor Yachts</span></div>
+      <div class="device"><img src="../work/florida-impact.png" alt=""/><span>Florida Impact</span></div>
+      <div class="device"><img src="../work/construction-95.png" alt=""/><span>Construction 95</span></div>
+      <div class="device"><img src="../work/yellow-plumbing.png" alt=""/><span>Yellow Plumbing</span></div>
+      <div class="device"><img src="../work/capital-business-funding.png" alt=""/><span>Capital Business Funding</span></div>
+      <div class="device"><img src="../work/green-coast.png" alt=""/><span>Green Coast Capital</span></div>
+    </div>
+    <div class="track reverse">
+      <div class="device"><img src="../work/green-coast.png" alt=""/><span>Green Coast Capital</span></div>
+      <div class="device"><img src="../work/capital-business-funding.png" alt=""/><span>Capital Business Funding</span></div>
+      <div class="device"><img src="../work/yellow-plumbing.png" alt=""/><span>Yellow Plumbing</span></div>
+      <div class="device"><img src="../work/construction-95.png" alt=""/><span>Construction 95</span></div>
+      <div class="device"><img src="../work/florida-impact.png" alt=""/><span>Florida Impact</span></div>
+      <div class="device"><img src="../work/doctor-yachts.png" alt=""/><span>Doctor Yachts</span></div>
+      <div class="device"><img src="../work/green-coast.png" alt=""/><span>Green Coast Capital</span></div>
+      <div class="device"><img src="../work/capital-business-funding.png" alt=""/><span>Capital Business Funding</span></div>
+      <div class="device"><img src="../work/yellow-plumbing.png" alt=""/><span>Yellow Plumbing</span></div>
+      <div class="device"><img src="../work/construction-95.png" alt=""/><span>Construction 95</span></div>
+      <div class="device"><img src="../work/florida-impact.png" alt=""/><span>Florida Impact</span></div>
+      <div class="device"><img src="../work/doctor-yachts.png" alt=""/><span>Doctor Yachts</span></div>
+    </div>
+  </div>
+  <div class="veil"></div>
+  <div class="copy">
+    <p style="letter-spacing:.16em;text-transform:uppercase;font-size:12px;">Royal Eagle · Est. 2014 · Rated 5.0 on Google</p>
+    <h1>The work moves. The studio stays.</h1>
+    <p>Six live sites behind the headline. AI, marketing, email, and web design for South Florida. 754-233-4037.</p>
+    <div class="btns">
+      <a class="primary" href="/contact?interest=consultation">Schedule a Consultation</a>
+      <a class="ghost" href="/work">See our work</a>
+    </div>
+  </div>
+</section>
+<nav class="strip" aria-label="Services">
+  <a href="/ai-services"><strong>01 AI</strong><span>Set up, fix, improve, move.</span></a>
+  <a href="/consulting"><strong>02 Leadership</strong><span>Fractional CMO and CTO.</span></a>
+  <a href="/service?s=marketing"><strong>03 Growth</strong><span>Search and ads oversight.</span></a>
+  <a href="/email-marketing"><strong>04 Email</strong><span>Lists, newsletters, sequences.</span></a>
+  <a href="/web-design"><strong>05 Web</strong><span>WordPress and custom sites.</span></a>
+</nav>
+<section class="more">
+  <h2>The sites in the scroll are live.</h2>
+  <p>Doctor Yachts, Florida Impact Windows &amp; Doors, Construction 95, Yellow Plumbing, Capital Business Funding, and Green Coast Capital. The first conversation is free.</p>
+</section>
+</body>
+</html>
