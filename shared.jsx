@@ -47,7 +47,6 @@ function BrandLockup() {
   return (
     <span className="brand-lockup">
       <span className="brand-name">Royal Eagle Web</span>
-      <span className="brand-sub">Design Studio</span>
     </span>
   );
 }
@@ -141,7 +140,7 @@ function Footer() {
   const cols = [
     { title: "Practice", links: [
       { t: "Work", h: "/work" },
-      { t: "Studio", h: "/about" },
+      { t: "About", h: "/about" },
       { t: "Consulting", h: "/consulting" },
       { t: "Contact", h: "/contact" },
       { t: "FAQ", h: "/faq" },
@@ -179,7 +178,7 @@ function Footer() {
             <EagleMark/>
             <BrandLockup/>
           </a>
-          <p>A Fort Lauderdale studio, since 2014. Rated 5.0 on Google.</p>
+          <p>Royal Eagle Web, since 2014. Rated 5.0 on Google.</p>
           <a className="site-foot-cta" href="/contact?interest=consultation">Schedule a Consultation</a>
           <address>
             <a href="https://share.google/idV4zjUrBGsrRtZ19" target="_blank" rel="noopener">4440 Inverrary Blvd<br/>Lauderhill, FL 33319</a>
@@ -234,7 +233,7 @@ function CTA({ title = "Ready to grow? Let's talk.", sub = "Tell us what you nee
         {photo && <img className="cta-photo" src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} loading="lazy"/>}
         <div>
           <div className="cta-eagle"><EagleCrest size={120} glow={false}/></div>
-          <div className="kicker kicker-center"><span className="kicker-dot"></span>The studio</div>
+          <div className="kicker kicker-center"><span className="kicker-dot"></span>Royal Eagle Web</div>
           <h2 className="cta-title" dangerouslySetInnerHTML={{ __html: title }}></h2>
           <p className="cta-sub">{sub}</p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'wrap', position: 'relative', zIndex: 2 }}>
@@ -274,7 +273,7 @@ function FloatingCTA() {
             <button className="fcta-close" onClick={() => setOpen(false)} aria-label="Close">×</button>
           </div>
           <div className="fcta-greeting">
-            <strong>Royal Eagle, since 2014.</strong> Ask anything — the studio answers the phone and the inbox.
+            <strong>Royal Eagle, since 2014.</strong> Ask anything — we answers the phone and the inbox.
           </div>
           <div className="fcta-actions">
             <a href="tel:+17542334037" className="fcta-action">
@@ -287,7 +286,7 @@ function FloatingCTA() {
             <a href="mailto:roy@royaleagleweb.com" className="fcta-action">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 8l9 6 9-6M3 7h18v10c0 1-.4 1.4-1.4 1.4H4.4C3.4 18.4 3 18 3 17z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/></svg>
               <div>
-                <div className="fcta-action-t">Email the studio</div>
+                <div className="fcta-action-t">Email us</div>
                 <div className="fcta-action-s">roy@royaleagleweb.com</div>
               </div>
             </a>
@@ -339,7 +338,7 @@ function CTAStrip({ variant = "default", heading, sub, primary, secondary, prima
 }
 
 // ---- Inline "ask a human" callout — drop mid-content in long pages ----
-function MeetYourLead({ name = "Royal Eagle", role = "Fort Lauderdale studio", quote = "Send a note and you'll hear back from the studio — not a chatbot — within one business day." }) {
+function MeetYourLead({ name = "Royal Eagle", role = "Royal Eagle Web", quote = "Send a note and you'll hear back from us — not a chatbot — within one business day." }) {
   return (
     <aside className="meet-lead">
       <figure className="ml-photo ml-photo-mark">

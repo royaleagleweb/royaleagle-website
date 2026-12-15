@@ -3,15 +3,15 @@
 const YACHT_FAQS = [
   {
     q: "Do you design yacht websites in Fort Lauderdale?",
-    a: "We built the live site for Doctor Yachts. We are a Fort Lauderdale–area studio — not a yacht-marketing agency and not a YachtWorld shop.",
+    a: "We built the live site for Doctor Yachts. We are a Fort Lauderdale–area practice — not a yacht-marketing agency and not a YachtWorld shop.",
   },
   {
     q: "Do you integrate YachtWorld or brokerage feeds?",
-    a: "No. We do not list feed integrations we do not have. If you need a studio to design and build a site — and stay on it — that is the work.",
+    a: "No. We do not list feed integrations we do not have. If you need a practice to design and build a site — and stay on it — that is the work.",
   },
   {
     q: "Is Royal Eagle a marine advertising firm?",
-    a: "No. We are a web studio that built one live yacht site. Marine businesses who want a studio, not a yacht-ad firm, can call 754-233-4037.",
+    a: "No. We are Royal Eagle Web that built one live yacht site. Marine businesses who want a practice, not a yacht-ad firm, can call 754-233-4037.",
   },
 ];
 
@@ -21,7 +21,7 @@ function YachtWebsitesPage() {
   React.useEffect(() => {
     applyPageSeo({
       title: "Yacht Website Design Fort Lauderdale | Royal Eagle",
-      description: "Yacht website design in Fort Lauderdale from a studio that built Doctor Yachts (doctoryachts.com). Not a yacht-marketing agency. Rated 5.0 on Google. 754-233-4037.",
+      description: "Yacht website design in Fort Lauderdale from Royal Eagle Web, which built Doctor Yachts (doctoryachts.com). Not a yacht-marketing agency. Rated 5.0 on Google. 754-233-4037.",
       canonical: "yacht-websites",
       keywords: "yacht website design fort lauderdale, yacht website, marine website fort lauderdale",
       breadcrumbs: [
@@ -31,7 +31,7 @@ function YachtWebsitesPage() {
       ],
       service: {
         name: "Yacht website design",
-        description: "A Fort Lauderdale studio that built a live yacht site. Not a yacht-marketing agency.",
+        description: "Royal Eagle Web that built a live yacht site. Not a yacht-marketing agency.",
       },
       faq: YACHT_FAQS,
     });
@@ -42,17 +42,17 @@ function YachtWebsitesPage() {
       <PageHero
         kicker="Marine"
         title='Yacht website design<br/><span class="gradient-text">in Fort Lauderdale.</span>'
-        sub={<>We built the live site for Doctor Yachts. We are a studio — not a yacht-advertising firm. 754-233-4037. <span className="re-hub-trail"><a href="/services">Services</a> · <a href="/wordpress">WordPress</a> · <a href="/contractor-websites">Contractor websites</a> · <a href="/case?s=doctor-yachts">Doctor Yachts</a> · <a href="/work">Selected work</a></span></>}
+        sub={<>We built the live site for Doctor Yachts. We are Royal Eagle Web — not a yacht-advertising firm. 754-233-4037. <span className="re-hub-trail"><a href="/services">Services</a> · <a href="/wordpress">WordPress</a> · <a href="/contractor-websites">Contractor websites</a> · <a href="/case?s=doctor-yachts">Doctor Yachts</a> · <a href="/work">Selected work</a></span></>}
       />
 
       <section className="section">
         <div className="section-head">
           <div className="kicker"><span className="kicker-dot"></span>The honest pitch</div>
-          <h2 className="section-title">One live yacht site. A studio.</h2>
+          <h2 className="section-title">One live yacht site. A practice.</h2>
         </div>
         <div className="kw-copy">
-          <p>Royal Eagle is a Fort Lauderdale–area web studio. We designed and built <strong>Doctor Yachts</strong> — live at doctoryachts.com. That is the marine proof we will put on this page.</p>
-          <p>We do not claim to be a yacht-marketing agency. We do not list YachtWorld feeds, inventory integrations, or a marine roster we do not have. If you run a marine business and want a studio that will stay on the site — not a yacht-ad firm — call the studio.</p>
+          <p>Royal Eagle is a Fort Lauderdale–area practice. We designed and built <strong>Doctor Yachts</strong> — live at doctoryachts.com. That is the marine proof we will put on this page.</p>
+          <p>We do not claim to be a yacht-marketing agency. We do not list YachtWorld feeds, inventory integrations, or a marine roster we do not have. If you run a marine business and want a practice that will stay on the site — not a yacht-ad firm — call us.</p>
         </div>
       </section>
 

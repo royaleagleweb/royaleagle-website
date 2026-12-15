@@ -102,7 +102,7 @@ const LOCAL_BUSINESS_LD = {
   url: SITE.domain,
   logo: SITE.domain + "/logo.png",
   image: SITE.defaultOgImage,
-  description: "Hands-on web design, web development, marketing, and AI services for South Florida businesses. Fort Lauderdale–area studio in Lauderhill, founded 2014.",
+  description: "Hands-on web design, web development, marketing, and AI services for South Florida businesses. Fort Lauderdale–area practice in Lauderhill, founded 2014.",
   telephone: SITE.phone,
   email: SITE.email,
   foundingDate: SITE.founded,
@@ -186,7 +186,7 @@ function applyPageSeo(opts) {
 
   // Description
   const finalDesc = description ||
-    "Royal Eagle is a hands-on web design, web development, and digital marketing studio in the Fort Lauderdale area. Serving Broward, Miami-Dade, and Palm Beach since 2014. Rated 5.0 on Google.";
+    "Royal Eagle is a hands-on web design, web development, and digital marketing practice in the Fort Lauderdale area. Serving Broward, Miami-Dade, and Palm Beach since 2014. Rated 5.0 on Google.";
   setOrReplaceMeta("name", "description", finalDesc);
   if (keywords) setOrReplaceMeta("name", "keywords", keywords);
   if (noindex) {

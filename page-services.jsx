@@ -4,10 +4,10 @@ const KEYWORD_PAGES = [
   { href: "/ai-services", t: "AI services", d: "Set up, fix, improve, or move the assistant you already use. Done with you, or done for you. A free consultation to start." },
   { href: "/consulting", t: "Consulting", d: "Fractional CMO, fractional CTO, and practical AI consulting. Operator experience. A free consultation to start." },
   { href: "/email-marketing", t: "Email marketing", d: "Campaign strategy, list building, newsletters, and simple automated sequences. A free consultation to start." },
-  { href: "/web-design", t: "Web design", d: "Web design in Fort Lauderdale. WordPress and custom sites from a Lauderhill studio, since 2014." },
-  { href: "/wordpress", t: "WordPress", d: "Build and maintain WordPress and Elementor sites. Fort Lauderdale studio, Lauderhill address." },
-  { href: "/contractor-websites", t: "Contractor websites", d: "Construction, plumbing, and windows sites — a South Florida studio, not a national factory." },
-  { href: "/yacht-websites", t: "Yacht websites", d: "We built the live Doctor Yachts site. A studio, not a yacht-advertising firm." },
+  { href: "/web-design", t: "Web design", d: "Web design in Fort Lauderdale. WordPress and custom sites from a Lauderhill office, since 2014." },
+  { href: "/wordpress", t: "WordPress", d: "Build and maintain WordPress and Elementor sites. Royal Eagle Web, Lauderhill address." },
+  { href: "/contractor-websites", t: "Contractor websites", d: "Construction, plumbing, and windows sites — Royal Eagle Web, not a national factory." },
+  { href: "/yacht-websites", t: "Yacht websites", d: "We built the live Doctor Yachts site. A practice, not a yacht-advertising firm." },
 ];
 
 function ServicesHub() {
@@ -15,7 +15,7 @@ function ServicesHub() {
   React.useEffect(() => {
     applyPageSeo({
       title: "Web Design & Digital Marketing Services in Fort Lauderdale",
-      description: "WordPress, custom sites, contractor and yacht websites, hosting, and marketing from a Fort Lauderdale studio. Rated 5.0 on Google. 754-233-4037.",
+      description: "WordPress, custom sites, contractor and yacht websites, hosting, and marketing from Royal Eagle Web. Rated 5.0 on Google. 754-233-4037.",
       canonical: "services",
       keywords: "web design services fort lauderdale, wordpress development fort lauderdale, contractor website design florida",
       breadcrumbs: [{ name: "Home", url: "/" }, { name: "Services" }],
@@ -26,7 +26,7 @@ function ServicesHub() {
       <PageHero
         kicker="Services"
         title='Web, WordPress,<br/><span class="gradient-text">marketing, upkeep.</span>'
-        sub="The work the studio actually does. Start with web design, WordPress, contractor websites, or yacht websites — then the rest of the list."
+        sub="The work we actually does. Start with web design, WordPress, contractor websites, or yacht websites — then the rest of the list."
       />
       <section className="section" id="keyword-pages">
         <div className="section-head">
@@ -62,7 +62,7 @@ function ServicesHub() {
             <div className="svc-hub-grid">
               {items.map(s => (
                 <a key={s.slug} href={`/service?s=${s.slug}`} className="svc-hub-card">
-                  {s.img ? <figure className="svc-hub-img"><img src={s.img} alt="A live site from the studio" loading="lazy"/></figure> : null}
+                  {s.img ? <figure className="svc-hub-img"><img src={s.img} alt="A live site from we" loading="lazy"/></figure> : null}
                   <div className="svc-hub-body">
                     <h3 className="svc-hub-t">{s.title}</h3>
                     <p className="svc-hub-d">{s.hero}</p>

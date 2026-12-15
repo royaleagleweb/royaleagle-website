@@ -1,47 +1,61 @@
-function HeroStage() {
-  const site = CASE_STUDIES[0];
+function SiteMarquee({ reverse }) {
+  const tiles = [...CASE_STUDIES, ...CASE_STUDIES].map((cs, i) => (
+    <a key={cs.slug + (reverse ? "r" : "f") + i} className="v5-device" href={cs.url} target="_blank" rel="noopener" tabIndex={-1}>
+      <img src={cs.shot} alt="" width="640" height="400" loading="lazy"/>
+      <span>{cs.brand}</span>
+    </a>
+  ));
   return (
-    <div className="re-stage">
-      <a className="re-browser" href={site.url} target="_blank" rel="noopener">
-        <div className="re-browser-bar" aria-hidden="true">
-          <span></span><span></span><span></span>
-          <em>{site.brand}</em>
-        </div>
-        <img src={site.shot} width="1440" height="900" alt={`${site.brand} live website`}/>
-      </a>
-      <aside className="re-stage-card">
-        <h2>Lead follow-up</h2>
-        <ol>
-          <li><span>1</span> A form comes in</li>
-          <li><span>2</span> A next step goes out</li>
-          <li><span>3</span> A person can take the call</li>
-        </ol>
-      </aside>
+    <div className={reverse ? "v5-track v5-track-rev" : "v5-track"} aria-hidden="true">
+      {tiles}
     </div>
   );
 }
 
 function Hero() {
   return (
-    <section className="re-hero">
-      <div className="re-mesh" aria-hidden="true"></div>
-      <div className="re-hero-inner">
-        <div className="re-hero-copy">
-          <h1 className="re-hero-title">
-            AI and business<br/>solutions that <span className="re-hit">grow</span><br/>your company.
-          </h1>
-          <p className="re-hero-sub">AI automation, growth strategy, and fractional CMO/CTO leadership for South Florida businesses, plus the websites to back it up. Est. 2014.</p>
-          <div className="re-hero-ctas">
-            <a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a>
-            <a href="/work" className="btn btn-ink">See Our Work</a>
-          </div>
-          <ul className="re-trust">
-            <li><span className="re-stars" aria-hidden="true">★★★★★</span> Rated 5.0 on Google</li>
-            <li>Est. 2014</li>
-            <li><a href="tel:+17542334037">754-233-4037</a></li>
-          </ul>
+    <section className="v5-hero">
+      <div className="v5-marquee">
+        <SiteMarquee/>
+        <SiteMarquee reverse/>
+      </div>
+      <div className="v5-veil" aria-hidden="true"></div>
+      <div className="v5-copy">
+        <p className="v5-kicker">Royal Eagle Web · South Florida</p>
+        <h1>AI that actually works for your business.</h1>
+        <p className="v5-sub">Just getting started or stuck? We figure out what’s right for you, then set up the automations that solve real problems.</p>
+        <div className="re-hero-ctas">
+          <a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a>
+          <a href="/work" className="btn btn-ink">See Our Work</a>
         </div>
-        <HeroStage/>
+        <ul className="re-trust">
+          <li><span className="re-stars" aria-hidden="true">★★★★★</span> Rated 5.0 on Google</li>
+          <li>Est. 2014</li>
+          <li><a href="tel:+17542334037">754-233-4037</a></li>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function WhereNow() {
+  const tiles = [
+    { href: "/ai-services", t: "Getting started with AI", d: "You have not set an assistant up yet, and you want a straight answer on whether it belongs in the work." },
+    { href: "/ai-services", t: "Stuck with AI", d: "It is set up, and it is not working. A connector that will not authorize, or an automation that half-runs." },
+    { href: "/ai-automation-lauderhill", t: "Automation", d: "Save time on the repetitive steps you still do by hand." },
+    { href: "/consulting", t: "Problem solving", d: "You want to know what is right for your business before anyone builds." },
+  ];
+  return (
+    <section className="v5-where" aria-labelledby="where-title">
+      <h2 id="where-title">Where are you with AI?</h2>
+      <div className="v5-tiles">
+        {tiles.map(tile => (
+          <a key={tile.t} className="v5-tile" href={tile.href}>
+            <strong>{tile.t}</strong>
+            <p>{tile.d}</p>
+            <span>Schedule a Consultation</span>
+          </a>
+        ))}
       </div>
     </section>
   );
@@ -77,10 +91,10 @@ function Studio() {
     <section className="re-studio" id="studio">
       <div className="re-studio-grid">
         <div>
-          <p className="re-studio-kicker">The studio</p>
+          <p className="re-studio-kicker">Royal Eagle Web</p>
           <h2 className="re-studio-title">A Fort Lauderdale practice, since 2014.</h2>
           <div className="re-studio-copy">
-            <p>Royal Eagle is a senior-level studio for thoughtful WordPress and custom websites. We work with South Florida businesses that want a site that holds up — and a studio that stays in the work.</p>
+            <p>Royal Eagle Web builds thoughtful WordPress and custom websites. We work with South Florida businesses that want a site that holds up — and we stay in the work.</p>
             <p>The practice is based at 4440 Inverrary Blvd in Lauderhill, about eight minutes from the Sawgrass. Websites, WordPress, custom builds, marketing, and a little AI when it actually helps.</p>
             <p>When a project needs extra hands, we bring in senior specialists — and we say so. No invented leadership grid. No headcount costume.</p>
           </div>
@@ -117,7 +131,7 @@ function Studio() {
 
 function Credibility() {
   return (
-    <section className="re-cred" aria-label="Studio facts and selected work">
+    <section className="re-cred" aria-label="Facts and selected work">
       <ul className="re-cred-facts">
         <li><strong>Est. 2014</strong><span>Fort Lauderdale</span></li>
         <li><strong>Rated 5.0</strong><span>on Google</span></li>
@@ -153,15 +167,15 @@ function Pillars() {
     { href: "/ai-services", t: "AI Consulting & Automations", d: "Set up, fix, improve, or move the assistant you already use. ChatGPT, Claude, Gemini, Grok, or Copilot, on your accounts.", icon: <LineIcon><circle cx="8" cy="16" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="24" cy="16" r="2"/><circle cx="16" cy="24" r="2"/><path d="M10 16h4M16 10v4M20 16h-4M16 20v-4"/></LineIcon> },
     { href: "/consulting", t: "Fractional CMO/CTO", d: "Part-time marketing and technical leadership. Strategy, search, ads oversight, the stack, vendors, and a roadmap.", icon: <LineIcon><circle cx="12" cy="11" r="3"/><circle cx="21" cy="12" r="2.3"/><path d="M6 25c.9-3.4 3-5.2 6-5.2s5.1 1.8 6 5.2M18.5 25c.5-2.2 1.8-3.4 3.8-3.4 1.5 0 2.6.6 3.3 2"/></LineIcon> },
     { href: "/service?s=marketing", t: "Marketing & Growth Strategy", d: "Local SEO, search, and paid ads oversight when that is the right spend. The pages and the follow-up that match the offer.", icon: <LineIcon><circle cx="14" cy="14" r="6"/><path d="M18.5 18.5L25 25M14 11v3M14 17h.01"/></LineIcon> },
-    { href: "/web-design", t: "Web Design & Development", d: "WordPress and custom sites from the Lauderhill studio, since 2014. Designed, built, then looked after.", icon: <LineIcon><rect x="5" y="6" width="22" height="15" rx="1"/><path d="M12 26h8M16 21v5M11 13l2.5 2.5L11 18M17 16h5"/></LineIcon> },
+    { href: "/web-design", t: "Web Design & Development", d: "WordPress and custom sites from our Lauderhill office, since 2014. Designed, built, then looked after.", icon: <LineIcon><rect x="5" y="6" width="22" height="15" rx="1"/><path d="M12 26h8M16 21v5M11 13l2.5 2.5L11 18M17 16h5"/></LineIcon> },
     { href: "/email-marketing", t: "Email Marketing", d: "Campaign strategy, list building, newsletters, and simple automated sequences. Setup so mail can land, and a report of opens and clicks.", icon: <LineIcon><rect x="5" y="8" width="22" height="16" rx="1"/><path d="M5 9l11 8 11-8"/></LineIcon> },
   ];
   return (
-    <section className="re-band" id="consulting" aria-labelledby="pillars-title">
+    <section className="re-band v5-services" id="consulting" aria-labelledby="pillars-title">
       <div className="re-band-head">
         <div>
           <p className="re-band-k">What we do</p>
-          <h2 id="pillars-title" className="re-band-title">Five ways to hire the studio.</h2>
+          <h2 id="pillars-title" className="re-band-title">Five ways to hire us.</h2>
           <p className="re-band-lede">Consulting is Roy Bachar — Director of Marketing and Web at a business lending company, and the person who has run this practice since 2014. <a href="/consulting">Read the consulting page</a>.</p>
         </div>
         <a href="/services" className="re-band-more">All services</a>
@@ -170,7 +184,7 @@ function Pillars() {
         <DoCard p={pillars[0]} n="01"/>
         <figure className="re-bento-photo">
           <img src="images/people/laptop-review.webp" width="1100" height="734" alt="Two colleagues reviewing work on a laptop" loading="lazy"/>
-          <figcaption>Stock photograph. Not the studio and not a client.</figcaption>
+          <figcaption>Stock photograph. Not us and not a client.</figcaption>
         </figure>
         {pillars.slice(1).map((p, i) => <DoCard key={p.t} p={p} n={String(i + 2).padStart(2, "0")}/>)}
       </div>
@@ -212,7 +226,7 @@ function SEOBlock() {
         <div>
           <h2>Web Design in Fort Lauderdale, FL</h2>
           <p>
-            Royal Eagle is a <strong>web design and web development studio</strong> based at 4440 Inverrary Blvd in Lauderhill, FL. Since 2014 the studio has built <strong>custom websites, WordPress sites, and marketing</strong> for South Florida businesses. Rated 5.0 on Google.
+            Royal Eagle is a <strong>web design and web development practice</strong> based at 4440 Inverrary Blvd in Lauderhill, FL. Since 2014 we have built <strong>custom websites, WordPress sites, and marketing</strong> for South Florida businesses. Rated 5.0 on Google.
           </p>
           <p>
             Every engagement is hands-on. It is a small practice on purpose.
@@ -250,6 +264,7 @@ function HomePage() {
   return (
     <PageShell active="home">
       <Hero/>
+      <WhereNow/>
       <Marquee/>
       <SelectWork/>
       <Credibility/>

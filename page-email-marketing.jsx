@@ -11,7 +11,7 @@ function EmailMarketingPage() {
   React.useEffect(() => {
     applyPageSeo({
       title: "Email Marketing | Royal Eagle",
-      description: "Email campaigns, lists, newsletters, and sequences from a Fort Lauderdale studio at 4440 Inverrary Blvd, Lauderhill. Rated 5.0 on Google. 754-233-4037.",
+      description: "Email campaigns, lists, newsletters, and sequences from Royal Eagle Web at 4440 Inverrary Blvd, Lauderhill. Rated 5.0 on Google. 754-233-4037.",
       canonical: "/email-marketing",
       keywords: "email marketing fort lauderdale, newsletter campaigns, email sequences south florida",
       breadcrumbs: [
@@ -22,7 +22,7 @@ function EmailMarketingPage() {
       service: {
         type: "Email marketing",
         name: "Email marketing",
-        description: "Campaign strategy, list building, newsletters, promotional campaigns, and automated email sequences from a Fort Lauderdale–area studio.",
+        description: "Campaign strategy, list building, newsletters, promotional campaigns, and automated email sequences from a Fort Lauderdale–area practice.",
       },
       faq: EMAIL_FAQS,
     });
@@ -33,14 +33,14 @@ function EmailMarketingPage() {
       <PageHero
         kicker="Email marketing"
         title='Email that goes to<br/><span class="gradient-text">people who asked.</span>'
-        sub={<>Campaigns, lists, and sequences from the Fort Lauderdale studio. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. <a href="/services">Services</a> · <a href="/consulting">Consulting</a> · <a href="/contact">Contact</a></>}
+        sub={<>Campaigns, lists, and sequences from our Lauderhill office. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. <a href="/services">Services</a> · <a href="/consulting">Consulting</a> · <a href="/contact">Contact</a></>}
         actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
 
       <section className="section re-consult-people">
         <figure className="re-people-fig">
           <img src="images/people/meeting.webp" width="960" height="640" alt="People gathered around a table reviewing work on a tablet" loading="lazy"/>
-          <figcaption>Stock photograph. Not the studio and not a client.</figcaption>
+          <figcaption>Stock photograph. Not us and not a client.</figcaption>
         </figure>
         <div>
           <div className="section-head">
@@ -48,7 +48,7 @@ function EmailMarketingPage() {
             <h2 className="section-title">A list, a reason to write, and a report you can read.</h2>
           </div>
           <div className="kw-copy">
-            <p>Royal Eagle is a Fort Lauderdale–area studio at <strong>4440 Inverrary Blvd in Lauderhill</strong>. Founded in 2014. Roy Bachar does the work. Rated 5.0 on Google.</p>
+            <p>Royal Eagle is a Fort Lauderdale–area practice at <strong>4440 Inverrary Blvd in Lauderhill</strong>. Founded in 2014. Roy Bachar does the work. Rated 5.0 on Google.</p>
             <p>Email marketing is the campaigns and the list behind them. We do not buy addresses, and we do not publish a result we have not earned on your account.</p>
           </div>
         </div>
