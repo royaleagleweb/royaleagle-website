@@ -83,6 +83,7 @@ function Nav({ active }) {
   const [open, setOpen] = React.useState(false);
   const [condensed, setCondensed] = React.useState(false);
   const [pulse, setPulse] = React.useState(false);
+  const [section, setSection] = React.useState("");
   const pulsed = React.useRef(false);
   React.useEffect(() => {
     document.body.classList.toggle("nav-lock", open);
@@ -111,6 +112,16 @@ function Nav({ active }) {
     };
   }, []);
   React.useEffect(() => {
+    if (!document.querySelector(".v8-hero")) return;
+    const names = { work: "work", process: "process", about: "about", talk: "contact" };
+    const watched = Object.keys(names).map(id => document.getElementById(id)).filter(Boolean);
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) setSection(names[entry.target.id]); });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+    watched.forEach(el => spy.observe(el));
+    return () => spy.disconnect();
+  }, []);
+  React.useEffect(() => {
     const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -126,7 +137,7 @@ function Nav({ active }) {
           <div className="site-nav-links">
             {NAV_LINKS.map(l => (
               <div key={l.t} className={l.children ? "site-nav-item has-drop" : "site-nav-item"}>
-                <a href={l.h} className={`site-nav-top${l.keys.includes(active) ? " is-active" : ""}`} aria-current={l.keys.includes(active) ? "page" : undefined}>{l.t}</a>
+                <a href={l.h} className={`site-nav-top${l.keys.includes(active) ? " is-active" : ""}${section && section === ({ Work: "work", Process: "process", About: "about", Contact: "contact" }[l.t]) ? " is-section" : ""}`} aria-current={l.keys.includes(active) ? "page" : undefined}>{l.t}</a>
                 {l.children && (
                   <div className="site-nav-drop">
                     {l.children.map(c => (
