@@ -13,10 +13,17 @@ function ContactForm() {
   const [error, setError] = React.useState("");
   const [fields, setFields] = React.useState(() => {
     let service = "";
+    let message = "";
     try {
-      if (new URLSearchParams(window.location.search).get("interest") === "consultation") service = "Consultation";
+      const q = new URLSearchParams(window.location.search);
+      if (q.get("interest") === "consultation" || q.get("where")) service = "Consultation";
+      message = q.get("message") || "";
+      if (!message) {
+        const stored = JSON.parse(localStorage.getItem("re-quiz") || "null");
+        if (stored && stored.message) message = stored.message;
+      }
     } catch (e) {}
-    return { name: "", company: "", email: "", phone: "", service, message: "" };
+    return { name: "", company: "", email: "", phone: "", service, message };
   });
 
   const [errors, setErrors] = React.useState({});
@@ -48,7 +55,10 @@ function ContactForm() {
         ...fields,
       });
       setSending(false);
-      if (result.success) setSubmitted(true);
+      if (result.success) {
+        setSubmitted(true);
+        if (typeof trackEvent === "function") trackEvent("form_submit", { form: "contact" });
+      }
       else setError("Something went wrong. Please try again or call us at 754-233-4037.");
     } catch (err) {
       setSending(false);
@@ -64,8 +74,9 @@ function ContactForm() {
           <p className="contact-lede">Tell us about your project. We'll come back within one business day with a real plan — not a sales pitch.</p>
           <div className="contact-meta">
             <div className="cm-row">
-              <div className="cm-label">Call</div>
-              <a href="tel:+17542334037" className="cm-val">754-233-4037</a>
+              <div className="cm-label">Phone</div>
+              <a href="tel:+17542334037" className="cm-val" data-cta="call">Call 754-233-4037</a>
+              <a href="sms:+17542334037" className="cm-val" data-cta="text">Text 754-233-4037</a>
             </div>
             <div className="cm-row">
               <div className="cm-label">Email</div>
@@ -141,7 +152,7 @@ function ContactForm() {
                 <textarea id="contact-message" name="message" rows="5" placeholder="What are you trying to do? What's working? What isn't?" value={fields.message} onChange={e => setFields({...fields, message: e.target.value})}></textarea>
               </label>
               {error && <p style={{ color: '#e55', fontSize: '0.9rem', margin: '0' }}>{error}</p>}
-              <button type="submit" className="btn btn-gold" style={{ width: '100%', justifyContent: 'center' }} disabled={sending}>
+              <button type="submit" className="btn btn-gold" data-cta="contact-form" style={{ width: '100%', justifyContent: 'center' }} disabled={sending}>
                 {sending ? "Sending…" : "Send message"}
                 {!sending && <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>}
               </button>

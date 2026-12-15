@@ -105,12 +105,12 @@ function AiServices({ lead = true }) {
           <article className="ai-way">
             <h3>Done with you</h3>
             <p>An expert walks you through it on your own computer, so you learn it and can run it after we leave.</p>
-            <a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a>
+            <a href="/contact?interest=consultation" className="btn btn-gold" data-cta="schedule">Schedule a Consultation</a>
           </article>
           <article className="ai-way ai-way-strong">
             <h3>Done for you</h3>
             <p>We build it on your accounts and hand it over working. You still own the logins.</p>
-            <a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a>
+            <a href="/contact?interest=consultation" className="btn btn-gold" data-cta="schedule">Schedule a Consultation</a>
           </article>
         </div>
 
@@ -161,6 +161,7 @@ function AiServices({ lead = true }) {
             ))}
           </div>
         </div>
+        <p className="re-next"><a className="btn btn-gold" data-cta="fix-ai" href="/contact?interest=consultation">Fix my AI setup</a></p>
       </div>
     </section>
   );

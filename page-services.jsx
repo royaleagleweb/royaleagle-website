@@ -62,7 +62,7 @@ function ServicesHub() {
             <div className="svc-hub-grid">
               {items.map(s => (
                 <a key={s.slug} href={`/service?s=${s.slug}`} className="svc-hub-card">
-                  {s.img ? <figure className="svc-hub-img"><img src={s.img} alt="A live site from we" loading="lazy"/></figure> : null}
+                  {s.img ? <figure className="svc-hub-img"><img src={s.img} alt="A live client website" loading="lazy"/></figure> : null}
                   <div className="svc-hub-body">
                     <h3 className="svc-hub-t">{s.title}</h3>
                     <p className="svc-hub-d">{s.hero}</p>

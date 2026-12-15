@@ -13,6 +13,18 @@ function SiteMarquee({ reverse }) {
 }
 
 function Hero() {
+  React.useEffect(() => {
+    const hero = document.querySelector(".v5-hero");
+    const glow = hero && hero.querySelector(".v6-glow");
+    if (!hero || !glow) return;
+    if (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const move = (e) => {
+      const r = hero.getBoundingClientRect();
+      glow.style.transform = `translate(${e.clientX - r.left - 140}px, ${e.clientY - r.top - 140}px)`;
+    };
+    hero.addEventListener("mousemove", move);
+    return () => hero.removeEventListener("mousemove", move);
+  }, []);
   return (
     <section className="v5-hero">
       <div className="v5-marquee">
@@ -20,43 +32,237 @@ function Hero() {
         <SiteMarquee reverse/>
       </div>
       <div className="v5-veil" aria-hidden="true"></div>
+      <div className="v6-glow" aria-hidden="true"></div>
       <div className="v5-copy">
         <p className="v5-kicker">Royal Eagle Web · South Florida</p>
         <h1>AI that actually works for your business.</h1>
         <p className="v5-sub">Just getting started or stuck? We figure out what’s right for you, then set up the automations that solve real problems.</p>
         <div className="re-hero-ctas">
-          <a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a>
-          <a href="/work" className="btn btn-ink">See Our Work</a>
+          <a href="/contact?interest=consultation" className="btn btn-gold" data-cta="hero">Schedule a Consultation</a>
+          <a href="/work" className="btn btn-ink" data-cta="see-work">See Our Work</a>
         </div>
         <ul className="re-trust">
           <li><span className="re-stars" aria-hidden="true">★★★★★</span> Rated 5.0 on Google</li>
           <li>Est. 2014</li>
-          <li><a href="tel:+17542334037">754-233-4037</a></li>
+          <li><a href="tel:+17542334037" data-cta="call">Call</a> · <a href="sms:+17542334037" data-cta="text">Text</a> 754-233-4037</li>
         </ul>
       </div>
     </section>
   );
 }
 
+const QUIZ_WHERE = [
+  { id: "start", label: "Getting started" },
+  { id: "stuck", label: "Stuck with AI" },
+  { id: "auto", label: "Automation" },
+  { id: "unsure", label: "Not sure what’s right" },
+];
+const QUIZ_GOAL = [
+  { id: "leads", label: "More leads" },
+  { id: "time", label: "Save time" },
+  { id: "fix", label: "Fix what’s broken" },
+  { id: "unsure", label: "Not sure" },
+];
+const QUIZ_START = {
+  "start|leads": "A first assistant on an account you already use, pointed at the form and the follow-up.",
+  "start|time": "One repetitive task named, then a simple workflow on the assistant you already pay for.",
+  "start|fix": "Nothing is running yet, so we get one path working before we talk about repairs.",
+  "start|unsure": "A short conversation about whether AI belongs in the work at all.",
+  "stuck|leads": "The follow-up that half-runs, so a next step can go out after a form.",
+  "stuck|time": "The scheduled task that stopped, put back on the repetitive step.",
+  "stuck|fix": "The connector or task that is failing. We get that one thing running.",
+  "stuck|unsure": "A look at what is already set up, then a plain yes or no on what to fix.",
+  "auto|leads": "A follow-up after a form or a missed call, so a person can take the conversation.",
+  "auto|time": "The steps you still do by hand, turned into a workflow you can see run.",
+  "auto|fix": "The automation that half-runs, repaired, with notes on what it does.",
+  "auto|unsure": "Which tasks are worth automating, and which should stay with a person.",
+  "unsure|leads": "How leads come in now, and whether an assistant, a page, or a follow-up is the first move.",
+  "unsure|time": "The repetitive work, and what is actually worth automating.",
+  "unsure|fix": "What is already broken, and whether to repair it or start simpler.",
+  "unsure|unsure": "The business first. We say what to do, and what to leave alone.",
+};
+
+function quizNote(whereId, goalId) {
+  const where = QUIZ_WHERE.find(w => w.id === whereId);
+  const goal = QUIZ_GOAL.find(g => g.id === goalId);
+  return `Where I am: ${where ? where.label : whereId}. Biggest goal: ${goal ? goal.label : goalId}.`;
+}
+
 function WhereNow() {
-  const tiles = [
-    { href: "/ai-services", t: "Getting started with AI", d: "You have not set an assistant up yet, and you want a straight answer on whether it belongs in the work." },
-    { href: "/ai-services", t: "Stuck with AI", d: "It is set up, and it is not working. A connector that will not authorize, or an automation that half-runs." },
-    { href: "/ai-automation-lauderhill", t: "Automation", d: "Save time on the repetitive steps you still do by hand." },
-    { href: "/consulting", t: "Problem solving", d: "You want to know what is right for your business before anyone builds." },
-  ];
+  React.useEffect(() => {
+    const root = document.getElementById("where");
+    if (!root) return;
+    const onChange = () => {
+      const w = root.querySelector('input[name="where"]:checked');
+      const g = root.querySelector('input[name="goal"]:checked');
+      if (w && !root.dataset.started) {
+        root.dataset.started = "1";
+        if (typeof trackEvent === "function") trackEvent("quiz_start", { where: w.value });
+      }
+      if (w && g) {
+        const message = quizNote(w.value, g.value);
+        const detail = { where: w.value, goal: g.value, message };
+        try { localStorage.setItem("re-quiz", JSON.stringify(detail)); } catch (e) {}
+        window.dispatchEvent(new CustomEvent("re-quiz", { detail }));
+        if (root.dataset.done !== `${w.value}|${g.value}`) {
+          root.dataset.done = `${w.value}|${g.value}`;
+          if (typeof trackEvent === "function") trackEvent("quiz_complete", { where: w.value, goal: g.value });
+        }
+      }
+    };
+    root.addEventListener("change", onChange);
+    return () => root.removeEventListener("change", onChange);
+  }, []);
   return (
-    <section className="v5-where" aria-labelledby="where-title">
+    <section className="v6-quiz" id="where" aria-labelledby="where-title">
       <h2 id="where-title">Where are you with AI?</h2>
-      <div className="v5-tiles">
-        {tiles.map(tile => (
-          <a key={tile.t} className="v5-tile" href={tile.href}>
-            <strong>{tile.t}</strong>
-            <p>{tile.d}</p>
-            <span>Schedule a Consultation</span>
-          </a>
-        ))}
+      <p className="v6-quiz-lead">Two questions. Then a starting point, not a pitch.</p>
+      {QUIZ_WHERE.map((item, i) => (
+        <input key={item.id} className="v6-radio" type="radio" name="where" id={"where-" + item.id} value={item.id} defaultChecked={i === 0}/>
+      ))}
+      {QUIZ_GOAL.map(item => (
+        <input key={item.id} className="v6-radio" type="radio" name="goal" id={"goal-" + item.id} value={item.id}/>
+      ))}
+      <fieldset className="v6-step">
+        <legend>1. Where are you?</legend>
+        <div className="v6-pills" role="radiogroup" aria-label="Where are you with AI?">
+          {QUIZ_WHERE.map(item => (
+            <label key={item.id} htmlFor={"where-" + item.id}>{item.label}</label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset className="v6-step">
+        <legend>2. Biggest goal?</legend>
+        <div className="v6-pills" role="radiogroup" aria-label="Biggest goal">
+          {QUIZ_GOAL.map(item => (
+            <label key={item.id} htmlFor={"goal-" + item.id}>{item.label}</label>
+          ))}
+        </div>
+      </fieldset>
+      <div className="v6-results">
+        {QUIZ_WHERE.map(w => QUIZ_GOAL.map(g => {
+          const key = w.id + "|" + g.id;
+          const message = quizNote(w.id, g.id);
+          const href = "/contact?interest=consultation&where=" + encodeURIComponent(w.id) + "&goal=" + encodeURIComponent(g.id) + "&message=" + encodeURIComponent(message);
+          return (
+            <article key={key} className={"v6-result w-" + w.id + " g-" + g.id}>
+              <p className="v6-sounds">Sounds like you</p>
+              <h3>Here’s where we’d start</h3>
+              <p>{QUIZ_START[key]}</p>
+              <a className="btn btn-gold" data-cta="quiz-book" href={href}>Book my free consultation</a>
+              <p className="v6-soft">Talk it through with Roy, no pressure.</p>
+            </article>
+          );
+        }))}
       </div>
+    </section>
+  );
+}
+
+function readQuizPrefill() {
+  let where = "";
+  let message = "";
+  try {
+    const q = new URLSearchParams(window.location.search);
+    const stored = JSON.parse(localStorage.getItem("re-quiz") || "null");
+    where = q.get("where") || (stored && stored.where) || "";
+    message = q.get("message") || (stored && stored.message) || "";
+  } catch (e) {}
+  return { where, message };
+}
+
+function HomeConsult() {
+  const [fields, setFields] = React.useState({ name: "", email: "", phone: "", where: "", message: "" });
+  const noteTouched = React.useRef(false);
+  const [errors, setErrors] = React.useState({});
+  const [sent, setSent] = React.useState(false);
+  const [sending, setSending] = React.useState(false);
+  const [error, setError] = React.useState("");
+  React.useEffect(() => {
+    const apply = (detail) => {
+      if (!detail) return;
+      setFields(prev => ({
+        ...prev,
+        where: detail.where || prev.where,
+        message: noteTouched.current ? prev.message : (detail.message || prev.message),
+      }));
+    };
+    apply(readQuizPrefill());
+    const onQuiz = (e) => apply(e.detail);
+    window.addEventListener("re-quiz", onQuiz);
+    return () => window.removeEventListener("re-quiz", onQuiz);
+  }, []);
+  function validate(next = fields) {
+    const e = {};
+    if (next.name.trim().length < 2) e.name = "Add your name.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(next.email.trim())) e.email = "Use an email we can reply to.";
+    const digits = next.phone.replace(/\D/g, "");
+    if (digits && digits.length < 7) e.phone = "That number looks short, or leave it blank.";
+    if (!next.where) e.where = "Pick where you are with AI.";
+    return e;
+  }
+  function blur(key) {
+    const next = validate();
+    setErrors(prev => ({ ...prev, [key]: next[key] || "" }));
+  }
+  async function onSubmit(e) {
+    e.preventDefault();
+    const next = validate();
+    setErrors(next);
+    if (Object.keys(next).length) return;
+    setSending(true); setError("");
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/roy@royaleagleweb.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ _subject: `Consultation from ${fields.name} — Royal Eagle`, ...fields }),
+      });
+      const result = await res.json();
+      setSending(false);
+      if (result.success) {
+        setSent(true);
+        if (typeof trackEvent === "function") trackEvent("form_submit", { form: "home-consult", where: fields.where });
+      } else setError("Something went wrong. Call or text 754-233-4037.");
+    } catch (err) {
+      setSending(false);
+      setError("Something went wrong. Call or text 754-233-4037.");
+    }
+  }
+  return (
+    <section className="v6-talk" id="talk" aria-labelledby="talk-title">
+      <div>
+        <p className="re-band-k">Talk to us</p>
+        <h2 id="talk-title">Talk it through with Roy, no pressure.</h2>
+        <p>The first conversation is free. Call, text, or leave three lines.</p>
+        <p className="v6-phones">
+          <a href="tel:+17542334037" data-cta="call">Call 754-233-4037</a>
+          <a href="sms:+17542334037" data-cta="text">Text 754-233-4037</a>
+        </p>
+      </div>
+      {sent ? (
+        <div className="v6-success"><h3>Message received.</h3><p>We’ll reply within one business day. You can also call or text 754-233-4037.</p></div>
+      ) : (
+        <form id="home-consult" className="v6-form" onSubmit={onSubmit} noValidate>
+          <label htmlFor="hc-name">Name<input id="hc-name" name="name" autoComplete="name" required aria-invalid={errors.name ? "true" : "false"} value={fields.name} onChange={e => setFields({ ...fields, name: e.target.value })} onBlur={() => blur("name")}/></label>
+          {errors.name ? <span className="field-error">{errors.name}</span> : null}
+          <label htmlFor="hc-email">Email<input id="hc-email" name="email" type="email" autoComplete="email" required aria-invalid={errors.email ? "true" : "false"} value={fields.email} onChange={e => setFields({ ...fields, email: e.target.value })} onBlur={() => blur("email")}/></label>
+          {errors.email ? <span className="field-error">{errors.email}</span> : null}
+          <label htmlFor="hc-phone">Phone, optional<input id="hc-phone" name="phone" type="tel" autoComplete="tel" aria-invalid={errors.phone ? "true" : "false"} value={fields.phone} onChange={e => setFields({ ...fields, phone: e.target.value })} onBlur={() => blur("phone")}/></label>
+          {errors.phone ? <span className="field-error">{errors.phone}</span> : null}
+          <label htmlFor="hc-where">Where are you with AI?
+            <select id="hc-where" name="where" required aria-invalid={errors.where ? "true" : "false"} value={fields.where} onChange={e => setFields({ ...fields, where: e.target.value })} onBlur={() => blur("where")}>
+              <option value="">Pick one</option>
+              {QUIZ_WHERE.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+            </select>
+          </label>
+          {errors.where ? <span className="field-error">{errors.where}</span> : null}
+          <label htmlFor="hc-message">Short note
+            <textarea id="hc-message" name="message" rows="3" value={fields.message} onChange={e => { noteTouched.current = true; setFields({ ...fields, message: e.target.value }); }}></textarea>
+          </label>
+          {error ? <p className="field-error">{error}</p> : null}
+          <button className="btn btn-gold" type="submit" data-cta="home-form" disabled={sending}>{sending ? "Sending…" : "Book my free consultation"}</button>
+        </form>
+      )}
     </section>
   );
 }
@@ -75,13 +281,13 @@ function SelectWork() {
   return (
     <section className="re-select" id="work">
       <div className="re-select-head">
-        <div className="re-select-k">Selected work</div>
+        <div className="re-select-k">Work we’ve done</div>
         <a href="/work" className="re-select-all">View the portfolio →</a>
       </div>
       <div className="re-rail" tabIndex={0} aria-label="Selected work, scroll sideways">
         {CASE_STUDIES.map((cs, i) => <WorkCard key={cs.slug} cs={cs} index={i}/>)}
       </div>
-      <p className="re-next"><a href="/work">See the full portfolio</a></p>
+      <p className="re-next"><a className="btn btn-gold" data-cta="see-help" href="/contact?interest=consultation">See how we’d help</a></p>
     </section>
   );
 }
@@ -106,8 +312,9 @@ function Studio() {
             </div>
           </div>
           <div className="re-studio-ctas">
-            <a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a>
-            <a href="tel:+17542334037" className="btn btn-ghost">754-233-4037</a>
+            <a href="/contact?interest=consultation" className="btn btn-gold" data-cta="see-help">See how we’d help</a>
+            <a href="tel:+17542334037" className="btn btn-ghost" data-cta="call">Call 754-233-4037</a>
+            <a href="sms:+17542334037" className="btn btn-ghost" data-cta="text">Text 754-233-4037</a>
           </div>
         </div>
         <div className="re-reviews">
@@ -137,6 +344,7 @@ function Credibility() {
         <li><strong>Rated 5.0</strong><span>on Google</span></li>
         <li><strong>Lauderhill</strong><span>4440 Inverrary Blvd</span></li>
       </ul>
+      <p className="re-next"><a className="btn btn-gold" data-cta="find-fit" href="/#where">Find out what’s right for me</a></p>
     </section>
   );
 }
@@ -174,7 +382,7 @@ function Pillars() {
     <section className="re-band v5-services" id="consulting" aria-labelledby="pillars-title">
       <div className="re-band-head">
         <div>
-          <p className="re-band-k">What we do</p>
+          <p className="re-band-k">How we help</p>
           <h2 id="pillars-title" className="re-band-title">Five ways to hire us.</h2>
           <p className="re-band-lede">Consulting is Roy Bachar — Director of Marketing and Web at a business lending company, and the person who has run this practice since 2014. <a href="/consulting">Read the consulting page</a>.</p>
         </div>
@@ -188,33 +396,42 @@ function Pillars() {
         </figure>
         {pillars.slice(1).map((p, i) => <DoCard key={p.t} p={p} n={String(i + 2).padStart(2, "0")}/>)}
       </div>
-      <p className="re-next"><a href="/contact?interest=consultation">Schedule a consultation</a></p>
+      <p className="re-next"><a className="btn btn-gold" data-cta="find-fit" href="/#where">Find out what’s right for me</a></p>
     </section>
   );
 }
 
 function Process() {
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const obs = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) el.classList.add("is-drawn");
+    }, { threshold: 0.4 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
   const steps = [
-    { n: "01", t: "A conversation", d: "Call 754-233-4037 or use the contact page. The first conversation is free." },
-    { n: "02", t: "A clear scope", d: "We say whether it is a fit, and what the work actually is. The quote is custom. We do not publish a price." },
-    { n: "03", t: "The work", d: "Design and build, or the marketing, email, technical, or AI seat. Roy stays in it. When a project needs extra hands, we say so." },
-    { n: "04", t: "After it ships", d: "We stay reachable. The site, the vendors, and the next decision still have a person on the line." },
+    { n: "01", t: "Talk", d: "Call, text, or use the form. The first conversation is free." },
+    { n: "02", t: "We map what’s right", d: "We say whether it is a fit, and what the work actually is. The quote is custom. We do not publish a price." },
+    { n: "03", t: "We set it up and stay with you", d: "Roy stays in it. After it ships, the site, the vendors, and the next decision still have a person on the line." },
   ];
   return (
-    <section className="re-band re-process" id="process" aria-labelledby="process-title">
-      <p className="re-band-k">How we work</p>
-      <h2 id="process-title" className="re-band-title">Four steps. No theater.</h2>
-      <div className="re-proc-track" aria-hidden="true"><span></span></div>
-      <ol className="re-steps">
+    <section className="re-band re-process v6-path" id="process" aria-labelledby="process-title" ref={ref}>
+      <p className="re-band-k">How it works</p>
+      <h2 id="process-title" className="re-band-title">Talk. Map. Set it up.</h2>
+      <div className="v6-line" aria-hidden="true"><span></span></div>
+      <ol className="v6-steps">
         {steps.map(s => (
-          <li key={s.n}>
+          <li key={s.n} data-reveal>
             <span>{s.n}</span>
             <h3>{s.t}</h3>
             <p>{s.d}</p>
           </li>
         ))}
       </ol>
-      <p className="re-next"><a href="/contact?interest=consultation">Book the first conversation</a></p>
+      <p className="re-next"><a className="btn btn-gold" data-cta="automate" href="/ai-automation-lauderhill">Automate my busywork</a> <a className="btn btn-ghost" data-cta="fix-ai" href="/ai-services">Fix my AI setup</a></p>
     </section>
   );
 }
@@ -244,6 +461,7 @@ function SEOBlock() {
             <li><a href="/work">Selected work</a></li>
             <li><a href="/contact">Book a conversation →</a></li>
           </ul>
+          <p className="re-next"><a className="btn btn-gold" data-cta="see-help" href="#talk">See how we’d help</a></p>
         </div>
       </div>
     </section>
@@ -253,7 +471,7 @@ function SEOBlock() {
 function HomePage() {
   React.useEffect(() => {
     applyPageSeo({
-      title: "Web Design in Fort Lauderdale, FL | Royal Eagle",
+      title: "Web Design in Fort Lauderdale, FL | Royal Eagle Web Design & Marketing",
       description: "AI automation, growth strategy, and fractional leadership for South Florida businesses, plus the websites to back it up. Est. 2014. Rated 5.0 on Google.",
       canonical: "/",
       keywords: "web design fort lauderdale, wordpress fort lauderdale, royal eagle",
@@ -273,6 +491,7 @@ function HomePage() {
       <Process/>
       <Studio/>
       <SEOBlock/>
+      <HomeConsult/>
       <CTA
         sub="Tell us what you need. The first conversation is free. Rated 5.0 on Google."
         photo={{ src: "images/people/workshop.webp", alt: "A facilitator pointing at notes during a working session", w: 1280, h: 854 }}
