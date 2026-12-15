@@ -180,6 +180,7 @@ function Footer() {
             <BrandLockup/>
           </a>
           <p>A Fort Lauderdale studio, since 2014. Rated 5.0 on Google.</p>
+          <a className="site-foot-cta" href="/contact?interest=consultation">Schedule a Consultation</a>
           <address>
             <a href="https://share.google/idV4zjUrBGsrRtZ19" target="_blank" rel="noopener">4440 Inverrary Blvd<br/>Lauderhill, FL 33319</a>
             <a href="tel:+17542334037">754-233-4037</a>

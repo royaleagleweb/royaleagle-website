@@ -1,22 +1,22 @@
-function HeroFloats() {
+function HeroStage() {
   const site = CASE_STUDIES[0];
   return (
-    <div className="re-floats">
-      <div className="re-float re-float-a">
-        <h3>Lead follow-up</h3>
+    <div className="re-stage">
+      <a className="re-browser" href={site.url} target="_blank" rel="noopener">
+        <div className="re-browser-bar" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <em>{site.brand}</em>
+        </div>
+        <img src={site.shot} width="1440" height="900" alt={`${site.brand} live website`}/>
+      </a>
+      <aside className="re-stage-card">
+        <h2>Lead follow-up</h2>
         <ol>
           <li><span>1</span> A form comes in</li>
           <li><span>2</span> A next step goes out</li>
           <li><span>3</span> A person can take the call</li>
         </ol>
-      </div>
-      <div className="re-float re-float-b re-float-photo">
-        <img src="images/people/meeting.webp" width="960" height="640" alt="People gathered around a table reviewing work on a tablet"/>
-      </div>
-      <a className="re-float re-float-c" href={site.url} target="_blank" rel="noopener">
-        <img src={site.shot} alt={`${site.brand} live website`}/>
-        <span>{site.brand}</span>
-      </a>
+      </aside>
     </div>
   );
 }
@@ -24,26 +24,24 @@ function HeroFloats() {
 function Hero() {
   return (
     <section className="re-hero">
-      <div className="re-hero-lines" aria-hidden="true">
-        <svg viewBox="0 0 1200 420" preserveAspectRatio="none">
-          <path className="re-line" d="M0 90 C 220 90, 300 170, 520 150 S 860 40, 1200 100"/>
-          <path className="re-line re-line-2" d="M0 240 C 260 210, 400 300, 680 260 S 980 180, 1200 240"/>
-        </svg>
-      </div>
+      <div className="re-mesh" aria-hidden="true"></div>
       <div className="re-hero-inner">
-        <div>
-          <p className="re-chips"><span>Est. 2014</span><span>Rated 5.0 on Google</span></p>
+        <div className="re-hero-copy">
           <h1 className="re-hero-title">
-            AI and business solutions that <span className="re-hit">grow</span> your company.
+            AI and business<br/>solutions that <span className="re-hit">grow</span><br/>your company.
           </h1>
           <p className="re-hero-sub">AI automation, growth strategy, and fractional CMO/CTO leadership for South Florida businesses, plus the websites to back it up. Est. 2014.</p>
           <div className="re-hero-ctas">
             <a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a>
             <a href="/work" className="btn btn-ink">See Our Work</a>
           </div>
-          <a href="tel:+17542334037" className="re-hero-phone">754-233-4037</a>
+          <ul className="re-trust">
+            <li><span className="re-stars" aria-hidden="true">★★★★★</span> Rated 5.0 on Google</li>
+            <li>Est. 2014</li>
+            <li><a href="tel:+17542334037">754-233-4037</a></li>
+          </ul>
         </div>
-        <HeroFloats/>
+        <HeroStage/>
       </div>
     </section>
   );
@@ -168,17 +166,13 @@ function Pillars() {
         </div>
         <a href="/services" className="re-band-more">All services</a>
       </div>
-      <div className="re-do-split">
-        <figure className="re-people-fig">
+      <div className="re-bento">
+        <DoCard p={pillars[0]} n="01"/>
+        <figure className="re-bento-photo">
           <img src="images/people/laptop-review.webp" width="1100" height="734" alt="Two colleagues reviewing work on a laptop" loading="lazy"/>
           <figcaption>Stock photograph. Not the studio and not a client.</figcaption>
         </figure>
-        <div className="re-do-lead">
-          {pillars.slice(0, 2).map((p, i) => <DoCard key={p.t} p={p} n={String(i + 1).padStart(2, "0")}/>)}
-        </div>
-      </div>
-      <div className="re-do re-do-rest">
-        {pillars.slice(2).map((p, i) => <DoCard key={p.t} p={p} n={String(i + 3).padStart(2, "0")}/>)}
+        {pillars.slice(1).map((p, i) => <DoCard key={p.t} p={p} n={String(i + 2).padStart(2, "0")}/>)}
       </div>
       <p className="re-next"><a href="/contact?interest=consultation">Schedule a consultation</a></p>
     </section>
