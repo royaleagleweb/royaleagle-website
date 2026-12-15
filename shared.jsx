@@ -94,7 +94,7 @@ function Nav({ active }) {
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    const hero = document.querySelector(".v5-hero, .page-hero");
+    const hero = document.querySelector(".v7-hero, .v5-hero, .page-hero");
     let obs;
     if (hero) {
       obs = new IntersectionObserver(([entry]) => {
