@@ -1,239 +1,436 @@
-function HeroFloats() {
-  const site = CASE_STUDIES[0];
-  return (
-    <div className="re-floats">
-      <div className="re-float re-float-a">
-        <h3>Lead follow-up</h3>
-        <ol>
-          <li><span>1</span> A form comes in</li>
-          <li><span>2</span> A next step goes out</li>
-          <li><span>3</span> A person can take the call</li>
-        </ol>
-      </div>
-      <div className="re-float re-float-b re-float-photo">
-        <img src="images/people/meeting.webp" width="960" height="640" alt="People gathered around a table reviewing work on a tablet"/>
-      </div>
-      <a className="re-float re-float-c" href={site.url} target="_blank" rel="noopener">
-        <img src={site.shot} alt={`${site.brand} live website`}/>
-        <span>{site.brand}</span>
-      </a>
-    </div>
-  );
+function hostOf(url) {
+  return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
 
 function Hero() {
   return (
-    <section className="re-hero">
-      <div className="re-hero-lines" aria-hidden="true">
-        <svg viewBox="0 0 1200 420" preserveAspectRatio="none">
-          <path className="re-line" d="M0 90 C 220 90, 300 170, 520 150 S 860 40, 1200 100"/>
-          <path className="re-line re-line-2" d="M0 240 C 260 210, 400 300, 680 260 S 980 180, 1200 240"/>
-        </svg>
-      </div>
-      <div className="re-hero-inner">
+    <section className="v7-hero v9-hero">
+      <div className="v7-wrap v9-hero-grid">
         <div>
-          <p className="re-chips"><span>Est. 2014</span><span>Rated 5.0 on Google</span></p>
-          <h1 className="re-hero-title">
-            AI and business solutions that <span className="re-hit">grow</span> your company.
-          </h1>
-          <p className="re-hero-sub">AI automation, growth strategy, and fractional CMO/CTO leadership for South Florida businesses, plus the websites to back it up. Est. 2014.</p>
-          <div className="re-hero-ctas">
-            <a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a>
-            <a href="/work" className="btn btn-ink">See Our Work</a>
+          <p className="v7-kicker">For owners getting started, or stuck</p>
+          <h1>Stop doing by hand what AI can do for you.</h1>
+          <p className="v7-lead">We'll tell you what's right for the business, then set it up. A clear plan, not a pile of tools.</p>
+          <div className="v7-actions">
+            <a href="/contact?interest=consultation" className="btn btn-gold" data-cta="hero">Schedule a Consultation</a>
+            <a href="#problems" className="btn v7-ghost" data-cta="see-work">See if this sounds like you</a>
           </div>
-          <a href="tel:+17542334037" className="re-hero-phone">754-233-4037</a>
+          <p className="v8-status">Lauderhill, FL · Est. <span className="v8-num">2014</span></p>
+          <p className="v7-trust">
+            <span>Rated <span className="v8-num">5.0</span> on Google</span>
+            <span><a href="tel:+17542334037" data-cta="call">Call</a> · <a href="sms:+17542334037" data-cta="text">Text</a> <span className="v8-num">754-233-4037</span></span>
+          </p>
         </div>
-        <HeroFloats/>
+        <div className="v9-visual">
+          <figure className="v9-photo">
+            <img src="images/people/owner-at-work.webp" alt="Stock photo of a shop owner at the counter. Not Roy and not a client." width="1400" height="934"/>
+          </figure>
+          <div className="v9-vignette">
+            <p>Example setup</p>
+            <ol>
+              <li><span>1</span> A new lead comes in</li>
+              <li><span>2</span> Your assistant drafts the reply</li>
+              <li><span>3</span> A time is offered on the calendar</li>
+            </ol>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-function Marquee() {
-  const names = ["Set up. Fix. Improve. Move.", "AI Consulting & Automations", "Fractional CMO/CTO", "Marketing & Growth Strategy", "Web Design & Development", "Email Marketing", "South Florida"];
-  const line = (suffix) => names.map((n) => <span key={n + suffix}>{n}</span>);
-  return (
-    <div className="re-marquee" aria-hidden="true">
-      <div className="re-marquee-track">{line("a")}{line("b")}</div>
-    </div>
-  );
-}
+const PAINS = [
+  { say: "Leads come in, then they go quiet.", setup: "We'll tie the form or the missed call to a reply, so nobody sits there unanswered.", outcome: "You can be with a customer and the lead still gets an answer." },
+  { say: "I'm drowning in emails, invoices, and the same data entry.", setup: "We'll pick one job you repeat, like chasing invoices or copying the same details, and set it to run.", outcome: "That job doesn't wait until your evening." },
+  { say: "I tried ChatGPT. Nothing stuck.", setup: "We'll look at what you already tried and either fix it or start with one simple job.", outcome: "You leave with one thing working, and a note on what it does." },
+  { say: "Marketing isn't bringing people in.", setup: "We'll look at how customers find you, then the page or the follow-up that matches what you sell.", outcome: "The next step is clear. No pile of extra channels." },
+  { say: "The site looks fine, and it doesn't bring work in.", setup: "We'll fix the offer, the form, and what happens after someone writes, before we talk about a redesign.", outcome: "A visitor can tell what you do and how to reach you." },
+  { say: "I don't know which AI is right for my business.", setup: "We'll talk about the work first, then say what to set up and what to leave alone.", outcome: "If AI isn't the right move, we'll say so." },
+];
 
-function SelectWork() {
+function Problems() {
+  const [i, setI] = React.useState(0);
+  const pain = PAINS[i];
+  function onKey(e) {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const next = e.key === "ArrowDown" ? (i + 1) % PAINS.length : (i - 1 + PAINS.length) % PAINS.length;
+    setI(next);
+    const btn = e.currentTarget.querySelectorAll("button")[next];
+    if (btn) btn.focus();
+  }
   return (
-    <section className="re-select" id="work">
-      <div className="re-select-head">
-        <div className="re-select-k">Selected work</div>
-        <a href="/work" className="re-select-all">View the portfolio →</a>
-      </div>
-      <div className="re-rail" tabIndex={0} aria-label="Selected work, scroll sideways">
-        {CASE_STUDIES.map((cs, i) => <WorkCard key={cs.slug} cs={cs} index={i}/>)}
+    <section className="v7-section v9-problems" id="problems" aria-labelledby="problems-title">
+      <div className="v7-wrap">
+        <h2 id="problems-title">Sound familiar?</h2>
+        <p className="v9-lede">Things owners tell us before we open a tool.</p>
+        <div className="v9-problem-grid">
+          <div className="v9-says" role="tablist" aria-label="Common problems" onKeyDown={onKey}>
+            {PAINS.map((item, n) => (
+              <button key={item.say} type="button" role="tab" aria-selected={n === i} className={n === i ? "is-on" : ""} onClick={() => setI(n)}>{item.say}</button>
+            ))}
+          </div>
+          <div className="v9-answer" role="tabpanel">
+            <p className="v9-k">What we’d set up</p>
+            <p className="v9-setup">{pain.setup}</p>
+            <p className="v9-k">What that changes</p>
+            <p className="v9-setup">{pain.outcome}</p>
+          </div>
+        </div>
+        <p className="re-next"><a className="btn btn-gold" data-cta="find-fit" href="#where">Find out what’s right for me</a></p>
       </div>
     </section>
   );
 }
 
-function Studio() {
+const FLOWS = [
+  { t: "A lead gets an answer", d: "Missed calls, slow replies, and forms that sit there.", steps: ["A lead comes in", "A reply is drafted", "You or someone on your team takes it"] },
+  { t: "The follow-up goes out", d: "Invoice chasing, and the emails you keep rewriting.", steps: ["A quote or invoice goes quiet", "A short follow-up is ready", "You see who wrote back"] },
+  { t: "The same questions stop eating the day", d: "Appointment details, prices, and the answers your team gives every week.", steps: ["Someone asks again", "The answer is in your notes", "They don't dig through old files"] },
+];
+
+function Solutions() {
   return (
-    <section className="re-studio" id="studio">
-      <div className="re-studio-grid">
-        <div>
-          <p className="re-studio-kicker">The studio</p>
-          <h2 className="re-studio-title">A Fort Lauderdale practice, since 2014.</h2>
-          <div className="re-studio-copy">
-            <p>Royal Eagle is a senior-level studio for thoughtful WordPress and custom websites. We work with South Florida businesses that want a site that holds up — and a studio that stays in the work.</p>
-            <p>The practice is based at 4440 Inverrary Blvd in Lauderhill, about eight minutes from the Sawgrass. Websites, WordPress, custom builds, marketing, and a little AI when it actually helps.</p>
-            <p>When a project needs extra hands, we bring in senior specialists — and we say so. No invented leadership grid. No headcount costume.</p>
-          </div>
-          <div className="re-studio-founder">
-            <div className="founder-mark"><EagleMark/></div>
-            <div className="re-studio-founder-meta">
-              Founded by Roy Bachar<br/>
-              Fort Lauderdale, Florida
-            </div>
-          </div>
-          <div className="re-studio-ctas">
-            <a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a>
-            <a href="tel:+17542334037" className="btn btn-ghost">754-233-4037</a>
-          </div>
-        </div>
-        <div className="re-reviews">
-          {GOOGLE_REVIEWS.map((q, i) => (
-            <figure key={i} className="testi-card">
-              <div className="trust-stars">★★★★★</div>
-              <blockquote>"{q.q}"</blockquote>
-              <figcaption>
-                <div>
-                  <div className="testi-a">{q.a}</div>
-                  <div className="re-review-mark"><span className="re-review-check" aria-hidden="true">✓</span> Verified Google Review</div>
-                </div>
-              </figcaption>
-            </figure>
+    <section className="v7-section" id="process" aria-labelledby="solutions-title">
+      <div className="v7-wrap">
+        <h2 id="solutions-title">Here's what that looks like.</h2>
+        <p className="v9-lede">Three setups we build for everyday work.</p>
+        <div className="v9-flows">
+          {FLOWS.map(flow => (
+            <article key={flow.t} className="v9-flow">
+              <div>
+                <h3>{flow.t}</h3>
+                <p>{flow.d}</p>
+              </div>
+              <ol>
+                {flow.steps.map((step, n) => (
+                  <li key={step}><span>{n + 1}</span>{step}</li>
+                ))}
+              </ol>
+            </article>
           ))}
         </div>
+        <p className="re-next"><a className="btn btn-gold" data-cta="automate" href="/ai-automation-lauderhill">Automate my busywork</a></p>
       </div>
     </section>
   );
 }
 
-function Credibility() {
-  return (
-    <section className="re-cred" aria-label="Studio facts and selected work">
-      <ul className="re-cred-facts">
-        <li><strong>Est. 2014</strong><span>Fort Lauderdale</span></li>
-        <li><strong>Rated 5.0</strong><span>on Google</span></li>
-        <li><strong>Lauderhill</strong><span>4440 Inverrary Blvd</span></li>
-      </ul>
-    </section>
-  );
+const QUIZ_WHERE = [
+  { id: "start", label: "Getting started" },
+  { id: "stuck", label: "Stuck with AI" },
+  { id: "auto", label: "Automation" },
+  { id: "unsure", label: "Not sure what’s right" },
+];
+const QUIZ_GOAL = [
+  { id: "leads", label: "More leads" },
+  { id: "time", label: "Save time" },
+  { id: "fix", label: "Fix what’s broken" },
+  { id: "unsure", label: "Not sure" },
+];
+const QUIZ_PLAN = {
+  "start|leads": ["Use an assistant account you already have.", "Point it at the form you already use.", "Send the follow-up after that form."],
+  "start|time": ["Name one task you still do by hand.", "Put that task on the assistant you already pay for.", "Keep the workflow short enough to see it run."],
+  "start|fix": ["Nothing's running yet, so we don't start with a repair.", "Get one thing working first.", "We'll talk about fixes after that."],
+  "start|unsure": ["We'll talk about the work before any tool.", "We'll say if an assistant belongs.", "If it doesn't, we'll leave it alone."],
+  "stuck|leads": ["Find the follow-up that only half-runs.", "Make the next step go out after a form or a missed call.", "Leave the rest until that works."],
+  "stuck|time": ["Find the reminder or the chase that stopped.", "Put it back on the job you repeat.", "Make sure you can see it run."],
+  "stuck|fix": ["Find the piece that isn't working.", "Get that one thing running.", "Leave a plain note on what it does."],
+  "stuck|unsure": ["Look at what's already set up.", "We'll say yes or no on what to fix.", "We won't add a new tool in that talk."],
+  "auto|leads": ["Start from a form or a missed call.", "Send a follow-up a person can continue.", "Keep a person on the conversation."],
+  "auto|time": ["Name the emails and the data entry you still do by hand.", "Turn that one job into a step you can see.", "Leave the rest with a person."],
+  "auto|fix": ["Find the follow-up that half-runs.", "Repair that one job.", "Leave a note on what it does."],
+  "auto|unsure": ["Name the tasks you repeat.", "We'll say which ones are worth setting up.", "The rest stays with a person."],
+  "unsure|leads": ["See how leads come in now.", "Pick a first move: a reply, a page, or a follow-up.", "Do that one thing before a second project."],
+  "unsure|time": ["Look at the emails and the booking you still do by hand.", "We'll say what's worth setting up.", "Leave the rest alone."],
+  "unsure|fix": ["See what's already broken.", "We'll choose a repair or a simpler start.", "We won't do both at once."],
+  "unsure|unsure": ["We'll start with the business, not a tool.", "We'll say what to do.", "We'll say what to leave alone."],
+};
+function quizNote(whereId, goalId) {
+  const where = QUIZ_WHERE.find(w => w.id === whereId);
+  const goal = QUIZ_GOAL.find(g => g.id === goalId);
+  return `Where I am: ${where ? where.label : whereId}. Biggest goal: ${goal ? goal.label : goalId}.`;
 }
 
-function LineIcon({ children }) {
+function WhereNow() {
+  React.useEffect(() => {
+    const root = document.getElementById("where");
+    const panel = root && root.querySelector(".v8-panel");
+    if (!root || !panel) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const count = root.querySelector(".v8-count");
+    let timer = 0;
+    const setStep = (n) => {
+      if (count) count.textContent = n === 3 ? "Starting point" : n + " of 2";
+      if (reduce) { root.dataset.step = String(n); panel.style.height = "auto"; return; }
+      const from = panel.offsetHeight;
+      root.dataset.step = String(n);
+      panel.style.height = from + "px";
+      requestAnimationFrame(() => { panel.style.height = panel.scrollHeight + "px"; });
+      const done = () => { panel.style.height = "auto"; panel.removeEventListener("transitionend", done); };
+      panel.addEventListener("transitionend", done);
+      clearTimeout(timer);
+      timer = setTimeout(done, 320);
+    };
+    const onChange = (e) => {
+      const w = root.querySelector('input[name="where"]:checked');
+      const g = root.querySelector('input[name="goal"]:checked');
+      if (w && !root.dataset.started) {
+        root.dataset.started = "1";
+        if (typeof trackEvent === "function") trackEvent("quiz_start", { where: w.value });
+      }
+      if (e.target && e.target.name === "where") setStep(2);
+      if (w && g) {
+        const message = quizNote(w.value, g.value);
+        const detail = { where: w.value, goal: g.value, message };
+        try { localStorage.setItem("re-quiz", JSON.stringify(detail)); } catch (err) {}
+        window.dispatchEvent(new CustomEvent("re-quiz", { detail }));
+        if (root.dataset.done !== w.value + "|" + g.value) {
+          root.dataset.done = w.value + "|" + g.value;
+          if (typeof trackEvent === "function") trackEvent("quiz_complete", { where: w.value, goal: g.value });
+        }
+        setStep(3);
+      }
+    };
+    const onClick = (e) => {
+      if (e.target.closest && e.target.closest("[data-quiz-back]")) {
+        root.querySelectorAll('input[name="goal"]').forEach(el => { el.checked = false; });
+        setStep(1);
+      }
+    };
+    root.addEventListener("change", onChange);
+    root.addEventListener("click", onClick);
+    return () => { root.removeEventListener("change", onChange); root.removeEventListener("click", onClick); clearTimeout(timer); };
+  }, []);
   return (
-    <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="#111" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {children}
-    </svg>
-  );
-}
-
-function DoCard({ p, n }) {
-  return (
-    <a href={p.href} className="re-do-col" data-reveal>
-      <span className="re-do-n">{n}</span>
-      <span className="re-do-ico" aria-hidden="true">{p.icon}</span>
-      <h3>{p.t}</h3>
-      <p>{p.d}</p>
-      <span className="re-flow" aria-hidden="true"></span>
-      <span className="re-do-more">Learn more</span>
-    </a>
-  );
-}
-
-function Pillars() {
-  const pillars = [
-    { href: "/ai-services", t: "AI Consulting & Automations", d: "Set up, fix, improve, or move the assistant you already use. ChatGPT, Claude, Gemini, Grok, or Copilot, on your accounts.", icon: <LineIcon><circle cx="8" cy="16" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="24" cy="16" r="2"/><circle cx="16" cy="24" r="2"/><path d="M10 16h4M16 10v4M20 16h-4M16 20v-4"/></LineIcon> },
-    { href: "/consulting", t: "Fractional CMO/CTO", d: "Part-time marketing and technical leadership. Strategy, search, ads oversight, the stack, vendors, and a roadmap.", icon: <LineIcon><circle cx="12" cy="11" r="3"/><circle cx="21" cy="12" r="2.3"/><path d="M6 25c.9-3.4 3-5.2 6-5.2s5.1 1.8 6 5.2M18.5 25c.5-2.2 1.8-3.4 3.8-3.4 1.5 0 2.6.6 3.3 2"/></LineIcon> },
-    { href: "/service?s=marketing", t: "Marketing & Growth Strategy", d: "Local SEO, search, and paid ads oversight when that is the right spend. The pages and the follow-up that match the offer.", icon: <LineIcon><circle cx="14" cy="14" r="6"/><path d="M18.5 18.5L25 25M14 11v3M14 17h.01"/></LineIcon> },
-    { href: "/web-design", t: "Web Design & Development", d: "WordPress and custom sites from the Lauderhill studio, since 2014. Designed, built, then looked after.", icon: <LineIcon><rect x="5" y="6" width="22" height="15" rx="1"/><path d="M12 26h8M16 21v5M11 13l2.5 2.5L11 18M17 16h5"/></LineIcon> },
-    { href: "/email-marketing", t: "Email Marketing", d: "Campaign strategy, list building, newsletters, and simple automated sequences. Setup so mail can land, and a report of opens and clicks.", icon: <LineIcon><rect x="5" y="8" width="22" height="16" rx="1"/><path d="M5 9l11 8 11-8"/></LineIcon> },
-  ];
-  return (
-    <section className="re-band" id="consulting" aria-labelledby="pillars-title">
-      <div className="re-band-head">
+    <section className="v7-section v7-quiz v8-quiz" id="where" data-step="1" aria-labelledby="where-title">
+      <div className="v7-wrap v7-split">
         <div>
-          <p className="re-band-k">What we do</p>
-          <h2 id="pillars-title" className="re-band-title">Five ways to hire the studio.</h2>
-          <p className="re-band-lede">Consulting is Roy Bachar — Director of Marketing and Web at a business lending company, and the person who has run this practice since 2014. <a href="/consulting">Read the consulting page</a>.</p>
+          <h2 id="where-title">Not sure where to start?</h2>
+          <p>Two questions, and we'll tell you what we'd do first.</p>
         </div>
-        <a href="/services" className="re-band-more">All services</a>
-      </div>
-      <div className="re-do-split">
-        <figure className="re-people-fig">
-          <img src="images/people/laptop-review.webp" width="1100" height="734" alt="Two colleagues reviewing work on a laptop" loading="lazy"/>
-          <figcaption>Stock photograph. Not the studio and not a client.</figcaption>
-        </figure>
-        <div className="re-do-lead">
-          {pillars.slice(0, 2).map((p, i) => <DoCard key={p.t} p={p} n={String(i + 1).padStart(2, "0")}/>)}
-        </div>
-      </div>
-      <div className="re-do re-do-rest">
-        {pillars.slice(2).map((p, i) => <DoCard key={p.t} p={p} n={String(i + 3).padStart(2, "0")}/>)}
-      </div>
-    </section>
-  );
-}
-
-function Process() {
-  const steps = [
-    { n: "01", t: "A conversation", d: "Call 754-233-4037 or use the contact page. The first conversation is free." },
-    { n: "02", t: "A clear scope", d: "We say whether it is a fit, and what the work actually is. The quote is custom. We do not publish a price." },
-    { n: "03", t: "The work", d: "Design and build, or the marketing, email, technical, or AI seat. Roy stays in it. When a project needs extra hands, we say so." },
-    { n: "04", t: "After it ships", d: "We stay reachable. The site, the vendors, and the next decision still have a person on the line." },
-  ];
-  return (
-    <section className="re-band re-process" id="process" aria-labelledby="process-title">
-      <p className="re-band-k">How we work</p>
-      <h2 id="process-title" className="re-band-title">Four steps. No theater.</h2>
-      <div className="re-proc-track" aria-hidden="true"><span></span></div>
-      <ol className="re-steps">
-        {steps.map(s => (
-          <li key={s.n}>
-            <span>{s.n}</span>
-            <h3>{s.t}</h3>
-            <p>{s.d}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
-function SEOBlock() {
-  return (
-    <section className="seo-block" aria-label="Service areas and details">
-      <div className="seo-block-inner">
         <div>
-          <h2>Web Design in Fort Lauderdale, FL</h2>
-          <p>
-            Royal Eagle is a <strong>web design and web development studio</strong> based at 4440 Inverrary Blvd in Lauderhill, FL. Since 2014 the studio has built <strong>custom websites, WordPress sites, and marketing</strong> for South Florida businesses. Rated 5.0 on Google.
+          <div className="v8-quiz-bar">
+            <p className="v8-count" aria-live="polite">1 of 2</p>
+            <button type="button" className="v8-back" data-quiz-back>Back</button>
+          </div>
+          <div className="v8-panel">
+            <div className="v8-seg v8-where" role="radiogroup" aria-label="Where are you with AI?">
+              <span className="v8-ind" aria-hidden="true"></span>
+              {QUIZ_WHERE.map(item => (
+                <label key={item.id}>
+                  <input className="v6-radio" type="radio" name="where" id={"where-" + item.id} value={item.id}/>
+                  {item.label}
+                </label>
+              ))}
+            </div>
+            <div className="v8-seg v8-goal" role="radiogroup" aria-label="Biggest goal">
+              <span className="v8-ind" aria-hidden="true"></span>
+              {QUIZ_GOAL.map(item => (
+                <label key={item.id}>
+                  <input className="v6-radio" type="radio" name="goal" id={"goal-" + item.id} value={item.id}/>
+                  {item.label}
+                </label>
+              ))}
+            </div>
+            <div className="v6-results">
+              {QUIZ_WHERE.map(w => QUIZ_GOAL.map(g => {
+                const key = w.id + "|" + g.id;
+                const message = quizNote(w.id, g.id);
+                const href = "/contact?interest=consultation&where=" + encodeURIComponent(w.id) + "&goal=" + encodeURIComponent(g.id) + "&message=" + encodeURIComponent(message);
+                return (
+                  <article key={key} className={"v6-result w-" + w.id + " g-" + g.id}>
+                    <p className="v6-sounds">Sounds like you</p>
+                    <h3>Here’s where we’d start</h3>
+                    <ol className="v8-plan">
+                      {QUIZ_PLAN[key].map(line => <li key={line}>{line}</li>)}
+                    </ol>
+                    <a className="btn btn-gold" data-cta="quiz-book" href={href}>Book my free consultation</a>
+                    <p className="v6-soft">Talk it through with Roy, no pressure.</p>
+                  </article>
+                );
+              }))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function readQuizPrefill() {
+  let where = "";
+  let message = "";
+  try {
+    const q = new URLSearchParams(window.location.search);
+    const stored = JSON.parse(localStorage.getItem("re-quiz") || "null");
+    where = q.get("where") || (stored && stored.where) || "";
+    message = q.get("message") || (stored && stored.message) || "";
+  } catch (e) {}
+  return { where, message };
+}
+
+function HomeConsult() {
+  const [fields, setFields] = React.useState({ name: "", email: "", phone: "", where: "", message: "" });
+  const noteTouched = React.useRef(false);
+  const [errors, setErrors] = React.useState({});
+  const [sent, setSent] = React.useState(false);
+  const [sending, setSending] = React.useState(false);
+  const [error, setError] = React.useState("");
+  React.useEffect(() => {
+    const apply = (detail) => {
+      if (!detail) return;
+      setFields(prev => ({
+        ...prev,
+        where: detail.where || prev.where,
+        message: noteTouched.current ? prev.message : (detail.message || prev.message),
+      }));
+    };
+    apply(readQuizPrefill());
+    const onQuiz = (e) => apply(e.detail);
+    window.addEventListener("re-quiz", onQuiz);
+    return () => window.removeEventListener("re-quiz", onQuiz);
+  }, []);
+  function validate(next = fields) {
+    const e = {};
+    if (next.name.trim().length < 2) e.name = "Add your name.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(next.email.trim())) e.email = "Use an email we can reply to.";
+    const digits = next.phone.replace(/\D/g, "");
+    if (digits && digits.length < 7) e.phone = "That number looks short, or leave it blank.";
+    if (!next.where) e.where = "Pick where you are with AI.";
+    return e;
+  }
+  function blur(key) {
+    const next = validate();
+    setErrors(prev => ({ ...prev, [key]: next[key] || "" }));
+  }
+  async function onSubmit(e) {
+    e.preventDefault();
+    const next = validate();
+    setErrors(next);
+    if (Object.keys(next).length) return;
+    setSending(true); setError("");
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/roy@royaleagleweb.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ _subject: `Consultation from ${fields.name} — Royal Eagle`, ...fields }),
+      });
+      const result = await res.json();
+      setSending(false);
+      if (result.success) {
+        setSent(true);
+        if (typeof trackEvent === "function") trackEvent("form_submit", { form: "home-consult", where: fields.where });
+      } else setError("Something went wrong. Call or text 754-233-4037.");
+    } catch (err) {
+      setSending(false);
+      setError("Something went wrong. Call or text 754-233-4037.");
+    }
+  }
+  return (
+    <section className="v7-section v7-talk" id="talk" aria-labelledby="talk-title">
+      <div className="v7-wrap v7-split">
+        <div>
+          <h2 id="talk-title">Tell me what's stuck. I'll reply.</h2>
+          <p>Free first conversation. No pressure, no jargon. Call, text, or leave three lines.</p>
+          <p className="v6-phones">
+            <a href="tel:+17542334037" data-cta="call">Call 754-233-4037</a>
+            <a href="sms:+17542334037" data-cta="text">Text 754-233-4037</a>
           </p>
-          <p>
-            Every engagement is hands-on. It is a small practice on purpose.
-          </p>
         </div>
+        {sent ? (
+          <div className="v8-done" role="status"><h3>Message received.</h3><p>We’ll reply within one business day. You can also call or text 754-233-4037.</p></div>
+        ) : (
+          <form id="home-consult" className="v6-form" onSubmit={onSubmit} noValidate>
+            <label htmlFor="hc-name">Name<input id="hc-name" name="name" autoComplete="name" required aria-invalid={errors.name ? "true" : "false"} value={fields.name} onChange={e => setFields({ ...fields, name: e.target.value })} onBlur={() => blur("name")}/></label>
+            {errors.name ? <span className="field-error">{errors.name}</span> : null}
+            <label htmlFor="hc-email">Email<input id="hc-email" name="email" type="email" autoComplete="email" required aria-invalid={errors.email ? "true" : "false"} value={fields.email} onChange={e => setFields({ ...fields, email: e.target.value })} onBlur={() => blur("email")}/></label>
+            {errors.email ? <span className="field-error">{errors.email}</span> : null}
+            <label htmlFor="hc-phone">Phone, optional<input id="hc-phone" name="phone" type="tel" autoComplete="tel" aria-invalid={errors.phone ? "true" : "false"} value={fields.phone} onChange={e => setFields({ ...fields, phone: e.target.value })} onBlur={() => blur("phone")}/></label>
+            {errors.phone ? <span className="field-error">{errors.phone}</span> : null}
+            <label htmlFor="hc-where">Where are you with AI?
+              <select id="hc-where" name="where" required aria-invalid={errors.where ? "true" : "false"} value={fields.where} onChange={e => setFields({ ...fields, where: e.target.value })} onBlur={() => blur("where")}>
+                <option value="">Pick one</option>
+                {QUIZ_WHERE.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+              </select>
+            </label>
+            {errors.where ? <span className="field-error">{errors.where}</span> : null}
+            <label htmlFor="hc-message">Short note
+              <textarea id="hc-message" name="message" rows="3" value={fields.message} onChange={e => { noteTouched.current = true; setFields({ ...fields, message: e.target.value }); }}></textarea>
+            </label>
+            {error ? <p className="field-error">{error}</p> : null}
+            <button className="btn btn-gold" type="submit" data-cta="home-form" disabled={sending} aria-busy={sending ? "true" : "false"}>{sending ? "Sending…" : "Book my free consultation"}</button>
+          </form>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function RealWork() {
+  const [i, setI] = React.useState(0);
+  const cs = CASE_STUDIES[i];
+  function onKey(e) {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const next = e.key === "ArrowDown" ? (i + 1) % CASE_STUDIES.length : (i - 1 + CASE_STUDIES.length) % CASE_STUDIES.length;
+    setI(next);
+    const btn = e.currentTarget.querySelectorAll("button")[next];
+    if (btn) btn.focus();
+  }
+  return (
+    <section className="v7-section" id="work" aria-labelledby="work-title">
+      <div className="v7-wrap">
+        <div className="v7-split">
+          <h2 id="work-title">Real businesses we've built for.</h2>
+          <p>Doctor Yachts, Capital Business Funding, and the rest are real clients. We built the sites, and we'll walk you through any of them. Rated 5.0 on Google. Est. 2014. Lauderhill.</p>
+        </div>
+        <div className="v8-viewer">
+          <div className="v8-names" role="tablist" aria-label="Client sites" onKeyDown={onKey}>
+            {CASE_STUDIES.map((item, n) => (
+              <button key={item.slug} type="button" role="tab" id={"work-tab-" + item.slug} aria-selected={n === i} aria-controls="work-panel" className={n === i ? "is-on" : ""} onClick={() => setI(n)}>{item.brand}</button>
+            ))}
+          </div>
+          <div className="v8-view" id="work-panel" role="tabpanel" aria-labelledby={"work-tab-" + cs.slug}>
+            <div className="v8-browser">
+              <div className="v8-chrome"><span className="v8-dots" aria-hidden="true"></span><span>{hostOf(cs.url)}</span></div>
+              <div className="v8-shots">
+                {CASE_STUDIES.map((item, n) => (
+                  <img key={item.slug} src={item.shot} alt="" width="1200" height="750" className={n === i ? "is-on" : ""}/>
+                ))}
+              </div>
+            </div>
+            <p className="v8-summary">{cs.summary}</p>
+            <dl className="v8-facts">
+              <div><dt>Industry</dt><dd>{cs.tag}</dd></div>
+              <div><dt>Built</dt><dd>{cs.services.join(", ")}</dd></div>
+              {cs.location ? <div><dt>Place</dt><dd>{cs.location}</dd></div> : null}
+              <div><dt>Live site</dt><dd><a href={cs.url} target="_blank" rel="noopener">{hostOf(cs.url)}</a></dd></div>
+            </dl>
+          </div>
+        </div>
+        <p className="re-next"><a className="btn btn-gold" data-cta="see-help" href="/contact?interest=consultation">See how we’d help</a></p>
+      </div>
+    </section>
+  );
+}
+
+function AboutRoy() {
+  return (
+    <section className="v7-section v9-roy" id="about" aria-labelledby="about-title">
+      <div className="v7-wrap v9-roy-grid">
         <div>
-          <h2>What we actually ship</h2>
-          <p>Based in Lauderhill. Working across Broward, Miami-Dade, and Palm Beach — without a city-page mill.</p>
-          <ul>
-            <li><a href="/ai-services">AI services: set up, fix, improve, move</a></li>
-            <li><a href="/consulting">Fractional CMO, CTO, and AI consulting</a></li>
-            <li><a href="/wordpress">WordPress web design</a></li>
-            <li><a href="/contractor-websites">Contractor websites</a></li>
-            <li><a href="/yacht-websites">Yacht websites</a></li>
-            <li><a href="/work">Selected work</a></li>
-            <li><a href="/contact">Book a conversation →</a></li>
-          </ul>
+          <h2 id="about-title">A note from Roy.</h2>
+          <p>I'm Roy Bachar. I've run this practice from our Lauderhill office since 2014, and I also work as Director of Marketing and Web at a business lending company.</p>
+          <p>If you're just getting started with AI, or you already tried and it stalled, I'll tell you what's worth doing and what to leave alone.</p>
+          <p>The longer pages are separate: <a href="/ai-services">AI services</a>, <a href="/consulting">consulting</a>, <a href="/email-marketing">email marketing</a>, and <a href="/web-design">web design</a>.</p>
+          <p className="re-next"><a className="btn btn-gold" data-cta="fix-ai" href="#talk">Fix my AI setup</a></p>
         </div>
+        <ul className="v7-facts">
+          <li><span>Since</span><strong>2014</strong></li>
+          <li><span>Office</span><strong>4440 Inverrary Blvd, Lauderhill, FL 33319</strong></li>
+          <li><span>Google</span><strong>Rated 5.0</strong></li>
+          <li><span>Phone</span><strong><a href="tel:+17542334037" data-cta="call">Call</a> or <a href="sms:+17542334037" data-cta="text">text</a> 754-233-4037</strong></li>
+        </ul>
       </div>
     </section>
   );
@@ -242,7 +439,7 @@ function SEOBlock() {
 function HomePage() {
   React.useEffect(() => {
     applyPageSeo({
-      title: "Web Design in Fort Lauderdale, FL | Royal Eagle",
+      title: "Web Design in Fort Lauderdale, FL | Royal Eagle Web Design & Marketing",
       description: "AI automation, growth strategy, and fractional leadership for South Florida businesses, plus the websites to back it up. Est. 2014. Rated 5.0 on Google.",
       canonical: "/",
       keywords: "web design fort lauderdale, wordpress fort lauderdale, royal eagle",
@@ -253,18 +450,12 @@ function HomePage() {
   return (
     <PageShell active="home">
       <Hero/>
-      <Marquee/>
-      <SelectWork/>
-      <Credibility/>
-      <AiServices/>
-      <Pillars/>
-      <Process/>
-      <Studio/>
-      <SEOBlock/>
-      <CTA
-        sub="Tell us what you need. The first conversation is free. Rated 5.0 on Google."
-        photo={{ src: "images/people/workshop.webp", alt: "A facilitator pointing at notes during a working session", w: 1280, h: 854 }}
-      />
+      <Problems/>
+      <Solutions/>
+      <WhereNow/>
+      <RealWork/>
+      <AboutRoy/>
+      <HomeConsult/>
     </PageShell>
   );
 }

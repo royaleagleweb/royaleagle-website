@@ -4,8 +4,8 @@
 const AI_FAQS = [
   { q: "Do you sell your own AI?", a: "No. We do not sell an assistant of our own, and there is nothing of ours to subscribe to. We work with the AI you already use — ChatGPT, Claude, Gemini, Grok, or Copilot." },
   { q: "Can you move my AI from ChatGPT to Claude?", a: "Yes. We move the setup between the assistants you already use, including from ChatGPT to Claude and the other way. Instructions, workflows, and connections are rebuilt on the new one. Chat history usually stays with the old account, and we say so before we start." },
-  { q: "Do I need a laptop?", a: "Bring the computer the assistant runs on. Connectors, scheduled tasks, and a lot of the setup live in the desktop app, not on a phone. If you would rather we use a machine at the studio, say so when you book." },
-  { q: "Do you work in person?", a: "Yes. We meet in person in South Florida, from the studio at 4440 Inverrary Blvd in Lauderhill, and we also meet online when that fits better. Est. 2014. Rated 5.0 on Google." },
+  { q: "Do I need a laptop?", a: "Bring the computer the assistant runs on. Connectors, scheduled tasks, and a lot of the setup live in the desktop app, not on a phone. If you would rather we use a machine at our Lauderhill office, say so when you book." },
+  { q: "Do you work in person?", a: "Yes. We meet in person in South Florida, from our Lauderhill office at 4440 Inverrary Blvd, and we also meet online when that fits better. Est. 2014. Rated 5.0 on Google." },
   { q: "What's the difference between consulting and automations?", a: "Consulting is the leadership seat: the plan, the vendors, and the decisions, as a fractional CMO or CTO. Automations are the build: the assistant, the connections, and the workflows on your accounts. Some owners need one. Some need both. We say which one the call is about." },
 ];
 
@@ -24,7 +24,7 @@ const AI_TABS = [
 
 const AI_STEPS = [
   { n: "01", t: "Book a free consultation", d: "Call 754-233-4037 or use the contact page. The first conversation is free." },
-  { n: "02", t: "Meet in person in South Florida or online", d: "At the Lauderhill studio, at your office, or on a call. You pick which one." },
+  { n: "02", t: "Meet in person in South Florida or online", d: "At our Lauderhill office, at your office, or on a call. You pick which one." },
   { n: "03", t: "Hands-on work on your real accounts", d: "The assistant, the connections, and the workflows you actually use. Not a demo login." },
   { n: "04", t: "You only pay when it's working", d: "We invoice when the setup is running. That is how the job is billed, not a warranty." },
 ];
@@ -105,12 +105,12 @@ function AiServices({ lead = true }) {
           <article className="ai-way">
             <h3>Done with you</h3>
             <p>An expert walks you through it on your own computer, so you learn it and can run it after we leave.</p>
-            <a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a>
+            <a href="/contact?interest=consultation" className="btn btn-gold" data-cta="schedule">Schedule a Consultation</a>
           </article>
           <article className="ai-way ai-way-strong">
             <h3>Done for you</h3>
             <p>We build it on your accounts and hand it over working. You still own the logins.</p>
-            <a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a>
+            <a href="/contact?interest=consultation" className="btn btn-gold" data-cta="schedule">Schedule a Consultation</a>
           </article>
         </div>
 
@@ -141,7 +141,7 @@ function AiServices({ lead = true }) {
         <nav className="ai-areas" aria-label="Areas we serve">
           <p className="re-band-k">Areas we serve</p>
           <h3 className="ai-subhead">From the Lauderhill office.</h3>
-          <p>No second address. These pages are the same studio, serving that city in person or online.</p>
+          <p>No second address. These pages are the same practice, serving that city in person or online.</p>
           <ul>
             <li><a href="/ai-consulting-fort-lauderdale">AI consulting in Fort Lauderdale</a></li>
             <li><a href="/ai-consulting-miami">AI consulting in Miami</a></li>
@@ -161,6 +161,7 @@ function AiServices({ lead = true }) {
             ))}
           </div>
         </div>
+        <p className="re-next"><a className="btn btn-gold" data-cta="fix-ai" href="/contact?interest=consultation">Fix my AI setup</a></p>
       </div>
     </section>
   );

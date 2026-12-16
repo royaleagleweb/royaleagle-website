@@ -7,7 +7,7 @@
 const SERVICES = [
   {
     slug: "website-builds", cat: "Website Builds", title: "Website Builds",
-    hero: "Websites designed and built by the studio — then looked after after launch.",
+    hero: "Websites designed and built by we — then looked after after launch.",
     img: "work/doctor-yachts.png",
     intro: "Royal Eagle builds websites for South Florida businesses. WordPress when it fits, custom when it does not. You own the site. We stay reachable after it ships.",
     bullets: ["Design and build for the work you actually do", "Mobile-friendly pages a person can finish on a phone", "You own the files, the domain, and the accounts", "Analytics when you want them", "Post-launch care available"],
@@ -21,7 +21,7 @@ const SERVICES = [
     hero: "AI on a site only when it helps — not a 24/7 personalization factory.",
     img: "",
     intro: "We use AI in the work when it is useful. We do not sell branded chat, visitor-aware landing pages, or a Pinecone stack as a product line.",
-    bullets: ["Honest conversation about whether AI belongs on the site", "Practical help — not a demo theater", "The studio stays accountable"],
+    bullets: ["Honest conversation about whether AI belongs on the site", "Practical help — not a demo theater", "We stays accountable"],
     price: "Custom quote",
     stack: ["Claude", "ChatGPT"],
     deliverables: ["A clear recommendation", "Implementation only if it is worth doing"],
@@ -31,8 +31,8 @@ const SERVICES = [
     slug: "wordpress-elementor", cat: "Website Builds", title: "WordPress & Elementor",
     hero: "WordPress and Elementor sites you can actually update.",
     img: "work/construction-95.png",
-    intro: "We build and maintain WordPress and Elementor sites. The studio is in Lauderhill. No plugin catalog. No invented case metrics.",
-    bullets: ["New WordPress sites, including Elementor", "Rebuilds when a theme has gotten away from you", "Editor setup so you can change pages without breaking the layout", "Hosting and email when you want one studio on the hook"],
+    intro: "We build and maintain WordPress and Elementor sites. We are in Lauderhill. No plugin catalog. No invented case metrics.",
+    bullets: ["New WordPress sites, including Elementor", "Rebuilds when a theme has gotten away from you", "Editor setup so you can change pages without breaking the layout", "Hosting and email when you want one place on the hook"],
     price: "Custom quote",
     stack: ["WordPress", "Elementor"],
     deliverables: ["WordPress site", "Editor walkthrough"],
@@ -62,9 +62,9 @@ const SERVICES = [
   },
   {
     slug: "domains-hosting", cat: "Infrastructure", title: "Domains & Hosting",
-    hero: "Domain, hosting, and SSL — with a person at the studio you can call.",
+    hero: "Domain, hosting, and SSL — with a person at our Lauderhill office you can call.",
     img: "",
-    intro: "We set up domains, hosting, and SSL for South Florida businesses. When something breaks, you call the studio — not a chatbot. Reviews on Google mention the hosting and email work.",
+    intro: "We set up domains, hosting, and SSL for South Florida businesses. When something breaks, you call us — not a chatbot. Reviews on Google mention the hosting and email work.",
     bullets: ["Domain and DNS", "Hosting and SSL", "Backups", "A phone that a person answers"],
     price: "Custom quote",
     stack: ["WordPress hosting", "Cloudflare", "DNS"],
@@ -86,8 +86,8 @@ const SERVICES = [
     slug: "maintenance", cat: "Infrastructure", title: "Maintenance",
     hero: "Updates, backups, and small edits after launch.",
     img: "work/yellow-plumbing.png",
-    intro: "A WordPress or marketing site is not finished the day it goes live. We offer ongoing care as a monthly conversation with the studio — not a productized factory and not a 4-hour SLA we printed to sound large.",
-    bullets: ["Core, theme, and plugin updates", "Backups", "Small content edits", "You can call the studio"],
+    intro: "A WordPress or marketing site is not finished the day it goes live. We offer ongoing care as a monthly conversation with we — not a productized factory and not a 4-hour SLA we printed to sound large.",
+    bullets: ["Core, theme, and plugin updates", "Backups", "Small content edits", "You can call us"],
     price: "Custom quote",
     stack: ["WordPress", "Cloudflare"],
     deliverables: ["A site that stays current", "A person who answers"],
@@ -95,7 +95,7 @@ const SERVICES = [
   },
   {
     slug: "marketing", cat: "Marketing", title: "Marketing",
-    hero: "Marketing from the same studio that built the site.",
+    hero: "Marketing from the same people who built the site.",
     img: "work/florida-impact.png",
     intro: "SEO, ads, and the pages that have to convert. Roy stays in the work. Specialists join when a project needs extra hands — and we say so. Not one project manager and a dashboard farm.",
     bullets: ["Local SEO and the site work that supports it", "Google and Meta ads when paid is the right spend", "Copy and pages that match the offer"],
@@ -276,7 +276,7 @@ const BLOG_POSTS = [
 
 const FAQS = [
   { q: "How long does a typical website project take?", a: "A standard marketing site takes 4–8 weeks from kickoff to launch; a large WordPress build or e-commerce site can run 10–16 weeks. We publish a week-by-week schedule on day one and you'll have visibility into every milestone.", group: "Process" },
-  { q: "What's included in your monthly maintenance plans?", a: "Updates, backups, and small content edits. The studio stays on the site after launch. Call 754-233-4037 if you want that on a monthly conversation — we reply within one business day.", group: "Maintenance" },
+  { q: "What's included in your monthly maintenance plans?", a: "Updates, backups, and small content edits. We stays on the site after launch. Call 754-233-4037 if you want that on a monthly conversation — we reply within one business day.", group: "Maintenance" },
   { q: "Do you work with businesses outside of South Florida?", a: "Yes. The shop is in Lauderhill, just west of Fort Lauderdale, and most clients are nearby. Remote work is fine when the project fits.", group: "Engagement" },
   { q: "Can we keep our existing WordPress host?", a: "Usually yes. We work with most managed WordPress hosts (WP-Engine, Kinsta, Pagely, Pressable). If you're on shared budget hosting that can't support our performance targets, we'll recommend a migration as part of the engagement.", group: "Technical" },
   { q: "How do you price ongoing marketing engagements?", a: "Marketing retainers are scoped to your needs and quoted custom. We bill ad media spend separately, at cost, with full transparency in monthly reports. There are no media markups, no kickbacks, no minimum-spend lock-ins.", group: "Pricing" },
@@ -300,7 +300,7 @@ const GOOGLE_REVIEWS = [
 const SITE_MAP = [
   { title: "Company", links: [
     { t: "Home", h: "/" },
-    { t: "Studio", h: "/about" },
+    { t: "About", h: "/about" },
     { t: "Team", h: "/team" },
     { t: "Testimonials", h: "/testimonials" },
     { t: "Pricing", h: "/pricing" },

@@ -10,7 +10,7 @@ function WorkPage() {
           {CASE_STUDIES.map((cs, i) => <WorkCard key={cs.slug} cs={cs} index={i}/>)}
         </div>
       </section>
-      <CTA title="Want a site like these?" sub="Twenty minutes with the studio is enough to know if we're a fit."/>
+      <CTA title="Want a site like these?" sub="Twenty minutes with we are enough to know if we're a fit."/>
     </PageShell>
   );
 }

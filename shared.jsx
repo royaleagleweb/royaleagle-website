@@ -47,7 +47,6 @@ function BrandLockup() {
   return (
     <span className="brand-lockup">
       <span className="brand-name">Royal Eagle Web</span>
-      <span className="brand-sub">Design Studio</span>
     </span>
   );
 }
@@ -74,12 +73,54 @@ const NAV_LINKS = [
   { t: "Contact", h: "/contact", keys: ["contact"] },
 ];
 
+function trackEvent(name, params) {
+  try {
+    if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+  } catch (e) {}
+}
+
 function Nav({ active }) {
   const [open, setOpen] = React.useState(false);
+  const [condensed, setCondensed] = React.useState(false);
+  const [pulse, setPulse] = React.useState(false);
+  const [section, setSection] = React.useState("");
+  const pulsed = React.useRef(false);
   React.useEffect(() => {
     document.body.classList.toggle("nav-lock", open);
     return () => document.body.classList.remove("nav-lock");
   }, [open]);
+  React.useEffect(() => {
+    const onScroll = () => {
+      setCondensed(window.scrollY > 12);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const hero = document.querySelector(".v7-hero, .v5-hero, .page-hero");
+    let obs;
+    if (hero) {
+      obs = new IntersectionObserver(([entry]) => {
+        if (!pulsed.current && !entry.isIntersecting && window.scrollY > 80) {
+          pulsed.current = true;
+          setPulse(true);
+        }
+      }, { threshold: 0 });
+      obs.observe(hero);
+    }
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (obs) obs.disconnect();
+    };
+  }, []);
+  React.useEffect(() => {
+    if (!document.querySelector(".v8-hero")) return;
+    const names = { work: "work", process: "process", about: "about", talk: "contact" };
+    const watched = Object.keys(names).map(id => document.getElementById(id)).filter(Boolean);
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) setSection(names[entry.target.id]); });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+    watched.forEach(el => spy.observe(el));
+    return () => spy.disconnect();
+  }, []);
   React.useEffect(() => {
     const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
     window.addEventListener("keydown", onKey);
@@ -87,7 +128,7 @@ function Nav({ active }) {
   }, []);
   return (
     <>
-      <nav className="site-nav" aria-label="Primary">
+      <nav className={`site-nav${condensed ? " is-condensed" : ""}`} aria-label="Primary">
         <div className="site-nav-inner">
           <a href="/" className="brand">
             <EagleMark/>
@@ -96,7 +137,7 @@ function Nav({ active }) {
           <div className="site-nav-links">
             {NAV_LINKS.map(l => (
               <div key={l.t} className={l.children ? "site-nav-item has-drop" : "site-nav-item"}>
-                <a href={l.h} className={`site-nav-top${l.keys.includes(active) ? " is-active" : ""}`}>{l.t}</a>
+                <a href={l.h} className={`site-nav-top${l.keys.includes(active) ? " is-active" : ""}${section && section === ({ Work: "work", Process: "process", About: "about", Contact: "contact" }[l.t]) ? " is-section" : ""}`} aria-current={l.keys.includes(active) ? "page" : undefined}>{l.t}</a>
                 {l.children && (
                   <div className="site-nav-drop">
                     {l.children.map(c => (
@@ -107,7 +148,7 @@ function Nav({ active }) {
               </div>
             ))}
           </div>
-          <a href="/contact?interest=consultation" className="site-nav-cta">Schedule a Consultation</a>
+          <a href="/contact?interest=consultation" className={`site-nav-cta${pulse ? " is-pulse" : ""}`} data-cta="header">Schedule a Consultation</a>
           <button
             type="button"
             className={`nav-burger ${open ? "is-open" : ""}`}
@@ -123,8 +164,9 @@ function Nav({ active }) {
         {NAV_LINKS.flatMap(l => l.children ? l.children : [{ t: l.t, h: l.h }]).map(l => (
           <a key={l.t} href={l.h} onClick={() => setOpen(false)}>{l.t}</a>
         ))}
-        <a href="/contact?interest=consultation" className="nav-drawer-call" onClick={() => setOpen(false)}>Schedule a Consultation</a>
-        <a href="tel:+17542334037" className="nav-drawer-phone" onClick={() => setOpen(false)}>Call 754-233-4037</a>
+        <a href="/contact?interest=consultation" className="nav-drawer-call" data-cta="header" onClick={() => setOpen(false)}>Schedule a Consultation</a>
+        <a href="tel:+17542334037" className="nav-drawer-phone" data-cta="call" onClick={() => setOpen(false)}>Call 754-233-4037</a>
+        <a href="sms:+17542334037" className="nav-drawer-phone" data-cta="text" onClick={() => setOpen(false)}>Text 754-233-4037</a>
       </div>
     </>
   );
@@ -134,7 +176,7 @@ function Footer() {
   const cols = [
     { title: "Practice", links: [
       { t: "Work", h: "/work" },
-      { t: "Studio", h: "/about" },
+      { t: "About", h: "/about" },
       { t: "Consulting", h: "/consulting" },
       { t: "Contact", h: "/contact" },
       { t: "FAQ", h: "/faq" },
@@ -172,10 +214,12 @@ function Footer() {
             <EagleMark/>
             <BrandLockup/>
           </a>
-          <p>A Fort Lauderdale studio, since 2014. Rated 5.0 on Google.</p>
+          <p>Royal Eagle Web, since 2014. Rated 5.0 on Google.</p>
+          <a className="site-foot-cta" href="/contact?interest=consultation" data-cta="footer">Schedule a Consultation</a>
           <address>
             <a href="https://share.google/idV4zjUrBGsrRtZ19" target="_blank" rel="noopener">4440 Inverrary Blvd<br/>Lauderhill, FL 33319</a>
-            <a href="tel:+17542334037">754-233-4037</a>
+            <a href="tel:+17542334037" data-cta="call">Call 754-233-4037</a>
+            <a href="sms:+17542334037" data-cta="text">Text 754-233-4037</a>
             <a href="mailto:roy@royaleagleweb.com">roy@royaleagleweb.com</a>
             <span>Mon–Fri, 9–6 ET</span>
           </address>
@@ -226,12 +270,13 @@ function CTA({ title = "Ready to grow? Let's talk.", sub = "Tell us what you nee
         {photo && <img className="cta-photo" src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} loading="lazy"/>}
         <div>
           <div className="cta-eagle"><EagleCrest size={120} glow={false}/></div>
-          <div className="kicker kicker-center"><span className="kicker-dot"></span>The studio</div>
+          <div className="kicker kicker-center"><span className="kicker-dot"></span>Royal Eagle Web</div>
           <h2 className="cta-title" dangerouslySetInnerHTML={{ __html: title }}></h2>
           <p className="cta-sub">{sub}</p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'wrap', position: 'relative', zIndex: 2 }}>
-            <a href="/contact?interest=consultation" className="btn btn-gold">{primary}</a>
-            <a href="tel:+17542334037" className="btn btn-ghost">754-233-4037</a>
+            <a href="/contact?interest=consultation" className="btn btn-gold" data-cta="schedule">{primary}</a>
+            <a href="tel:+17542334037" className="btn btn-ghost" data-cta="call">Call 754-233-4037</a>
+            <a href="sms:+17542334037" className="btn btn-ghost" data-cta="text">Text 754-233-4037</a>
           </div>
         </div>
       </div>
@@ -266,24 +311,31 @@ function FloatingCTA() {
             <button className="fcta-close" onClick={() => setOpen(false)} aria-label="Close">×</button>
           </div>
           <div className="fcta-greeting">
-            <strong>Royal Eagle, since 2014.</strong> Ask anything — the studio answers the phone and the inbox.
+            <strong>Royal Eagle, since 2014.</strong> Ask anything — we answers the phone and the inbox.
           </div>
           <div className="fcta-actions">
-            <a href="tel:+17542334037" className="fcta-action">
+            <a href="tel:+17542334037" className="fcta-action" data-cta="call">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 5c0 9.4 6.6 16 16 16 1.5 0 2-.7 2-2v-3c0-.6-.4-1-1-1l-3.5-.5c-.4 0-.8.2-1 .6L14 17c-3-1.4-5.6-4-7-7l1.9-1.5c.4-.2.6-.6.6-1L9 4c0-.6-.4-1-1-1H5c-1.3 0-2 .5-2 2z" stroke="currentColor" strokeWidth="1.5"/></svg>
               <div>
                 <div className="fcta-action-t">Call us</div>
                 <div className="fcta-action-s">754-233-4037</div>
               </div>
             </a>
+            <a href="sms:+17542334037" className="fcta-action" data-cta="text">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4zM4 7l8 6 8-6" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/></svg>
+              <div>
+                <div className="fcta-action-t">Text us</div>
+                <div className="fcta-action-s">754-233-4037</div>
+              </div>
+            </a>
             <a href="mailto:roy@royaleagleweb.com" className="fcta-action">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 8l9 6 9-6M3 7h18v10c0 1-.4 1.4-1.4 1.4H4.4C3.4 18.4 3 18 3 17z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/></svg>
               <div>
-                <div className="fcta-action-t">Email the studio</div>
+                <div className="fcta-action-t">Email us</div>
                 <div className="fcta-action-s">roy@royaleagleweb.com</div>
               </div>
             </a>
-            <a href="/contact" className="fcta-action fcta-action-primary">
+            <a href="/contact?interest=consultation" className="fcta-action fcta-action-primary" data-cta="schedule">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/></svg>
               <div>
                 <div className="fcta-action-t">Send a project brief</div>
@@ -322,7 +374,7 @@ function CTAStrip({ variant = "default", heading, sub, primary, secondary, prima
           {sub && <p>{sub}</p>}
         </div>
         <div className="cta-strip-actions">
-          <a href={primaryHref} className="btn btn-gold">{primary || "Schedule a consultation"}</a>
+          <a href={primaryHref} className="btn btn-gold" data-cta="schedule">{primary || "Schedule a consultation"}</a>
           {secondary && <a href={secondaryHref} className="btn btn-ghost">{secondary}</a>}
         </div>
       </div>
@@ -331,7 +383,7 @@ function CTAStrip({ variant = "default", heading, sub, primary, secondary, prima
 }
 
 // ---- Inline "ask a human" callout — drop mid-content in long pages ----
-function MeetYourLead({ name = "Royal Eagle", role = "Fort Lauderdale studio", quote = "Send a note and you'll hear back from the studio — not a chatbot — within one business day." }) {
+function MeetYourLead({ name = "Royal Eagle", role = "Royal Eagle Web", quote = "Send a note and you'll hear back from us — not a chatbot — within one business day." }) {
   return (
     <aside className="meet-lead">
       <figure className="ml-photo ml-photo-mark">
@@ -346,7 +398,8 @@ function MeetYourLead({ name = "Royal Eagle", role = "Fort Lauderdale studio", q
             <div className="ml-role">{role}</div>
           </div>
           <div className="ml-actions">
-            <a href="tel:+17542334037" className="ml-action">📞 754-233-4037</a>
+            <a href="tel:+17542334037" className="ml-action" data-cta="call">Call 754-233-4037</a>
+            <a href="sms:+17542334037" className="ml-action" data-cta="text">Text 754-233-4037</a>
             <a href="mailto:roy@royaleagleweb.com" className="ml-action">✉ roy@royaleagleweb.com</a>
           </div>
         </div>
@@ -381,7 +434,40 @@ function Counter({ to, prefix = "", suffix = "", decimals = 0 }) {
   return <span>{prefix}{formatted}{suffix}</span>;
 }
 
+function StartNudge() {
+  const [show, setShow] = React.useState(false);
+  React.useEffect(() => {
+    try { if (localStorage.getItem("re-nudge-dismiss") === "1") return; } catch (e) {}
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max > 200 && window.scrollY / max > 0.5) {
+        try { localStorage.setItem("re-nudge-dismiss", "1"); } catch (e) {}
+        setShow(true);
+        window.removeEventListener("scroll", onScroll);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  if (!show) return null;
+  return (
+    <aside className="v6-nudge" role="dialog" aria-label="Two questions">
+      <p>Not sure where to start? Answer 2 questions.</p>
+      <a href="/#where" data-cta="nudge">Answer 2 questions</a>
+      <button type="button" onClick={() => { try { localStorage.setItem("re-nudge-dismiss", "1"); } catch (e) {} setShow(false); }}>Not now</button>
+    </aside>
+  );
+}
+
 function PageShell({ active, children }) {
+  React.useEffect(() => {
+    const onClick = (e) => {
+      const el = e.target.closest && e.target.closest("[data-cta]");
+      if (el) trackEvent("cta_click", { cta: el.getAttribute("data-cta") });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
   React.useEffect(() => { applyPalette(PALETTES.atelier, "atelier"); }, []);
   return (
     <>
@@ -392,6 +478,11 @@ function PageShell({ active, children }) {
       <main id="main">{children}</main>
       <Footer/>
       <FloatingCTA/>
+      <div className="re-mobile-bar">
+        <a href="tel:+17542334037" data-cta="call">Call 754-233-4037</a>
+        <a href="/contact?interest=consultation" data-cta="mobile-bar">Schedule a Consultation</a>
+      </div>
+      <StartNudge/>
     </>
   );
 }
@@ -409,4 +500,4 @@ function mountPage(element) {
   }
 }
 
-Object.assign(window, { EagleCrest, EagleMark, Nav, Footer, PageHero, CTA, CTAStrip, MeetYourLead, FloatingCTA, WorkCard, Counter, PageShell, PALETTES, applyPalette, TWEAK_DEFAULTS, getSlug, mountPage });
+Object.assign(window, { EagleCrest, EagleMark, Nav, Footer, PageHero, CTA, CTAStrip, MeetYourLead, FloatingCTA, WorkCard, Counter, PageShell, PALETTES, applyPalette, TWEAK_DEFAULTS, getSlug, mountPage, trackEvent });
