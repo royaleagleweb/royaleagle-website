@@ -9,7 +9,7 @@ function Hero() {
         <div>
           <p className="v7-kicker">For owners getting started, or stuck</p>
           <h1>Stop doing by hand what AI can do for you.</h1>
-          <p className="v7-lead">We will tell you what is right for the business, then set it up. A clear plan, not a pile of tools.</p>
+          <p className="v7-lead">We'll tell you what's right for the business, then set it up. A clear plan, not a pile of tools.</p>
           <div className="v7-actions">
             <a href="/contact?interest=consultation" className="btn btn-gold" data-cta="hero">Schedule a Consultation</a>
             <a href="#problems" className="btn v7-ghost" data-cta="see-work">See if this sounds like you</a>
@@ -22,17 +22,16 @@ function Hero() {
         </div>
         <div className="v9-visual">
           <figure className="v9-photo">
-            <img src="images/people/owner-at-work.webp" alt="A shop owner helping a customer at the counter" width="1400" height="934"/>
+            <img src="images/people/owner-at-work.webp" alt="Stock photo of a shop owner at the counter. Not Roy and not a client." width="1400" height="934"/>
           </figure>
           <div className="v9-vignette">
-            <p>An example of a setup. Not a result we measured.</p>
+            <p>Example setup</p>
             <ol>
               <li><span>1</span> A new lead comes in</li>
               <li><span>2</span> Your assistant drafts the reply</li>
               <li><span>3</span> A time is offered on the calendar</li>
             </ol>
           </div>
-          <p className="v9-credit">Stock photograph. Not us and not a client.</p>
         </div>
       </div>
     </section>
@@ -40,12 +39,12 @@ function Hero() {
 }
 
 const PAINS = [
-  { say: "Leads come in, and then they go quiet.", setup: "A reply on the assistant you already use, tied to the form or the missed call.", outcome: "Someone answers while you are still with a customer, and a person can take it from there." },
-  { say: "I am drowning in email, invoices, and the same data entry.", setup: "One repetitive task named, then a short workflow on the account you already pay for.", outcome: "That task runs where you can see it, instead of living in your evening." },
-  { say: "I tried ChatGPT. Nothing stuck.", setup: "We look at what is already set up and say what to fix, or whether to start simpler.", outcome: "You leave with one thing working, and a plain note on what it does." },
-  { say: "Marketing is not bringing people in.", setup: "We look at how customers find you now, then the page or the follow-up that matches the offer.", outcome: "The next step is specific. We do not hand you a stack of channels." },
-  { say: "The website looks fine, and it does not bring work in.", setup: "The offer, the form, and what happens after someone writes. That path, before a redesign for its own sake.", outcome: "A visitor can tell what you do, and how to reach you." },
-  { say: "I have no idea which AI is right for this business.", setup: "A conversation about the work first. We say what to do, and what to leave alone.", outcome: "You get a starting point. If AI is the wrong tool, we will say so." },
+  { say: "Leads come in, then they go quiet.", setup: "We'll tie the form or the missed call to a reply, so nobody sits there unanswered.", outcome: "You can be with a customer and the lead still gets an answer." },
+  { say: "I'm drowning in emails, invoices, and the same data entry.", setup: "We'll pick one job you repeat, like chasing invoices or copying the same details, and set it to run.", outcome: "That job doesn't wait until your evening." },
+  { say: "I tried ChatGPT. Nothing stuck.", setup: "We'll look at what you already tried and either fix it or start with one simple job.", outcome: "You leave with one thing working, and a note on what it does." },
+  { say: "Marketing isn't bringing people in.", setup: "We'll look at how customers find you, then the page or the follow-up that matches what you sell.", outcome: "The next step is clear. No pile of extra channels." },
+  { say: "The site looks fine, and it doesn't bring work in.", setup: "We'll fix the offer, the form, and what happens after someone writes, before we talk about a redesign.", outcome: "A visitor can tell what you do and how to reach you." },
+  { say: "I don't know which AI is right for my business.", setup: "We'll talk about the work first, then say what to set up and what to leave alone.", outcome: "If AI isn't the right move, we'll say so." },
 ];
 
 function Problems() {
@@ -63,7 +62,7 @@ function Problems() {
     <section className="v7-section v9-problems" id="problems" aria-labelledby="problems-title">
       <div className="v7-wrap">
         <h2 id="problems-title">Sound familiar?</h2>
-        <p className="v9-lede">These are the things owners say before we ever open a tool.</p>
+        <p className="v9-lede">Things owners tell us before we open a tool.</p>
         <div className="v9-problem-grid">
           <div className="v9-says" role="tablist" aria-label="Common problems" onKeyDown={onKey}>
             {PAINS.map((item, n) => (
@@ -84,17 +83,17 @@ function Problems() {
 }
 
 const FLOWS = [
-  { t: "A lead gets an answer", d: "For the form, the missed call, or the inbox you already have.", steps: ["A new lead comes in", "Your assistant drafts the reply", "A person takes the conversation"] },
-  { t: "The follow-up goes out", d: "A short email sequence for the invoice, the quote, or the new subscriber.", steps: ["Someone goes quiet", "A short note is ready to send", "You see who wrote back"] },
-  { t: "The team stops hunting for answers", d: "An assistant on your own notes, for the questions people ask every week.", steps: ["A question comes up", "The answer is in your notes", "The old file stays put"] },
+  { t: "A lead gets an answer", d: "Missed calls, slow replies, and forms that sit there.", steps: ["A lead comes in", "A reply is drafted", "You or someone on your team takes it"] },
+  { t: "The follow-up goes out", d: "Invoice chasing, and the emails you keep rewriting.", steps: ["A quote or invoice goes quiet", "A short follow-up is ready", "You see who wrote back"] },
+  { t: "The same questions stop eating the day", d: "Appointment details, prices, and the answers your team gives every week.", steps: ["Someone asks again", "The answer is in your notes", "They don't dig through old files"] },
 ];
 
 function Solutions() {
   return (
     <section className="v7-section" id="process" aria-labelledby="solutions-title">
       <div className="v7-wrap">
-        <h2 id="solutions-title">Here is what that looks like.</h2>
-        <p className="v9-lede">Examples of setups we build. Not measured results, and not a product we sell.</p>
+        <h2 id="solutions-title">Here's what that looks like.</h2>
+        <p className="v9-lede">Three setups we build for everyday work.</p>
         <div className="v9-flows">
           {FLOWS.map(flow => (
             <article key={flow.t} className="v9-flow">
@@ -131,20 +130,20 @@ const QUIZ_GOAL = [
 const QUIZ_PLAN = {
   "start|leads": ["Use an assistant account you already have.", "Point it at the form you already use.", "Send the follow-up after that form."],
   "start|time": ["Name one task you still do by hand.", "Put that task on the assistant you already pay for.", "Keep the workflow short enough to see it run."],
-  "start|fix": ["Nothing is running yet, so we do not start with a repair.", "Get one path working first.", "Talk about fixes only after that path runs."],
-  "start|unsure": ["Talk about the work before any tool.", "Decide whether an assistant belongs in it.", "Leave it alone if it does not."],
-  "stuck|leads": ["Find the follow-up that only half-runs.", "Make the next step go out after a form.", "Leave the rest of the setup until that works."],
-  "stuck|time": ["Find the scheduled task that stopped.", "Put it back on the repetitive step.", "Confirm you can see it run."],
-  "stuck|fix": ["Find the connector or task that is failing.", "Get that one thing running.", "Say what it does, in plain notes."],
-  "stuck|unsure": ["Look at what is already set up.", "Say yes or no on what to fix.", "Do not add a new tool in that conversation."],
+  "start|fix": ["Nothing's running yet, so we don't start with a repair.", "Get one thing working first.", "We'll talk about fixes after that."],
+  "start|unsure": ["We'll talk about the work before any tool.", "We'll say if an assistant belongs.", "If it doesn't, we'll leave it alone."],
+  "stuck|leads": ["Find the follow-up that only half-runs.", "Make the next step go out after a form or a missed call.", "Leave the rest until that works."],
+  "stuck|time": ["Find the reminder or the chase that stopped.", "Put it back on the job you repeat.", "Make sure you can see it run."],
+  "stuck|fix": ["Find the piece that isn't working.", "Get that one thing running.", "Leave a plain note on what it does."],
+  "stuck|unsure": ["Look at what's already set up.", "We'll say yes or no on what to fix.", "We won't add a new tool in that talk."],
   "auto|leads": ["Start from a form or a missed call.", "Send a follow-up a person can continue.", "Keep a person on the conversation."],
-  "auto|time": ["List the steps you still do by hand.", "Turn those steps into a workflow.", "Make the run visible, not hidden."],
-  "auto|fix": ["Find the automation that half-runs.", "Repair that one workflow.", "Leave notes on what it does."],
-  "auto|unsure": ["Name the tasks that repeat.", "Say which ones are worth automating.", "Leave the rest with a person."],
-  "unsure|leads": ["See how leads come in now.", "Choose a first move: an assistant, a page, or a follow-up.", "Do that one thing before a second project."],
-  "unsure|time": ["Look at the repetitive work.", "Say what is actually worth automating.", "Leave the rest alone."],
-  "unsure|fix": ["See what is already broken.", "Choose repair or a simpler start.", "Do not do both at once."],
-  "unsure|unsure": ["Start with the business, not a tool.", "Say what to do.", "Say what to leave alone."],
+  "auto|time": ["Name the emails and the data entry you still do by hand.", "Turn that one job into a step you can see.", "Leave the rest with a person."],
+  "auto|fix": ["Find the follow-up that half-runs.", "Repair that one job.", "Leave a note on what it does."],
+  "auto|unsure": ["Name the tasks you repeat.", "We'll say which ones are worth setting up.", "The rest stays with a person."],
+  "unsure|leads": ["See how leads come in now.", "Pick a first move: a reply, a page, or a follow-up.", "Do that one thing before a second project."],
+  "unsure|time": ["Look at the emails and the booking you still do by hand.", "We'll say what's worth setting up.", "Leave the rest alone."],
+  "unsure|fix": ["See what's already broken.", "We'll choose a repair or a simpler start.", "We won't do both at once."],
+  "unsure|unsure": ["We'll start with the business, not a tool.", "We'll say what to do.", "We'll say what to leave alone."],
 };
 function quizNote(whereId, goalId) {
   const where = QUIZ_WHERE.find(w => w.id === whereId);
@@ -207,7 +206,7 @@ function WhereNow() {
       <div className="v7-wrap v7-split">
         <div>
           <h2 id="where-title">Not sure where to start?</h2>
-          <p>Two questions, and we will tell you what we would do first.</p>
+          <p>Two questions, and we'll tell you what we'd do first.</p>
         </div>
         <div>
           <div className="v8-quiz-bar">
@@ -331,7 +330,7 @@ function HomeConsult() {
     <section className="v7-section v7-talk" id="talk" aria-labelledby="talk-title">
       <div className="v7-wrap v7-split">
         <div>
-          <h2 id="talk-title">Tell me what is stuck. I will reply.</h2>
+          <h2 id="talk-title">Tell me what's stuck. I'll reply.</h2>
           <p>Free first conversation. No pressure, no jargon. Call, text, or leave three lines.</p>
           <p className="v6-phones">
             <a href="tel:+17542334037" data-cta="call">Call 754-233-4037</a>
@@ -382,8 +381,8 @@ function RealWork() {
     <section className="v7-section" id="work" aria-labelledby="work-title">
       <div className="v7-wrap">
         <div className="v7-split">
-          <h2 id="work-title">Real businesses we have built for.</h2>
-          <p>Doctor Yachts, Capital Business Funding, and the others here are real clients. We built the site, and we are glad to walk you through any of them. Rated 5.0 on Google. Est. 2014. Lauderhill.</p>
+          <h2 id="work-title">Real businesses we've built for.</h2>
+          <p>Doctor Yachts, Capital Business Funding, and the rest are real clients. We built the sites, and we'll walk you through any of them. Rated 5.0 on Google. Est. 2014. Lauderhill.</p>
         </div>
         <div className="v8-viewer">
           <div className="v8-names" role="tablist" aria-label="Client sites" onKeyDown={onKey}>
@@ -421,8 +420,8 @@ function AboutRoy() {
       <div className="v7-wrap v9-roy-grid">
         <div>
           <h2 id="about-title">A note from Roy.</h2>
-          <p>I am Roy Bachar. I have run this practice from our Lauderhill office since 2014, and I also work as Director of Marketing and Web at a business lending company.</p>
-          <p>If you are just getting started with AI, or you already tried and it stalled, I will tell you what is worth doing and what to leave alone.</p>
+          <p>I'm Roy Bachar. I've run this practice from our Lauderhill office since 2014, and I also work as Director of Marketing and Web at a business lending company.</p>
+          <p>If you're just getting started with AI, or you already tried and it stalled, I'll tell you what's worth doing and what to leave alone.</p>
           <p>The longer pages are separate: <a href="/ai-services">AI services</a>, <a href="/consulting">consulting</a>, <a href="/email-marketing">email marketing</a>, and <a href="/web-design">web design</a>.</p>
           <p className="re-next"><a className="btn btn-gold" data-cta="fix-ai" href="#talk">Fix my AI setup</a></p>
         </div>
