@@ -11178,3 +11178,52 @@ body:has(.v7-hero) .fcta { display: none !important; }
   .v8-shots { height: 220px; }
   .v8-time { padding-top: 8px; }
 }
+
+.v9-hero { background: #0A2A8A; }
+.v9-hero .v9-hero-grid { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: center; }
+.v9-hero-grid > :first-child { grid-column: 1 / 7; }
+.v9-visual { grid-column: 7 / 13; position: relative; }
+.v9-photo { margin: 0; }
+.v9-photo img { width: 100%; height: 420px; object-fit: cover; object-position: center 30%; display: block; border-radius: 16px; }
+.v9-credit { margin: 12px 0 0; font-size: 13px; line-height: 16px; color: #E8EEF9; }
+.v9-vignette { position: relative; margin: -48px 24px 0; background: #F6F1E8; color: #1A1A1A; border-radius: 16px; padding: 16px 16px 8px; box-shadow: 0 16px 32px -24px rgba(0,0,0,.5); }
+.v9-vignette p { margin: 0 0 8px; font-size: 13px; line-height: 16px; letter-spacing: 0.02em; color: #6A4A28; }
+.v9-vignette ol { list-style: none; margin: 0; padding: 0; }
+.v9-vignette li { display: flex; align-items: center; gap: 12px; min-height: 40px; border-top: 1px solid #E6D8C4; font-weight: 600; }
+.v9-vignette li span { width: 24px; height: 24px; border-radius: 50%; background: #C47B3A; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; flex: none; }
+.v9-vignette li { animation: v8in 280ms ease-out both; }
+.v9-vignette li:nth-child(2) { animation-delay: 80ms; }
+.v9-vignette li:nth-child(3) { animation-delay: 160ms; }
+.v9-problems { background: #F6F1E8; }
+.v9-lede { font-size: 18px; line-height: 28px; }
+.v9-problem-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; margin-top: 24px; align-items: start; }
+.v9-says { display: flex; flex-direction: column; }
+.v9-says button { appearance: none; background: transparent; border: 0; border-bottom: 1px solid #E6D8C4; text-align: left; padding: 16px 0; font-family: "Fraunces", Georgia, serif; font-size: 24px; line-height: 32px; font-weight: 500; color: #1A1A1A; cursor: pointer; }
+.v9-says button.is-on { color: #0A2A8A; box-shadow: inset 3px 0 0 #C47B3A; padding-left: 16px; }
+.v9-says button:focus-visible { outline: 2px solid #0A2A8A; outline-offset: 3px; }
+.v9-answer { background: #fff; border-radius: 16px; padding: 24px; border-top: 3px solid #C47B3A; }
+.v9-k { margin: 0 0 8px; font-size: 13px; line-height: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: #6A4A28; }
+.v9-setup { font-size: 18px; line-height: 28px; margin: 0 0 24px; max-width: none; }
+.v9-answer .v9-setup:last-child { margin-bottom: 0; }
+.v9-flows { display: flex; flex-direction: column; gap: 0; margin-top: 16px; }
+.v9-flow { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: center; padding: 32px 0; border-top: 1px solid #E4E4E4; }
+.v9-flow:nth-child(even) { direction: rtl; }
+.v9-flow:nth-child(even) > * { direction: ltr; }
+.v9-flow h3 { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 32px; line-height: 40px; margin: 0 0 8px; }
+.v9-flow ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.v9-flow li { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid #E4E4E4; font-weight: 600; }
+.v9-flow li span { color: #C47B3A; font-variant-numeric: tabular-nums; width: 16px; }
+.v9-roy { background: #F6F1E8; }
+.v9-roy-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; align-items: start; }
+.v7-talk { background: #F6F1E8; }
+@media (max-width: 800px) {
+  .v9-hero .v9-hero-grid, .v9-problem-grid, .v9-flow, .v9-roy-grid { grid-template-columns: 1fr; }
+  .v9-hero-grid > :first-child, .v9-visual { grid-column: auto; }
+  .v9-photo img { height: 240px; }
+  .v9-vignette { margin: -32px 12px 0; }
+  .v9-says button { font-size: 22px; line-height: 28px; }
+  .v9-flow:nth-child(even) { direction: ltr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v9-vignette li { animation: none; opacity: 1; transform: none; }
+}
