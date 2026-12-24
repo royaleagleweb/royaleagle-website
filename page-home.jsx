@@ -1,18 +1,18 @@
 const SLIDES = [
-  { id: "hero", nav: "", chapter: "Overview" },
-  { id: "problems", nav: "", chapter: "Problems" },
-  { id: "work", nav: "work", chapter: "Work" },
-  { id: "where", nav: "quiz", chapter: "Quiz" },
-  { id: "services", nav: "services", chapter: "Services" },
-  { id: "talk", nav: "contact", chapter: "Contact" },
+  { id: "hero", nav: "" },
+  { id: "problems", nav: "" },
+  { id: "work", nav: "work" },
+  { id: "where", nav: "quiz" },
+  { id: "services", nav: "services" },
+  { id: "talk", nav: "contact" },
 ];
-const MODES = ["lattice", "lattice", "lattice", "lattice", "prism", "horizon"];
+const MODES = ["ribbon", "nebula", "depth", "nebula", "helix", "aurora"];
 
 const PAINS = [
-  { say: "Missed leads and slow replies.", fix: "We'll tie the form or the missed call to a reply, so nobody sits there unanswered.", steps: ["A lead comes in", "A reply is drafted", "You take the conversation"] },
-  { say: "I'm drowning in emails and invoices.", fix: "We'll pick one job you repeat, like chasing invoices or copying the same details, and set it to run.", steps: ["Name the repeated job", "Set that one job to run", "You see it finished"] },
-  { say: "Marketing isn't bringing people in.", fix: "We'll look at how customers find you, then the page or the follow-up that matches what you sell.", steps: ["See how people find you", "Fix the page or the follow-up", "Leave one clear next step"] },
-  { say: "I tried ChatGPT. Nothing stuck.", fix: "We'll look at what you already tried and either fix it or start with one simple job.", steps: ["Look at what you tried", "Fix it, or start one job", "Leave a note on what it does"] },
+  { say: "Missed leads and slow replies.", fix: "We'll tie the form or the missed call to a reply, so nobody sits there unanswered." },
+  { say: "I'm drowning in emails and invoices.", fix: "We'll pick one job you repeat, like chasing invoices or copying the same details, and set it to run." },
+  { say: "Marketing isn't bringing people in.", fix: "We'll look at how customers find you, then the page or the follow-up that matches what you sell." },
+  { say: "I tried ChatGPT. Nothing stuck.", fix: "We'll look at what you already tried and either fix it or start with one simple job." },
 ];
 
 const QUIZ_WHERE = [
@@ -71,21 +71,12 @@ const MENU_LINKS = [
   { t: "Contact", h: "/contact" },
 ];
 
-function HomeEagleMark() {
-  return (
-    <svg className="rx-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-      <path d="M16 4 L19 12 L28 10 L21 16 L28 22 L19 20 L16 28 L13 20 L4 22 L11 16 L4 10 L13 12 Z" fill="none" stroke="#eab34d" strokeWidth="1.4"/>
-      <path d="M16 9 L16 23" stroke="#3b82f6" strokeWidth="1.2"/>
-    </svg>
-  );
-}
-
 function ShowcaseNav({ slide, onSlide, menuOpen, setMenuOpen }) {
   const active = SLIDES[slide] ? SLIDES[slide].nav : "";
   return (
     <>
       <header className="rx-top">
-        <a href="/" className="rx-brand"><HomeEagleMark/> Royal Eagle Web</a>
+        <a href="/" className="rx-brand">Royal Eagle Web</a>
         <nav className="rx-links" aria-label="Homepage sections">
           <button type="button" className={active === "work" ? "is-on" : ""} onClick={() => onSlide(2)}>Work</button>
           <button type="button" className={active === "services" ? "is-on" : ""} onClick={() => onSlide(4)}>Services</button>
@@ -93,7 +84,7 @@ function ShowcaseNav({ slide, onSlide, menuOpen, setMenuOpen }) {
           <button type="button" className={active === "contact" ? "is-on" : ""} onClick={() => onSlide(5)}>Contact</button>
         </nav>
         <div className="rx-top-actions">
-          <a href="#talk" className="rx-cta rx-cta-sm" data-cta="header">Schedule a Consultation</a>
+          <a href="#talk" className="rx-cta rx-cta-line" data-cta="header">Schedule a Consultation</a>
           <button type="button" className="rx-menu-btn" aria-expanded={menuOpen} aria-controls="rx-menu" onClick={() => setMenuOpen(v => !v)}>
             {menuOpen ? "Close" : "Menu"}
           </button>
@@ -113,15 +104,17 @@ function ShowcaseNav({ slide, onSlide, menuOpen, setMenuOpen }) {
   );
 }
 
-function ChapterBar({ slide, onSlide }) {
+function SlideMeter({ slide, onSlide }) {
+  const n = String(slide + 1).padStart(2, "0");
   return (
-    <nav className="rx-chapters" aria-label="Homepage chapters">
-      {SLIDES.map((s, i) => (
-        <button key={s.id} type="button" className={i === slide ? "is-on" : ""} onClick={() => onSlide(i)}>
-          <span>{String(i + 1).padStart(2, "0")}</span> {s.chapter}
-        </button>
-      ))}
-    </nav>
+    <div className="rx-meter">
+      <button type="button" className="rx-count" onClick={() => onSlide(slide + 1)} aria-label={`Slide ${n} of 06. Go to the next slide.`}>
+        {n} / 06
+      </button>
+      <div className="rx-meter-bar" aria-hidden="true">
+        <span style={{ width: `${((slide + 1) / 6) * 100}%` }}></span>
+      </div>
+    </div>
   );
 }
 
@@ -130,11 +123,11 @@ function HeroSlide() {
     <section className="rx-slide rx-hero" id="hero" aria-labelledby="hero-title">
       <div className="rx-copy">
         <p className="rx-eye">AI and business solutions</p>
-        <h1 id="hero-title"><em>AI-led solutions</em> for businesses ready to scale.</h1>
+        <h1 id="hero-title">Stop doing by hand what AI can run for you.</h1>
         <p className="rx-lead">We tell you what's right for your business, then build it. AI automations, marketing, and custom websites, not just a site.</p>
         <div className="rx-actions">
           <a href="#talk" className="rx-cta" data-cta="hero">Schedule a Consultation →</a>
-          <a href="#work" className="rx-link" data-cta="see-work">See client work</a>
+          <a href="#work" className="rx-link" data-cta="explore-work">Explore work ↗</a>
         </div>
       </div>
     </section>
@@ -147,8 +140,8 @@ function ProblemsSlide() {
   return (
     <section className="rx-slide rx-problems" id="problems" aria-labelledby="problems-title">
       <div className="rx-problem-left">
-        <p className="rx-eye">Practical automation</p>
-        <h2 id="problems-title">Stop doing by hand what AI can run for you.</h2>
+        <p className="rx-eye">Practical problems we solve</p>
+        <h2 id="problems-title">The work that still sits on you.</h2>
         <div className="rx-pains" role="tablist" aria-label="Common problems">
           {PAINS.map((item, n) => (
             <button key={item.say} type="button" role="tab" aria-selected={n === i} className={n === i ? "is-on" : ""} onClick={() => setI(n)}>{item.say}</button>
@@ -158,9 +151,6 @@ function ProblemsSlide() {
       <div className="rx-problem-right" role="tabpanel">
         <p className="rx-eye">What we'd set up</p>
         <p className="rx-fix">{pain.fix}</p>
-        <ol className="rx-flow">
-          {pain.steps.map((step, n) => <li key={step}><span>{n + 1}</span>{step}</li>)}
-        </ol>
         <a href="#talk" className="rx-cta" data-cta="find-fit">Schedule a Consultation →</a>
       </div>
     </section>
@@ -170,21 +160,26 @@ function ProblemsSlide() {
 function WorkSlide() {
   const [i, setI] = React.useState(0);
   const cs = CASE_STUDIES[i];
+  const prev = CASE_STUDIES[(i + CASE_STUDIES.length - 1) % CASE_STUDIES.length];
   return (
     <section className="rx-slide rx-work" id="work" aria-labelledby="work-title">
-      <div className="rx-stagecard">
-        <div className="rx-bezel">
+      <div className="rx-work-copy">
+        <p className="rx-eye">Selected work</p>
+        <h2 id="work-title">{cs.brand}</h2>
+        <p className="rx-lead">{cs.summary}</p>
+        <a href={cs.url} className="rx-cta" target="_blank" rel="noopener" data-cta="view-project">View project ↗</a>
+      </div>
+      <div className="rx-frames">
+        <figure className="rx-frame is-back">
+          <div className="rx-chrome"><span></span><em>{hostOf(prev.url)}</em></div>
+          <img src={prev.shot} alt="" width="1200" height="750"/>
+        </figure>
+        <figure className="rx-frame is-front">
           <div className="rx-chrome"><span></span><em>{hostOf(cs.url)}</em></div>
           <img src={cs.shot} alt={`${cs.brand} website`} width="1200" height="750"/>
-        </div>
-        <div className="rx-work-meta">
-          <p className="rx-eye">Selected work</p>
-          <h2 id="work-title">{cs.brand}</h2>
-          <p className="rx-lead">{cs.summary}</p>
-          <a href={cs.url} className="rx-cta" target="_blank" rel="noopener" data-cta="view-project">View project ↗</a>
-        </div>
+        </figure>
       </div>
-      <div className="rx-film" role="tablist" aria-label="Client sites">
+      <div className="rx-switch" role="tablist" aria-label="Client sites">
         {CASE_STUDIES.map((item, n) => (
           <button key={item.slug} type="button" role="tab" aria-selected={n === i} className={n === i ? "is-on" : ""} onClick={() => setI(n)}>{item.brand}</button>
         ))}
@@ -218,7 +213,7 @@ function QuizSlide({ onConsult }) {
   const key = where && goal ? where + "|" + goal : "";
   return (
     <section className="rx-slide rx-quiz" id="where" aria-labelledby="where-title">
-      <div className="rx-quiz-card">
+      <div className="rx-quiz-copy">
         <p className="rx-eye">Consultation quiz</p>
         <h2 id="where-title">What's right for your business?</h2>
         <p className="rx-step">{step === 3 ? "A starting point" : step + " of 2"}</p>
@@ -271,16 +266,16 @@ function ServicesSlide() {
         <p className="rx-eye">Services</p>
         <h2 id="services-title">Everything under one roof.</h2>
         <p className="rx-lead">AI consulting, marketing, and the website that carries the work. We say what belongs, and what to leave alone.</p>
-        <a href="#talk" className="rx-cta" data-cta="services">Schedule a Consultation →</a>
+        <a href="#talk" className="rx-cta" data-cta="services">Schedule a Consultation ↗</a>
       </div>
-      <div className="rx-svc-panels">
-        <div className="rx-panel-card">
+      <div className="rx-svc-groups">
+        <div className="rx-svc-group">
           <p className="rx-eye">AI &amp; growth</p>
-          {AI_SERVICES.map(s => <a key={s.t} href={s.h}>{s.t} ↗</a>)}
+          {AI_SERVICES.map(s => <a key={s.t} href={s.h}>{s.t} <span>↗</span></a>)}
         </div>
-        <div className="rx-panel-card">
+        <div className="rx-svc-group">
           <p className="rx-eye">Web &amp; foundations</p>
-          {WEB_SERVICES.map(s => <a key={s.t} href={s.h}>{s.t} ↗</a>)}
+          {WEB_SERVICES.map(s => <a key={s.t} href={s.h}>{s.t} <span>↗</span></a>)}
         </div>
       </div>
     </section>
@@ -358,9 +353,8 @@ function ContactSlide() {
     <section className="rx-slide rx-contact" id="talk" aria-labelledby="talk-title">
       <div className="rx-contact-copy">
         <p className="rx-eye">Get in touch</p>
-        <h2 id="talk-title">Let's talk about what's slowing you down.</h2>
-        <p className="rx-lead">Free first conversation. No pressure, no jargon.</p>
-        <p className="rx-facts">Lauderhill, FL · Est. 2014 · Rated 5.0 on Google</p>
+        <h2 id="talk-title">Let's talk.</h2>
+        <p className="rx-lead">Free first conversation. Lauderhill, FL · Est. 2014 · Rated 5.0 on Google.</p>
         <p className="rx-facts">4440 Inverrary Blvd, Lauderhill, FL 33319</p>
         <div className="rx-actions">
           <a href="tel:+17542334037" className="rx-cta" data-cta="call">Call 754-233-4037</a>
@@ -371,18 +365,18 @@ function ContactSlide() {
         {sent ? (
           <p role="status">Message received. We'll reply within one business day.</p>
         ) : (
-          <form id="home-consult" className="rx-form" onSubmit={onSubmit} noValidate>
+          <form id="home-consult" className="rx-form" onSubmit={onSubmit} noValidate aria-labelledby="talk-title">
             <label htmlFor="hc-name">Name<input id="hc-name" name="name" autoComplete="name" required value={fields.name} onChange={e => setFields({ ...fields, name: e.target.value })}/></label>
-            {errors.name ? <span className="rx-err">{errors.name}</span> : null}
+            {errors.name ? <span className="rx-err" role="alert">{errors.name}</span> : null}
             <label htmlFor="hc-email">Email<input id="hc-email" name="email" type="email" autoComplete="email" value={fields.email} onChange={e => setFields({ ...fields, email: e.target.value })}/></label>
-            {errors.email ? <span className="rx-err">{errors.email}</span> : null}
+            {errors.email ? <span className="rx-err" role="alert">{errors.email}</span> : null}
             <label htmlFor="hc-phone">Phone<input id="hc-phone" name="phone" type="tel" autoComplete="tel" value={fields.phone} onChange={e => setFields({ ...fields, phone: e.target.value })}/></label>
-            {errors.phone ? <span className="rx-err">{errors.phone}</span> : null}
+            {errors.phone ? <span className="rx-err" role="alert">{errors.phone}</span> : null}
             <label htmlFor="hc-message">What you need help with
               <textarea id="hc-message" name="message" rows="3" value={fields.message} onChange={e => { noteTouched.current = true; setFields({ ...fields, message: e.target.value }); }}></textarea>
             </label>
-            {errors.message ? <span className="rx-err">{errors.message}</span> : null}
-            {error ? <p className="rx-err">{error}</p> : null}
+            {errors.message ? <span className="rx-err" role="alert">{errors.message}</span> : null}
+            {error ? <p className="rx-err" role="alert">{error}</p> : null}
             <button className="rx-cta" type="submit" data-cta="home-form" disabled={sending}>{sending ? "Sending…" : "Schedule a Consultation →"}</button>
           </form>
         )}
@@ -528,7 +522,7 @@ function HomePage() {
         <div className={`rx-panel${slide === 4 ? " is-on" : ""}`}><ServicesSlide/></div>
         <div className={`rx-panel${slide === 5 ? " is-on" : ""}`}><ContactSlide/></div>
       </main>
-      <ChapterBar slide={slide} onSlide={go}/>
+      <SlideMeter slide={slide} onSlide={go}/>
       <ShowcaseFooter/>
     </div>
   );
