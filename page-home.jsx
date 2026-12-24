@@ -1,63 +1,74 @@
-const SLIDES = [
+const SECTIONS = [
   { id: "hero", nav: "" },
-  { id: "problems", nav: "" },
+  { id: "problems", nav: "help" },
   { id: "work", nav: "work" },
-  { id: "where", nav: "quiz" },
+  { id: "where", nav: "" },
   { id: "services", nav: "services" },
   { id: "talk", nav: "contact" },
 ];
 const MODES = ["ribbon", "nebula", "depth", "nebula", "helix", "aurora"];
 
 const PAINS = [
-  { say: "Missed leads and slow replies.", fix: "We'll connect the form or the missed call to an automated reply and a booking step, so nobody waits.", steps: ["Form or missed call", "Automated reply", "Nobody waits"] },
-  { say: "I'm drowning in emails, quotes, and repeat admin.", fix: "We'll plug Grok, Claude, or ChatGPT into your inbox and docs, with a custom automation that drafts replies and sorts requests.", steps: ["Inbox or quote", "Assistant drafts it", "Request is sorted"] },
-  { say: "I tried AI chat. Nothing stuck.", fix: "We'll stop the copy-paste in a chat tab and build a custom plugin around how your team actually works.", steps: ["Copy-paste in a chat tab", "Custom plugin", "The team's real work"] },
-  { say: "Marketing and the website aren't bringing business in.", fix: "We'll fix the path from visitor to booked consultation, and add the follow-up and email steps that keep it moving.", steps: ["Visitor arrives", "Follow-up goes out", "Consultation booked"] },
+  {
+    say: "Missing calls and leads while you're working",
+    fix: "When a call, text, or website form comes in, Grok, Claude, or ChatGPT can reply right away and help book the job. You stay with the work in front of you, and the customer is not left waiting.",
+  },
+  {
+    say: "Too many emails, follow-ups, and scheduling headaches",
+    fix: "The same questions and appointment requests can be sorted and answered without you copying details from one place to another. You see what still needs a person, and the rest keeps moving.",
+  },
+  {
+    say: "Want to use Grok, Claude, or ChatGPT—but don't know where to start",
+    fix: "We set up Grok, Claude, and ChatGPT inside your business so they actually save you time every day. We connect them to the tools you already use, with custom add-ons built for the way you work.",
+  },
+  {
+    say: "Your website or marketing isn't bringing in enough business",
+    fix: "We make the path from a visit to a call or a booked job easier to follow. The website, the follow-up, and the email after the visit work together so more people actually reach you.",
+  },
 ];
 
-const FLOW_IN = ["New Lead", "Client Email", "Missed Call", "Invoice"];
-const FLOW_OUT = ["Drafted Reply", "Calendar Booked", "Follow-Up Sent", "Ops Updated"];
-const SERVICE_SIGNALS = {
-  "Automations, Custom Plugins & Workflows": "A repeated job leaves your desk and runs as a workflow.",
-  "Grok, Claude & ChatGPT Business Integration": "The assistant you already use sits inside the inbox, the form, and the follow-up.",
-  "Fractional CMO & CTO": "Someone owns the plan, the vendors, and the next decision.",
-  "Email Marketing Systems": "The follow-up email goes out after the visit, not when someone remembers.",
-  "Marketing & Growth": "The path from first visit to a booked consultation gets shorter.",
-  "Custom Websites & Redesigns": "The site carries the offer, the form, and the next step.",
-  "SEO & Answer-Engine Optimization": "People and answer engines can find the page that matches the job.",
-  "Lead Capture & Follow-Up": "A new lead gets a reply and a booking step, not a silent inbox.",
-  "Ongoing Support & Strategy": "The setup stays watched, and the next fix is named plainly.",
-};
+const STORY = [
+  { n: "1", t: "Customer reaches out", d: "A call, text, or website form comes in while you're busy." },
+  { n: "2", t: "AI steps in right away", d: "Grok, Claude, or ChatGPT replies in seconds and answers their questions." },
+  { n: "3", t: "Job booked on your calendar", d: "You stay focused on your work—no missed leads." },
+];
+
+const HOME_SERVICES = [
+  { t: "AI & Everyday Automations", d: "Turn repetitive tasks and follow-ups into things that run on their own.", h: "/ai-services" },
+  { t: "Grok, Claude & ChatGPT for Your Business", d: "We connect AI and custom add-ons straight into the tools you already use.", h: "/ai-services" },
+  { t: "Marketing, Email & Websites", d: "Websites and email follow-ups built to turn visitors into calls and booked jobs.", h: "/web-design" },
+  { t: "Your Marketing & Tech Partner (Fractional CMO / CTO)", d: "A marketing and tech partner on your side—without hiring full-time. Clear advice on what's actually worth doing.", h: "/consulting" },
+];
 
 const QUIZ_WHERE = [
-  { id: "start", label: "Getting started" },
-  { id: "stuck", label: "Stuck with AI" },
-  { id: "auto", label: "Automation" },
-  { id: "unsure", label: "Not sure what's right" },
+  { id: "calls", label: "Missing calls and leads" },
+  { id: "inbox", label: "Too many emails and follow-ups" },
+  { id: "ai", label: "Want to use AI, not sure where to start" },
+  { id: "site", label: "Website or marketing isn't bringing in enough business" },
 ];
 const QUIZ_GOAL = [
-  { id: "leads", label: "More leads" },
-  { id: "time", label: "Save time" },
-  { id: "fix", label: "Fix what's broken" },
-  { id: "unsure", label: "Not sure" },
+  { id: "book", label: "More calls and booked jobs" },
+  { id: "time", label: "Less busywork during the day" },
+  { id: "plan", label: "A clearer plan for what to do next" },
+  { id: "unsure", label: "Not sure yet" },
 ];
 const QUIZ_PLAN = {
-  "start|leads": "Connect the form you already use to an automated reply, then a booked consultation.",
-  "start|time": "Pick one job you still do by hand, and put Grok, Claude, or ChatGPT on it with a simple automation.",
-  "start|fix": "Nothing is wired in yet, so we start with one custom plugin or workflow before we talk about repairs.",
-  "start|unsure": "We'll look at the bottleneck first, then say whether an automation or a plugin belongs.",
-  "stuck|leads": "Find the follow-up that only half-runs, and connect Grok, Claude, or ChatGPT so the next step actually goes out.",
-  "stuck|time": "Put the reminder, the quote, or the chase back on an automation tied to the assistant you already use.",
-  "stuck|fix": "Repair the plugin or workflow that isn't working, and leave a plain note on what it does.",
-  "stuck|unsure": "Look at what's already set up, and say yes or no on the automation or plugin to fix.",
-  "auto|leads": "Start from a form or a missed call, draft the reply with Grok, Claude, or ChatGPT, and keep a person on the conversation.",
-  "auto|time": "Turn one repeated job, like emails, quotes, or data entry, into a custom workflow you can see.",
-  "auto|fix": "Repair the follow-up automation that half-runs.",
-  "auto|unsure": "Name the tasks you repeat, and we'll say which ones are worth a plugin or an automation.",
-  "unsure|leads": "See how leads come in now, then pick one first move: a reply automation, a plugin, or a follow-up.",
-  "unsure|time": "Look at the emails, quotes, and booking you still do by hand, and wire the assistant into that job.",
-  "unsure|fix": "We'll choose a repair or a simpler start. We won't do both at once.",
-  "unsure|unsure": "We'll start with the business problem, then say what to automate and what to leave alone.",
+  "calls|book": "Start with the calls and website forms you already get. We can set up a fast reply and a booking step so fewer customers wait.",
+  "calls|time": "Let the first reply happen without you stopping the job you're on. You stay in the conversation when a person is needed.",
+  "calls|plan": "We'll look at how customers reach you now, then pick one simple first step so fewer leads slip through.",
+  "calls|unsure": "We'll start with the missed calls and waiting customers, then say what would actually help.",
+  "inbox|book": "Faster answers on quotes and appointment requests can turn more of those messages into booked jobs.",
+  "inbox|time": "The repeat emails and scheduling back-and-forth can be handled first, so your day is less interrupted.",
+  "inbox|plan": "We'll look at the emails and follow-ups that pile up, then name the one that is worth fixing first.",
+  "inbox|unsure": "We'll start with the inbox and the calendar, then say what can run without you chasing it.",
+  "ai|book": "Grok, Claude, or ChatGPT can help answer new customers quickly, so more of them book instead of moving on.",
+  "ai|time": "We set up Grok, Claude, and ChatGPT inside your business so they actually save you time every day.",
+  "ai|plan": "We'll show where AI belongs in your day, and where it does not, before anything gets set up.",
+  "ai|unsure": "We'll start with one everyday job, like a reply or a follow-up, so AI is useful instead of confusing.",
+  "site|book": "We'll look at the website and the follow-up after a visit, so more people call or book.",
+  "site|time": "A clearer website and a simple follow-up email can cut down the questions you answer by hand.",
+  "site|plan": "We'll look at the website and marketing together, then say what is worth doing first.",
+  "site|unsure": "We'll start with how customers find you and what happens after they visit.",
 };
 
 function quizNote(whereId, goalId) {
@@ -70,32 +81,32 @@ function hostOf(url) {
   return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
 
-function isDesktop() {
-  return window.matchMedia("(min-width: 901px)").matches;
+function reduceMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 const MENU_LINKS = [
+  { t: "How We Help", h: "#problems" },
+  { t: "Real Work", h: "#work" },
+  { t: "Services", h: "#services" },
+  { t: "Contact", h: "#talk" },
   { t: "AI Consulting", h: "/ai-services" },
-  { t: "Fractional CMO/CTO", h: "/consulting" },
   { t: "Email Marketing", h: "/email-marketing" },
-  { t: "Marketing & Growth", h: "/services" },
   { t: "Web Design", h: "/web-design" },
-  { t: "Work", h: "/work" },
   { t: "About", h: "/about" },
-  { t: "Contact", h: "/contact" },
 ];
 
-function ShowcaseNav({ slide, onSlide, menuOpen, setMenuOpen }) {
-  const active = SLIDES[slide] ? SLIDES[slide].nav : "";
+function ShowcaseNav({ section, menuOpen, setMenuOpen }) {
+  const active = SECTIONS[section] ? SECTIONS[section].nav : "";
   return (
     <>
       <header className="rx-top">
         <a href="/" className="rx-brand">Royal Eagle Web</a>
         <nav className="rx-links" aria-label="Homepage sections">
-          <button type="button" className={active === "work" ? "is-on" : ""} onClick={() => onSlide(2)}>Work</button>
-          <button type="button" className={active === "services" ? "is-on" : ""} onClick={() => onSlide(4)}>Services</button>
-          <button type="button" className={active === "quiz" ? "is-on" : ""} onClick={() => onSlide(3)}>Quiz</button>
-          <button type="button" className={active === "contact" ? "is-on" : ""} onClick={() => onSlide(5)}>Contact</button>
+          <a href="#problems" className={active === "help" ? "is-on" : ""}>How We Help</a>
+          <a href="#work" className={active === "work" ? "is-on" : ""}>Real Work</a>
+          <a href="#services" className={active === "services" ? "is-on" : ""}>Services</a>
+          <a href="#talk" className={active === "contact" ? "is-on" : ""}>Contact</a>
         </nav>
         <div className="rx-top-actions">
           <a href="#talk" className="rx-cta rx-cta-line" data-cta="header">Schedule a Consultation</a>
@@ -118,63 +129,28 @@ function ShowcaseNav({ slide, onSlide, menuOpen, setMenuOpen }) {
   );
 }
 
-function SlideMeter({ slide, onSlide }) {
-  const n = String(slide + 1).padStart(2, "0");
-  return (
-    <div className="rx-meter">
-      <button type="button" className="rx-count" onClick={() => onSlide(slide + 1)} aria-label={`Slide ${n} of 06. Go to the next slide.`}>
-        {n} / 06
-      </button>
-      <div className="rx-meter-bar" aria-hidden="true">
-        <span style={{ width: `${((slide + 1) / 6) * 100}%` }}></span>
-      </div>
-    </div>
-  );
-}
-
 function HeroSlide() {
   return (
     <section className="rx-slide rx-hero" id="hero" aria-labelledby="hero-title">
       <div className="rx-copy">
-        <p className="rx-eye">AI and business solutions</p>
-        <h1 id="hero-title">Stop doing by hand what AI can run for you.</h1>
-        <p className="rx-lead">We build automations, custom plugins, and workflows that bring Grok, Claude, and ChatGPT straight into your business. Focused on solving what slows you down, not just handing you a website.</p>
+        <h1 id="hero-title">Let AI handle the busywork so you can run your business.</h1>
+        <p className="rx-lead">We set up automations, custom plugins, and AI tools like Grok, Claude, and ChatGPT to solve what slows you down—plus marketing and websites that bring in customers.</p>
         <div className="rx-actions">
-          <a href="#talk" className="rx-cta" data-cta="hero">Schedule a Consultation →</a>
-          <a href="#work" className="rx-link" data-cta="explore-work">Explore work ↗</a>
+          <a href="#talk" className="rx-cta" data-cta="hero">Schedule a Consultation</a>
         </div>
+        <p className="rx-trust">Rated 5.0 on Google · Est. 2014 · Free first conversation</p>
       </div>
-      <div className="rx-engine" aria-hidden="true">
-        <div className="rx-engine-col">
-          {FLOW_IN.map(label => <span key={label} className="rx-node">{label}</span>)}
-        </div>
-        <svg className="rx-engine-svg" viewBox="0 0 220 280" preserveAspectRatio="none">
-          <path d="M8 36 C 70 36, 80 140, 110 140" />
-          <path d="M8 104 C 70 104, 80 140, 110 140" />
-          <path d="M8 176 C 70 176, 80 140, 110 140" />
-          <path d="M8 244 C 70 244, 80 140, 110 140" />
-          <path d="M110 140 C 150 140, 160 36, 212 36" />
-          <path d="M110 140 C 150 140, 160 104, 212 104" />
-          <path d="M110 140 C 150 140, 160 176, 212 176" />
-          <path d="M110 140 C 150 140, 160 244, 212 244" />
-          <circle className="rx-pulse" r="3.2">
-            <animateMotion dur="2.8s" repeatCount="indefinite" path="M8 36 C 70 36, 80 140, 110 140" />
-          </circle>
-          <circle className="rx-pulse" r="3.2">
-            <animateMotion dur="2.8s" begin="0.4s" repeatCount="indefinite" path="M8 176 C 70 176, 80 140, 110 140" />
-          </circle>
-          <circle className="rx-pulse is-out" r="3.2">
-            <animateMotion dur="2.6s" begin="1.1s" repeatCount="indefinite" path="M110 140 C 150 140, 160 104, 212 104" />
-          </circle>
-          <circle className="rx-pulse is-out" r="3.2">
-            <animateMotion dur="2.6s" begin="1.6s" repeatCount="indefinite" path="M110 140 C 150 140, 160 244, 212 244" />
-          </circle>
-        </svg>
-        <div className="rx-hub">Grok · Claude · ChatGPT<span>Custom plugins</span></div>
-        <div className="rx-engine-col">
-          {FLOW_OUT.map(label => <span key={label} className="rx-node is-out">{label}</span>)}
-        </div>
-      </div>
+      <ol className="rx-story">
+        {STORY.map(step => (
+          <li key={step.n}>
+            <span>{step.n}</span>
+            <div>
+              <strong>{step.t}</strong>
+              <p>{step.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
@@ -185,26 +161,17 @@ function ProblemsSlide() {
   return (
     <section className="rx-slide rx-problems" id="problems" aria-labelledby="problems-title">
       <div className="rx-problem-left">
-        <p className="rx-eye">Practical problems we solve</p>
-        <h2 id="problems-title">The work that still sits on you.</h2>
-        <div className="rx-pains" role="tablist" aria-label="Common problems">
+        <p className="rx-eye">How we help</p>
+        <h2 id="problems-title">Everyday problems we solve.</h2>
+        <div className="rx-pains" role="tablist" aria-label="Everyday problems">
           {PAINS.map((item, n) => (
-            <button key={item.say} type="button" role="tab" aria-selected={n === i} className={n === i ? "is-on" : ""} onMouseEnter={() => setI(n)} onClick={() => setI(n)}>{item.say}</button>
+            <button key={item.say} type="button" role="tab" aria-selected={n === i} className={n === i ? "is-on" : ""} onClick={() => setI(n)}>{item.say}</button>
           ))}
         </div>
       </div>
       <div className="rx-problem-right" role="tabpanel">
-        <p className="rx-eye">What we'd set up</p>
         <p className="rx-fix">{pain.fix}</p>
-        <ol className="rx-pipe" key={i}>
-          {pain.steps.map((step, n) => (
-            <li key={step} style={{ animationDelay: `${n * 0.28}s` }}>
-              <span>{n === 0 ? "Trigger" : n === 1 ? "AI or plugin" : "Outcome"}</span>
-              {step}
-            </li>
-          ))}
-        </ol>
-        <a href="#talk" className="rx-cta" data-cta="find-fit">Schedule a Consultation →</a>
+        <a href="#talk" className="rx-cta" data-cta="find-fit">Schedule a Consultation</a>
       </div>
     </section>
   );
@@ -212,37 +179,30 @@ function ProblemsSlide() {
 
 function WorkSlide() {
   const [i, setI] = React.useState(0);
-  const [paused, setPaused] = React.useState(false);
   const [tilt, setTilt] = React.useState({ x: 0, y: 0 });
-  const reduce = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cs = CASE_STUDIES[i];
   const prev = CASE_STUDIES[(i + CASE_STUDIES.length - 1) % CASE_STUDIES.length];
-  React.useEffect(() => {
-    if (paused || reduce) return;
-    const id = window.setInterval(() => setI(n => (n + 1) % CASE_STUDIES.length), 5200);
-    return () => window.clearInterval(id);
-  }, [paused, reduce, i]);
   function onMove(e) {
-    if (reduce) return;
+    if (reduceMotion()) return;
     const box = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - box.left) / box.width - 0.5) * 10;
-    const y = ((e.clientY - box.top) / box.height - 0.5) * -8;
+    const x = ((e.clientX - box.left) / box.width - 0.5) * 8;
+    const y = ((e.clientY - box.top) / box.height - 0.5) * -6;
     setTilt({ x, y });
   }
   return (
-    <section className="rx-slide rx-work" id="work" aria-labelledby="work-title" onMouseEnter={() => setPaused(true)} onMouseLeave={() => { setPaused(false); setTilt({ x: 0, y: 0 }); }}>
+    <section className="rx-slide rx-work" id="work" aria-labelledby="work-title">
       <div className="rx-work-copy">
-        <p className="rx-eye">Selected work</p>
-        <h2 id="work-title">{cs.brand}</h2>
-        <p className="rx-lead">{cs.summary}</p>
-        <a href={cs.url} className="rx-cta" target="_blank" rel="noopener" data-cta="view-project">View project ↗</a>
+        <p className="rx-eye">Real work</p>
+        <h2 id="work-title">Real businesses we've helped.</h2>
+        <p className="rx-lead">{cs.brand}. {cs.summary}</p>
+        <a href={cs.url} className="rx-cta" target="_blank" rel="noopener" data-cta="view-project">Visit {cs.brand}</a>
       </div>
-      <div className="rx-frames" onMouseMove={onMove}>
-        <figure className="rx-frame is-back" style={{ transform: `perspective(1200px) rotateY(${-20 + tilt.x * 0.4}deg) rotateX(${7 + tilt.y * 0.4}deg)` }}>
+      <div className="rx-frames" onMouseMove={onMove} onMouseLeave={() => setTilt({ x: 0, y: 0 })}>
+        <figure className="rx-frame is-back" style={{ transform: `perspective(1200px) rotateY(${-16 + tilt.x * 0.3}deg) rotateX(${5 + tilt.y * 0.3}deg)` }}>
           <div className="rx-chrome"><span></span><em>{hostOf(prev.url)}</em></div>
           <img src={prev.shot} alt="" width="1200" height="750"/>
         </figure>
-        <figure className="rx-frame is-front" key={cs.slug} style={{ transform: `perspective(1200px) rotateY(${-14 + tilt.x}deg) rotateX(${5 + tilt.y}deg)` }}>
+        <figure className="rx-frame is-front" key={cs.slug} style={{ transform: `perspective(1200px) rotateY(${-10 + tilt.x}deg) rotateX(${4 + tilt.y}deg)` }}>
           <div className="rx-chrome"><span></span><em>{hostOf(cs.url)}</em></div>
           <img src={cs.shot} alt={`${cs.brand} website`} width="1200" height="750"/>
         </figure>
@@ -251,7 +211,6 @@ function WorkSlide() {
         {CASE_STUDIES.map((item, n) => (
           <button key={item.slug} type="button" role="tab" aria-selected={n === i} className={n === i ? "is-on" : ""} onClick={() => setI(n)}>
             {item.brand}
-            {n === i ? <i className={`rx-switch-bar${paused || reduce ? " is-paused" : ""}`}></i> : null}
           </button>
         ))}
       </div>
@@ -259,7 +218,7 @@ function WorkSlide() {
   );
 }
 
-function QuizSlide({ onConsult }) {
+function QuizSlide() {
   const [step, setStep] = React.useState(1);
   const [where, setWhere] = React.useState("");
   const [goal, setGoal] = React.useState("");
@@ -285,12 +244,12 @@ function QuizSlide({ onConsult }) {
   return (
     <section className="rx-slide rx-quiz" id="where" aria-labelledby="where-title">
       <div className="rx-quiz-copy">
-        <p className="rx-eye">Consultation quiz</p>
-        <h2 id="where-title">What's right for your business?</h2>
-        <p className="rx-step">{step === 3 ? "A starting point" : step + " of 2"}</p>
+        <p className="rx-eye">A simple start</p>
+        <h2 id="where-title">Where should I start?</h2>
+        <p className="rx-step">{step === 3 ? "A starting point" : "Question " + step + " of 2"}</p>
         {step === 1 && (
           <div className="rx-quiz-step" key="s1">
-            <p className="rx-q">Where is the work stuck?</p>
+            <p className="rx-q">What feels hardest right now?</p>
             <div className="rx-choices">
               {QUIZ_WHERE.map(item => <button key={item.id} type="button" onClick={() => pickWhere(item.id)}>{item.label}</button>)}
             </div>
@@ -298,7 +257,7 @@ function QuizSlide({ onConsult }) {
         )}
         {step === 2 && (
           <div className="rx-quiz-step" key="s2">
-            <p className="rx-q">What should get easier first?</p>
+            <p className="rx-q">What would help most?</p>
             <div className="rx-choices">
               {QUIZ_GOAL.map(item => <button key={item.id} type="button" onClick={() => pickGoal(item.id)}>{item.label}</button>)}
             </div>
@@ -308,7 +267,7 @@ function QuizSlide({ onConsult }) {
         {step === 3 && key && (
           <div className="rx-result rx-quiz-step" key="s3">
             <p>{QUIZ_PLAN[key]}</p>
-            <a href="#talk" className="rx-cta" data-cta="quiz-book" onClick={onConsult}>Schedule a Consultation →</a>
+            <a href="#talk" className="rx-cta" data-cta="quiz-book">Schedule a Consultation</a>
             <button type="button" className="rx-link" onClick={() => { setGoal(""); setStep(1); }}>Start over</button>
           </div>
         )}
@@ -317,48 +276,21 @@ function QuizSlide({ onConsult }) {
   );
 }
 
-const AI_SERVICES = [
-  { t: "Automations, Custom Plugins & Workflows", h: "/ai-services" },
-  { t: "Grok, Claude & ChatGPT Business Integration", h: "/ai-services" },
-  { t: "Fractional CMO & CTO", h: "/consulting" },
-  { t: "Email Marketing Systems", h: "/email-marketing" },
-  { t: "Marketing & Growth", h: "/services" },
-];
-const WEB_SERVICES = [
-  { t: "Custom Websites & Redesigns", h: "/web-design" },
-  { t: "SEO & Answer-Engine Optimization", h: "/web-design" },
-  { t: "Lead Capture & Follow-Up", h: "/ai-services" },
-  { t: "Ongoing Support & Strategy", h: "/consulting" },
-];
-
-function ServicesSlide({ onEnergy }) {
-  const [hot, setHot] = React.useState("");
-  function enter(name) {
-    setHot(name);
-    if (onEnergy) onEnergy(1);
-  }
-  function leave() {
-    setHot("");
-    if (onEnergy) onEnergy(0);
-  }
+function ServicesSlide() {
   return (
-    <section className={`rx-slide rx-services${hot ? " is-hot" : ""}`} id="services" aria-labelledby="services-title">
+    <section className="rx-slide rx-services" id="services" aria-labelledby="services-title">
       <div className="rx-svc-intro">
-        <p className="rx-eye">Services</p>
-        <h2 id="services-title">Everything under one roof.</h2>
-        <p className="rx-lead">We start with the bottleneck in your day, then wire in the automation, plugin, or follow-up that actually clears it.</p>
-        <p className="rx-signal" aria-live="polite">{hot ? SERVICE_SIGNALS[hot] : "Hover a service to see the job it clears."}</p>
-        <a href="#talk" className="rx-cta" data-cta="services">Schedule a Consultation ↗</a>
+        <p className="rx-eye">What we do</p>
+        <h2 id="services-title">Clear help for the work that slows you down.</h2>
+        <a href="#talk" className="rx-cta" data-cta="services">Schedule a Consultation</a>
       </div>
-      <div className="rx-svc-groups">
-        <div className="rx-svc-group">
-          <p className="rx-eye">AI &amp; growth</p>
-          {AI_SERVICES.map(s => <a key={s.t} href={s.h} className={hot === s.t ? "is-hot" : ""} onMouseEnter={() => enter(s.t)} onFocus={() => enter(s.t)} onMouseLeave={leave} onBlur={leave}>{s.t} <span>↗</span></a>)}
-        </div>
-        <div className="rx-svc-group">
-          <p className="rx-eye">Web &amp; foundations</p>
-          {WEB_SERVICES.map(s => <a key={s.t} href={s.h} className={hot === s.t ? "is-hot" : ""} onMouseEnter={() => enter(s.t)} onFocus={() => enter(s.t)} onMouseLeave={leave} onBlur={leave}>{s.t} <span>↗</span></a>)}
-        </div>
+      <div className="rx-svc-list">
+        {HOME_SERVICES.map(s => (
+          <a key={s.t} href={s.h}>
+            <strong>{s.t}</strong>
+            <span>{s.d}</span>
+          </a>
+        ))}
       </div>
     </section>
   );
@@ -434,13 +366,12 @@ function ContactSlide() {
   return (
     <section className="rx-slide rx-contact" id="talk" aria-labelledby="talk-title">
       <div className="rx-contact-copy">
-        <p className="rx-eye">Get in touch</p>
+        <p className="rx-eye">Free first conversation</p>
         <h2 id="talk-title">Let's talk.</h2>
-        <p className="rx-lead">Free first conversation. Lauderhill, FL · Est. 2014 · Rated 5.0 on Google.</p>
+        <p className="rx-lead">Free first conversation. Tell us what is slowing the business down.</p>
         <p className="rx-facts">4440 Inverrary Blvd, Lauderhill, FL 33319</p>
         <div className="rx-actions">
-          <a href="tel:+17542334037" className="rx-cta" data-cta="call">Call 754-233-4037</a>
-          <a href="sms:+17542334037" className="rx-link" data-cta="text">Text 754-233-4037</a>
+          <a href="tel:+17542334037" className="rx-cta" data-cta="call">Call or text 754-233-4037</a>
         </div>
       </div>
       <div className="rx-form-card">
@@ -459,7 +390,7 @@ function ContactSlide() {
             </label>
             {errors.message ? <span className="rx-err" role="alert">{errors.message}</span> : null}
             {error ? <p className="rx-err" role="alert">{error}</p> : null}
-            <button className="rx-cta" type="submit" data-cta="home-form" disabled={sending}>{sending ? "Sending…" : "Schedule a Consultation →"}</button>
+            <button className="rx-cta" type="submit" data-cta="home-form" disabled={sending}>{sending ? "Sending…" : "Schedule a Consultation"}</button>
           </form>
         )}
       </div>
@@ -487,27 +418,13 @@ function ShowcaseFooter() {
 }
 
 function HomePage() {
-  const [slide, setSlide] = React.useState(0);
+  const [section, setSection] = React.useState(0);
   const [menuOpen, setMenuOpen] = React.useState(false);
-  const [energy, setEnergy] = React.useState(0);
-  const lock = React.useRef(false);
-  const slideRef = React.useRef(0);
-  slideRef.current = slide;
-
-  const go = React.useCallback((n) => {
-    const next = Math.max(0, Math.min(5, n));
-    setSlide(next);
-    const id = SLIDES[next].id;
-    if (!isDesktop()) {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    }
-  }, []);
 
   React.useEffect(() => {
     applyPageSeo({
       title: "Web Design in Fort Lauderdale, FL | Royal Eagle Web Design & Marketing",
-      description: "AI automation, growth strategy, and fractional leadership for South Florida businesses, plus the websites to back it up. Est. 2014. Rated 5.0 on Google.",
+      description: "Royal Eagle Web helps South Florida businesses with AI, marketing, and websites. Est. 2014. Rated 5.0 on Google.",
       canonical: "/",
       keywords: "web design fort lauderdale, wordpress fort lauderdale, royal eagle",
       breadcrumbs: [{ name: "Home" }],
@@ -519,73 +436,30 @@ function HomePage() {
     const onClick = (e) => {
       const el = e.target.closest && e.target.closest("[data-cta]");
       if (el) trackEvent("cta_click", { cta: el.getAttribute("data-cta") });
-      const a = e.target.closest && e.target.closest("a[href^='#']");
-      if (!a) return;
-      const id = a.getAttribute("href").slice(1);
-      const idx = SLIDES.findIndex(s => s.id === id);
-      if (idx >= 0) {
-        e.preventDefault();
-        go(idx);
-      }
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, [go]);
+  }, []);
 
   React.useEffect(() => {
     document.body.classList.add("rx-home");
-    const hash = (location.hash || "").replace("#", "");
-    const idx = SLIDES.findIndex(s => s.id === hash);
-    if (idx > 0) go(idx);
-    return () => document.body.classList.remove("rx-home");
-  }, [go]);
-
-  React.useEffect(() => {
-    const sync = () => document.body.classList.toggle("rx-lock", isDesktop() && !menuOpen);
-    sync();
-    window.addEventListener("resize", sync);
-    return () => {
-      window.removeEventListener("resize", sync);
-      document.body.classList.remove("rx-lock");
-    };
-  }, [menuOpen]);
-
-  React.useEffect(() => {
-    const onWheel = (e) => {
-      if (!isDesktop() || menuOpen) return;
-      if (e.target.closest && e.target.closest("textarea, input, select")) return;
-      e.preventDefault();
-      if (lock.current) return;
-      if (Math.abs(e.deltaY) < 18) return;
-      lock.current = true;
-      go(slideRef.current + (e.deltaY > 0 ? 1 : -1));
-      window.setTimeout(() => { lock.current = false; }, 720);
-    };
-    const onKey = (e) => {
-      if (menuOpen) return;
-      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
-      if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); go(slideRef.current + 1); }
-      if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); go(slideRef.current - 1); }
-      if (e.key === "Escape") setMenuOpen(false);
-    };
-    window.addEventListener("wheel", onWheel, { passive: false });
+    const onKey = (e) => { if (e.key === "Escape") setMenuOpen(false); };
     window.addEventListener("keydown", onKey);
     return () => {
-      window.removeEventListener("wheel", onWheel);
+      document.body.classList.remove("rx-home");
       window.removeEventListener("keydown", onKey);
     };
-  }, [go, menuOpen]);
+  }, []);
 
   React.useEffect(() => {
-    if (isDesktop()) return;
     const obs = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        const idx = SLIDES.findIndex(s => s.id === entry.target.id);
-        if (idx >= 0) setSlide(idx);
+        const idx = SECTIONS.findIndex(s => s.id === entry.target.id);
+        if (idx >= 0) setSection(idx);
       });
-    }, { threshold: 0.55 });
-    SLIDES.forEach(s => {
+    }, { threshold: 0.45 });
+    SECTIONS.forEach(s => {
       const el = document.getElementById(s.id);
       if (el) obs.observe(el);
     });
@@ -593,19 +467,18 @@ function HomePage() {
   }, []);
 
   return (
-    <div className="rx-root" data-slide={slide}>
+    <div className="rx-root" data-slide={section}>
       <a href="#main" className="skip-link">Skip to content</a>
-      <ShowcaseCanvas mode={MODES[slide]} energy={energy}/>
-      <ShowcaseNav slide={slide} onSlide={go} menuOpen={menuOpen} setMenuOpen={setMenuOpen}/>
+      <ShowcaseCanvas mode={MODES[section]} energy={0}/>
+      <ShowcaseNav section={section} menuOpen={menuOpen} setMenuOpen={setMenuOpen}/>
       <main id="main" className="rx-stage">
-        <div className={`rx-panel${slide === 0 ? " is-on" : ""}`}><HeroSlide/></div>
-        <div className={`rx-panel${slide === 1 ? " is-on" : ""}`}><ProblemsSlide/></div>
-        <div className={`rx-panel${slide === 2 ? " is-on" : ""}`}><WorkSlide/></div>
-        <div className={`rx-panel${slide === 3 ? " is-on" : ""}`}><QuizSlide onConsult={() => go(5)}/></div>
-        <div className={`rx-panel${slide === 4 ? " is-on" : ""}`}><ServicesSlide onEnergy={setEnergy}/></div>
-        <div className={`rx-panel${slide === 5 ? " is-on" : ""}`}><ContactSlide/></div>
+        <HeroSlide/>
+        <ProblemsSlide/>
+        <WorkSlide/>
+        <QuizSlide/>
+        <ServicesSlide/>
+        <ContactSlide/>
       </main>
-      <SlideMeter slide={slide} onSlide={go}/>
       <ShowcaseFooter/>
     </div>
   );
