@@ -1,10 +1,12 @@
-// Homepage canvas: luminous royal-blue and violet particle sculptures.
+// Homepage canvas: living royal-blue and violet wave mesh with a luminous ribbon.
 // Self-contained 2D canvas. No external libraries.
 
-function ShowcaseCanvas({ mode }) {
+function ShowcaseCanvas({ mode, energy }) {
   const ref = React.useRef(null);
   const modeRef = React.useRef(mode);
+  const energyRef = React.useRef(energy || 0);
   modeRef.current = mode;
+  energyRef.current = energy || 0;
 
   React.useEffect(() => {
     const canvas = ref.current;
@@ -17,23 +19,11 @@ function ShowcaseCanvas({ mode }) {
     let w = 0, h = 0, dpr = 1, raf = 0, t0 = performance.now();
     let running = true;
 
-    const stars = Array.from({ length: 110 }, () => ({
-      x: Math.random(), y: Math.random(), r: Math.random() * 1.15 + 0.2, a: Math.random() * 0.45 + 0.12,
+    const ribbon = Array.from({ length: 1400 }, () => ({
+      u: Math.random(), v: Math.random() * 2 - 1, k: Math.random(),
     }));
-    const ribbon = Array.from({ length: 1800 }, () => ({
-      u: Math.random(), v: Math.random() * 2 - 1, k: Math.random(), px: 0, py: 0, primed: false,
-    }));
-    const nebula = Array.from({ length: 520 }, () => ({
-      x: Math.random(), y: Math.random(), z: Math.random(), s: Math.random() * 1.8 + 0.35, p: Math.random() * Math.PI * 2,
-    }));
-    const depth = Array.from({ length: 380 }, () => ({
-      x: Math.random(), y: Math.random(), z: Math.random(), s: Math.random() * 1.6 + 0.3,
-    }));
-    const helix = Array.from({ length: 980 }, () => ({
-      t: Math.random(), arm: Math.random() > 0.5 ? 1 : -1, k: Math.random(), r: Math.random(),
-    }));
-    const aurora = Array.from({ length: 1200 }, () => ({
-      u: Math.random(), v: Math.random() * 2 - 1, k: Math.random(), layer: Math.random(),
+    const sparks = Array.from({ length: 160 }, () => ({
+      x: Math.random(), y: Math.random(), z: Math.random(), s: Math.random() * 1.6 + 0.4,
     }));
 
     function resize() {
@@ -52,8 +42,8 @@ function ShowcaseCanvas({ mode }) {
       let Z = x * sy + z * cy;
       let Y = y * cx - Z * sx;
       Z = y * sx + Z * cx;
-      const f = 1.18 / (1.18 + Z);
-      return { x: w * 0.5 + X * f * h * 0.94, y: h * 0.5 + Y * f * h * 0.94, f, z: Z };
+      const f = 1.15 / (1.15 + Z);
+      return { x: w * 0.52 + X * f * h * 0.95, y: h * 0.54 + Y * f * h * 0.95, f };
     }
 
     function glow(x, y, r, color, a) {
@@ -66,135 +56,91 @@ function ShowcaseCanvas({ mode }) {
       ctx.fill();
     }
 
-    function wash(cx, cy, inner, outer) {
+    function drawWave(time) {
+      const rotY = -0.42 + (pointer.x - 0.5) * 0.38;
+      const rotX = 0.62 + (pointer.y - 0.5) * 0.18;
+      const cols = 34;
+      const rows = 20;
+      const pts = [];
+      for (let j = 0; j <= rows; j++) {
+        const row = [];
+        for (let i = 0; i <= cols; i++) {
+          const u = i / cols;
+          const v = j / rows;
+          const x = -0.95 + u * 1.9;
+          const z = -0.7 + v * 1.55;
+          const y = Math.sin(u * 6.2 + time * 0.85) * 0.07
+            + Math.cos(v * 5.4 - time * 0.62) * 0.055
+            + Math.sin((u + v) * 8 + time * 0.4) * 0.03;
+          row.push(project(x, y, z, rotY, rotX));
+        }
+        pts.push(row);
+      }
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
-      const g = ctx.createRadialGradient(cx, cy, 16, cx, cy, outer);
-      g.addColorStop(0, inner);
-      g.addColorStop(0.42, "rgba(59, 130, 246, 0.10)");
-      g.addColorStop(1, "rgba(5, 7, 17, 0)");
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
-      ctx.restore();
-    }
-
-    function drawStars() {
-      for (const s of stars) {
-        ctx.fillStyle = `rgba(191, 219, 254, ${s.a})`;
+      ctx.lineWidth = 1;
+      for (let j = 0; j <= rows; j++) {
         ctx.beginPath();
-        ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
-        ctx.fill();
+        for (let i = 0; i <= cols; i++) {
+          const q = pts[j][i];
+          if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+        }
+        const pulse = 0.16 + Math.sin(time * 1.1 + j * 0.35) * 0.08;
+        ctx.strokeStyle = j % 3 === 0 ? `rgba(168, 85, 247, ${pulse + 0.08})` : `rgba(56, 189, 248, ${pulse})`;
+        ctx.stroke();
       }
+      for (let i = 0; i <= cols; i += 1) {
+        ctx.beginPath();
+        for (let j = 0; j <= rows; j++) {
+          const q = pts[j][i];
+          if (j === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+        }
+        ctx.strokeStyle = i % 4 === 0 ? "rgba(124, 58, 237, 0.16)" : "rgba(37, 99, 235, 0.10)";
+        ctx.stroke();
+      }
+      for (let j = 0; j <= rows; j += 2) {
+        for (let i = 0; i <= cols; i += 2) {
+          const q = pts[j][i];
+          const crest = Math.sin(i * 0.4 + time) > 0.55;
+          if (!crest) continue;
+          glow(q.x, q.y, 10 * q.f, "rgba(56, 189, 248, ALPHA)", 0.18);
+        }
+      }
+      ctx.restore();
     }
 
     function drawRibbon(time) {
-      const rotY = -0.18 + (pointer.x - 0.5) * 0.5;
-      const rotX = 0.12 + (pointer.y - 0.5) * 0.26;
+      const rotY = -0.2 + (pointer.x - 0.5) * 0.42;
+      const rotX = 0.16 + (pointer.y - 0.5) * 0.2;
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
-      glow(w * 0.74, h * 0.40, Math.min(w, h) * 0.42, "rgba(59, 130, 246, ALPHA)", 0.34);
-      glow(w * 0.80, h * 0.30, Math.min(w, h) * 0.2, "rgba(167, 139, 250, ALPHA)", 0.28);
+      glow(w * 0.74, h * 0.38, Math.min(w, h) * 0.34, "rgba(37, 99, 235, ALPHA)", 0.28);
+      glow(w * 0.8, h * 0.3, Math.min(w, h) * 0.16, "rgba(168, 85, 247, ALPHA)", 0.22);
       for (const p of ribbon) {
-        const flare = 0.35 + Math.sin(p.u * Math.PI) * 0.65;
-        const wave = Math.sin(p.u * 6.4 + time * 0.72 + p.v * 1.6);
-        const x = 0.16 + p.u * 0.72 + p.v * 0.11 * flare + wave * 0.028;
-        const y = -0.46 + p.u * 0.98 + Math.sin(p.u * 3.2 + time * 0.38) * 0.08 + p.v * 0.05;
-        const z = Math.cos(p.v * 1.7) * 0.2 * flare + wave * 0.06;
-        const q = project(x, y, z, rotY, rotX);
-        const a = 0.22 + q.f * 0.74;
-        if (p.primed && !reduce) {
-          ctx.strokeStyle = p.k > 0.7 ? `rgba(167, 139, 250, ${a * 0.38})` : `rgba(96, 165, 250, ${a * 0.32})`;
-          ctx.lineWidth = 1.15;
-          ctx.beginPath();
-          ctx.moveTo(p.px, p.py);
-          ctx.lineTo(q.x, q.y);
-          ctx.stroke();
-        }
-        p.px = q.x; p.py = q.y; p.primed = true;
-        if (p.k > 0.88) glow(q.x, q.y, 7 * q.f, p.k > 0.94 ? "rgba(196, 181, 253, ALPHA)" : "rgba(96, 165, 250, ALPHA)", a * 0.55);
-        ctx.fillStyle = p.k > 0.78 ? `rgba(221, 214, 254, ${a})` : `rgba(147, 197, 253, ${a})`;
-        ctx.beginPath();
-        ctx.arc(q.x, q.y, (p.k > 0.93 ? 2.3 : 1.25) * q.f, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    function drawNebula(time) {
-      ctx.save();
-      ctx.globalCompositeOperation = "lighter";
-      glow(w * 0.62, h * 0.48, Math.min(w, h) * 0.42, "rgba(124, 58, 237, ALPHA)", 0.16);
-      glow(w * 0.38, h * 0.4, Math.min(w, h) * 0.28, "rgba(59, 130, 246, ALPHA)", 0.14);
-      for (const p of nebula) {
-        const y = (p.y + time * 0.018 * (0.25 + p.z)) % 1;
-        const x = p.x + Math.sin(time * 0.28 + p.p) * 0.012;
-        const a = 0.12 + p.z * 0.5;
-        ctx.fillStyle = p.z > 0.62 ? `rgba(167, 139, 250, ${a})` : `rgba(96, 165, 250, ${a})`;
-        ctx.beginPath();
-        ctx.arc(x * w, y * h, p.s * (0.7 + p.z), 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    function drawDepth(time) {
-      ctx.save();
-      ctx.globalCompositeOperation = "lighter";
-      glow(w * 0.7, h * 0.46, Math.min(w, h) * 0.36, "rgba(59, 130, 246, ALPHA)", 0.18);
-      glow(w * 0.28, h * 0.62, Math.min(w, h) * 0.22, "rgba(124, 58, 237, ALPHA)", 0.12);
-      for (const p of depth) {
-        const y = (p.y + time * 0.03 * (0.2 + p.z)) % 1;
-        const x = (p.x + Math.sin(time * 0.22 + p.z * 6) * 0.01 + 1) % 1;
-        const a = 0.14 + p.z * 0.48;
-        ctx.fillStyle = p.z > 0.7 ? `rgba(196, 181, 253, ${a})` : `rgba(96, 165, 250, ${a})`;
-        ctx.beginPath();
-        ctx.arc(x * w, y * h, p.s, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    function drawHelix(time) {
-      const rotY = time * 0.28 + (pointer.x - 0.5) * 0.35;
-      const rotX = 0.42 + (pointer.y - 0.5) * 0.18;
-      ctx.save();
-      ctx.globalCompositeOperation = "lighter";
-      ctx.translate(-w * 0.22, h * 0.08);
-      glow(w * 0.5, h * 0.52, Math.min(w, h) * 0.28, "rgba(59, 130, 246, ALPHA)", 0.22);
-      glow(w * 0.5, h * 0.46, Math.min(w, h) * 0.12, "rgba(167, 139, 250, ALPHA)", 0.2);
-      for (const p of helix) {
-        const spin = p.t * Math.PI * 7 + time * 0.55;
-        const radius = 0.08 + p.r * 0.16;
-        const x = Math.cos(spin) * radius * p.arm;
-        const z = Math.sin(spin) * radius;
-        const y = -0.38 + p.t * 0.78;
+        const flare = 0.4 + Math.sin(p.u * Math.PI) * 0.6;
+        const wave = Math.sin(p.u * 6.8 + time * 0.9 + p.v * 1.7);
+        const x = 0.12 + p.u * 0.78 + p.v * 0.1 * flare + wave * 0.03;
+        const y = -0.42 + p.u * 0.95 + Math.sin(p.u * 3.1 + time * 0.5) * 0.09;
+        const z = Math.cos(p.v * 1.6) * 0.18 * flare + wave * 0.05;
         const q = project(x, y, z, rotY, rotX);
         const a = 0.2 + q.f * 0.7;
-        ctx.fillStyle = p.k > 0.55 ? `rgba(167, 139, 250, ${a})` : `rgba(96, 165, 250, ${a})`;
+        ctx.fillStyle = p.k > 0.72 ? `rgba(216, 180, 254, ${a})` : `rgba(125, 211, 252, ${a})`;
         ctx.beginPath();
-        ctx.arc(q.x, q.y, (p.k > 0.9 ? 2 : 1.15) * q.f, 0, Math.PI * 2);
+        ctx.arc(q.x, q.y, (p.k > 0.92 ? 2.1 : 1.15) * q.f, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.restore();
     }
 
-    function drawAurora(time) {
-      const rotY = (pointer.x - 0.5) * 0.32;
-      const rotX = 0.18 + (pointer.y - 0.5) * 0.16;
+    function drawSparks(time) {
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
-      glow(w * 0.5, h * 0.58, Math.min(w, h) * 0.46, "rgba(59, 130, 246, ALPHA)", 0.2);
-      glow(w * 0.62, h * 0.4, Math.min(w, h) * 0.22, "rgba(124, 58, 237, ALPHA)", 0.18);
-      for (const p of aurora) {
-        const wave = Math.sin(p.u * 5.6 + time * 0.5 + p.layer * 4);
-        const x = -0.7 + p.u * 1.4;
-        const y = 0.08 + p.v * 0.16 + wave * 0.08 + p.layer * 0.06;
-        const z = Math.cos(p.v + p.layer) * 0.28 + wave * 0.05;
-        const q = project(x, y, z, rotY, rotX);
-        const a = 0.16 + q.f * 0.62;
-        ctx.fillStyle = p.k > 0.58 ? `rgba(167, 139, 250, ${a})` : `rgba(96, 165, 250, ${a})`;
+      for (const p of sparks) {
+        const y = (p.y + time * 0.025 * (0.3 + p.z)) % 1;
+        const x = p.x + Math.sin(time * 0.4 + p.z * 7) * 0.012;
+        ctx.fillStyle = p.z > 0.6 ? "rgba(168, 85, 247, 0.55)" : "rgba(56, 189, 248, 0.45)";
         ctx.beginPath();
-        ctx.arc(q.x, q.y, (p.k > 0.92 ? 2 : 1.15) * q.f, 0, Math.PI * 2);
+        ctx.arc(x * w, y * h, p.s, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.restore();
@@ -203,20 +149,25 @@ function ShowcaseCanvas({ mode }) {
     function frame(now) {
       if (!running) return;
       const time = (now - t0) / 1000;
-      pointer.x += (pointer.tx - pointer.x) * 0.06;
-      pointer.y += (pointer.ty - pointer.y) * 0.06;
+      pointer.x += (pointer.tx - pointer.x) * 0.07;
+      pointer.y += (pointer.ty - pointer.y) * 0.07;
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = "#050711";
       ctx.fillRect(0, 0, w, h);
-      wash(w * 0.82, h * 0.08, "rgba(96, 165, 250, 0.18)", h * 0.9);
-      drawStars();
-      const t = reduce ? 0.35 : time;
-      const modeNow = modeRef.current;
-      if (modeNow === "ribbon") drawRibbon(t);
-      else if (modeNow === "helix") drawHelix(t);
-      else if (modeNow === "aurora") drawAurora(t);
-      else if (modeNow === "depth") drawDepth(t);
-      else drawNebula(t);
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      const bloom = ctx.createRadialGradient(w * 0.78, h * 0.12, 20, w * 0.7, h * 0.4, h * 0.95);
+      const heat = 0.16 + energyRef.current * 0.08;
+      bloom.addColorStop(0, `rgba(56, 189, 248, ${heat})`);
+      bloom.addColorStop(0.4, "rgba(124, 58, 237, 0.10)");
+      bloom.addColorStop(1, "rgba(5, 7, 17, 0)");
+      ctx.fillStyle = bloom;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+      const t = reduce ? 0.4 : time;
+      drawWave(t);
+      drawSparks(t);
+      if (modeRef.current === "ribbon" || modeRef.current === "aurora") drawRibbon(t);
       if (!reduce) raf = requestAnimationFrame(frame);
     }
 
