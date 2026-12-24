@@ -9,10 +9,10 @@ const SLIDES = [
 const MODES = ["ribbon", "nebula", "depth", "nebula", "helix", "aurora"];
 
 const PAINS = [
-  { say: "Missed leads and slow replies.", fix: "We'll tie the form or the missed call to a reply, so nobody sits there unanswered." },
-  { say: "I'm drowning in emails and invoices.", fix: "We'll pick one job you repeat, like chasing invoices or copying the same details, and set it to run." },
-  { say: "Marketing isn't bringing people in.", fix: "We'll look at how customers find you, then the page or the follow-up that matches what you sell." },
-  { say: "I tried ChatGPT. Nothing stuck.", fix: "We'll look at what you already tried and either fix it or start with one simple job." },
+  { say: "Missed leads and slow replies.", fix: "We'll connect the form or the missed call to an automated reply and a booking step, so nobody waits." },
+  { say: "I'm drowning in emails, quotes, and repeat admin.", fix: "We'll plug Grok, Claude, or ChatGPT into your inbox and docs, with a custom automation that drafts replies and sorts requests." },
+  { say: "I tried AI chat. Nothing stuck.", fix: "We'll stop the copy-paste in a chat tab and build a custom plugin around how your team actually works." },
+  { say: "Marketing and the website aren't bringing business in.", fix: "We'll fix the path from visitor to booked consultation, and add the follow-up and email steps that keep it moving." },
 ];
 
 const QUIZ_WHERE = [
@@ -28,22 +28,22 @@ const QUIZ_GOAL = [
   { id: "unsure", label: "Not sure" },
 ];
 const QUIZ_PLAN = {
-  "start|leads": "Start with the form you already use, and send a follow-up after it.",
-  "start|time": "Name one task you still do by hand, and put that on an assistant you already have.",
-  "start|fix": "Nothing's running yet, so we get one thing working before we talk about repairs.",
-  "start|unsure": "We'll talk about the work first, and say if an assistant belongs.",
-  "stuck|leads": "Find the follow-up that only half-runs, and make the next step go out.",
-  "stuck|time": "Put the reminder or the chase back on the job you repeat.",
-  "stuck|fix": "Repair the one piece that isn't working, and leave a plain note on what it does.",
-  "stuck|unsure": "Look at what's already set up, and say yes or no on what to fix.",
-  "auto|leads": "Start from a form or a missed call, and keep a person on the conversation.",
-  "auto|time": "Turn one repeated job, like emails or data entry, into a step you can see.",
-  "auto|fix": "Repair the follow-up that half-runs.",
-  "auto|unsure": "Name the tasks you repeat, and we'll say which ones are worth setting up.",
-  "unsure|leads": "See how leads come in now, then pick one first move.",
-  "unsure|time": "Look at the emails and the booking you still do by hand.",
+  "start|leads": "Connect the form you already use to an automated reply, then a booked consultation.",
+  "start|time": "Pick one job you still do by hand, and put Grok, Claude, or ChatGPT on it with a simple automation.",
+  "start|fix": "Nothing is wired in yet, so we start with one custom plugin or workflow before we talk about repairs.",
+  "start|unsure": "We'll look at the bottleneck first, then say whether an automation or a plugin belongs.",
+  "stuck|leads": "Find the follow-up that only half-runs, and connect Grok, Claude, or ChatGPT so the next step actually goes out.",
+  "stuck|time": "Put the reminder, the quote, or the chase back on an automation tied to the assistant you already use.",
+  "stuck|fix": "Repair the plugin or workflow that isn't working, and leave a plain note on what it does.",
+  "stuck|unsure": "Look at what's already set up, and say yes or no on the automation or plugin to fix.",
+  "auto|leads": "Start from a form or a missed call, draft the reply with Grok, Claude, or ChatGPT, and keep a person on the conversation.",
+  "auto|time": "Turn one repeated job, like emails, quotes, or data entry, into a custom workflow you can see.",
+  "auto|fix": "Repair the follow-up automation that half-runs.",
+  "auto|unsure": "Name the tasks you repeat, and we'll say which ones are worth a plugin or an automation.",
+  "unsure|leads": "See how leads come in now, then pick one first move: a reply automation, a plugin, or a follow-up.",
+  "unsure|time": "Look at the emails, quotes, and booking you still do by hand, and wire the assistant into that job.",
   "unsure|fix": "We'll choose a repair or a simpler start. We won't do both at once.",
-  "unsure|unsure": "We'll start with the business, then say what to do and what to leave alone.",
+  "unsure|unsure": "We'll start with the business problem, then say what to automate and what to leave alone.",
 };
 
 function quizNote(whereId, goalId) {
@@ -124,7 +124,7 @@ function HeroSlide() {
       <div className="rx-copy">
         <p className="rx-eye">AI and business solutions</p>
         <h1 id="hero-title">Stop doing by hand what AI can run for you.</h1>
-        <p className="rx-lead">We tell you what's right for your business, then build it. AI automations, marketing, and custom websites, not just a site.</p>
+        <p className="rx-lead">We build automations, custom plugins, and workflows that bring Grok, Claude, and ChatGPT straight into your business. Focused on solving what slows you down, not just handing you a website.</p>
         <div className="rx-actions">
           <a href="#talk" className="rx-cta" data-cta="hero">Schedule a Consultation →</a>
           <a href="#work" className="rx-link" data-cta="explore-work">Explore work ↗</a>
@@ -219,7 +219,7 @@ function QuizSlide({ onConsult }) {
         <p className="rx-step">{step === 3 ? "A starting point" : step + " of 2"}</p>
         {step === 1 && (
           <div>
-            <p className="rx-q">Where are you now?</p>
+            <p className="rx-q">Where is the work stuck?</p>
             <div className="rx-choices">
               {QUIZ_WHERE.map(item => <button key={item.id} type="button" onClick={() => pickWhere(item.id)}>{item.label}</button>)}
             </div>
@@ -227,7 +227,7 @@ function QuizSlide({ onConsult }) {
         )}
         {step === 2 && (
           <div>
-            <p className="rx-q">Biggest goal?</p>
+            <p className="rx-q">What should get easier first?</p>
             <div className="rx-choices">
               {QUIZ_GOAL.map(item => <button key={item.id} type="button" onClick={() => pickGoal(item.id)}>{item.label}</button>)}
             </div>
@@ -247,7 +247,8 @@ function QuizSlide({ onConsult }) {
 }
 
 const AI_SERVICES = [
-  { t: "AI Consulting & Automations", h: "/ai-services" },
+  { t: "Automations, Custom Plugins & Workflows", h: "/ai-services" },
+  { t: "Grok, Claude & ChatGPT Business Integration", h: "/ai-services" },
   { t: "Fractional CMO & CTO", h: "/consulting" },
   { t: "Email Marketing Systems", h: "/email-marketing" },
   { t: "Marketing & Growth", h: "/services" },
@@ -265,7 +266,7 @@ function ServicesSlide() {
       <div className="rx-svc-intro">
         <p className="rx-eye">Services</p>
         <h2 id="services-title">Everything under one roof.</h2>
-        <p className="rx-lead">AI consulting, marketing, and the website that carries the work. We say what belongs, and what to leave alone.</p>
+        <p className="rx-lead">We start with the bottleneck in your day, then wire in the automation, plugin, or follow-up that actually clears it.</p>
         <a href="#talk" className="rx-cta" data-cta="services">Schedule a Consultation ↗</a>
       </div>
       <div className="rx-svc-groups">
