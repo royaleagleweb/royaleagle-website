@@ -33,6 +33,7 @@ const LIBS = [
   "lib-delicate.jsx",
   "lib-ai.jsx",
   "lib-ai-areas.jsx",
+  "lib-showcase.jsx",
 ];
 
 const PAGES = [

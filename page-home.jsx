@@ -1,258 +1,290 @@
-function hostOf(url) {
-  return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-}
-
-function Hero() {
-  return (
-    <section className="v7-hero v9-hero">
-      <div className="v7-wrap v9-hero-grid">
-        <div>
-          <p className="v7-kicker">For owners getting started, or stuck</p>
-          <h1>Stop doing by hand what AI can do for you.</h1>
-          <p className="v7-lead">We'll tell you what's right for the business, then set it up. A clear plan, not a pile of tools.</p>
-          <div className="v7-actions">
-            <a href="/contact?interest=consultation" className="btn btn-gold" data-cta="hero">Schedule a Consultation</a>
-            <a href="#problems" className="btn v7-ghost" data-cta="see-work">See if this sounds like you</a>
-          </div>
-          <p className="v8-status">Lauderhill, FL · Est. <span className="v8-num">2014</span></p>
-          <p className="v7-trust">
-            <span>Rated <span className="v8-num">5.0</span> on Google</span>
-            <span><a href="tel:+17542334037" data-cta="call">Call</a> · <a href="sms:+17542334037" data-cta="text">Text</a> <span className="v8-num">754-233-4037</span></span>
-          </p>
-        </div>
-        <div className="v9-visual">
-          <figure className="v9-photo">
-            <img src="images/people/owner-at-work.webp" alt="Stock photo of a shop owner at the counter. Not Roy and not a client." width="1400" height="934"/>
-          </figure>
-          <div className="v9-vignette">
-            <p>Example setup</p>
-            <ol>
-              <li><span>1</span> A new lead comes in</li>
-              <li><span>2</span> Your assistant drafts the reply</li>
-              <li><span>3</span> A time is offered on the calendar</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+const SLIDES = [
+  { id: "hero", nav: "" },
+  { id: "problems", nav: "" },
+  { id: "work", nav: "work" },
+  { id: "where", nav: "quiz" },
+  { id: "services", nav: "services" },
+  { id: "talk", nav: "contact" },
+];
+const MODES = ["wing", "field", "stream", "field", "orb", "globe"];
 
 const PAINS = [
-  { say: "Leads come in, then they go quiet.", setup: "We'll tie the form or the missed call to a reply, so nobody sits there unanswered.", outcome: "You can be with a customer and the lead still gets an answer." },
-  { say: "I'm drowning in emails, invoices, and the same data entry.", setup: "We'll pick one job you repeat, like chasing invoices or copying the same details, and set it to run.", outcome: "That job doesn't wait until your evening." },
-  { say: "I tried ChatGPT. Nothing stuck.", setup: "We'll look at what you already tried and either fix it or start with one simple job.", outcome: "You leave with one thing working, and a note on what it does." },
-  { say: "Marketing isn't bringing people in.", setup: "We'll look at how customers find you, then the page or the follow-up that matches what you sell.", outcome: "The next step is clear. No pile of extra channels." },
-  { say: "The site looks fine, and it doesn't bring work in.", setup: "We'll fix the offer, the form, and what happens after someone writes, before we talk about a redesign.", outcome: "A visitor can tell what you do and how to reach you." },
-  { say: "I don't know which AI is right for my business.", setup: "We'll talk about the work first, then say what to set up and what to leave alone.", outcome: "If AI isn't the right move, we'll say so." },
+  { say: "Missed leads and slow replies.", fix: "We'll tie the form or the missed call to a reply, so nobody sits there unanswered." },
+  { say: "I'm drowning in emails and invoices.", fix: "We'll pick one job you repeat, like chasing invoices or copying the same details, and set it to run." },
+  { say: "Marketing isn't bringing people in.", fix: "We'll look at how customers find you, then the page or the follow-up that matches what you sell." },
+  { say: "I tried ChatGPT. Nothing stuck.", fix: "We'll look at what you already tried and either fix it or start with one simple job." },
 ];
-
-function Problems() {
-  const [i, setI] = React.useState(0);
-  const pain = PAINS[i];
-  function onKey(e) {
-    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-    e.preventDefault();
-    const next = e.key === "ArrowDown" ? (i + 1) % PAINS.length : (i - 1 + PAINS.length) % PAINS.length;
-    setI(next);
-    const btn = e.currentTarget.querySelectorAll("button")[next];
-    if (btn) btn.focus();
-  }
-  return (
-    <section className="v7-section v9-problems" id="problems" aria-labelledby="problems-title">
-      <div className="v7-wrap">
-        <h2 id="problems-title">Sound familiar?</h2>
-        <p className="v9-lede">Things owners tell us before we open a tool.</p>
-        <div className="v9-problem-grid">
-          <div className="v9-says" role="tablist" aria-label="Common problems" onKeyDown={onKey}>
-            {PAINS.map((item, n) => (
-              <button key={item.say} type="button" role="tab" aria-selected={n === i} className={n === i ? "is-on" : ""} onClick={() => setI(n)}>{item.say}</button>
-            ))}
-          </div>
-          <div className="v9-answer" role="tabpanel">
-            <p className="v9-k">What we’d set up</p>
-            <p className="v9-setup">{pain.setup}</p>
-            <p className="v9-k">What that changes</p>
-            <p className="v9-setup">{pain.outcome}</p>
-          </div>
-        </div>
-        <p className="re-next"><a className="btn btn-gold" data-cta="find-fit" href="#where">Find out what’s right for me</a></p>
-      </div>
-    </section>
-  );
-}
-
-const FLOWS = [
-  { t: "A lead gets an answer", d: "Missed calls, slow replies, and forms that sit there.", steps: ["A lead comes in", "A reply is drafted", "You or someone on your team takes it"] },
-  { t: "The follow-up goes out", d: "Invoice chasing, and the emails you keep rewriting.", steps: ["A quote or invoice goes quiet", "A short follow-up is ready", "You see who wrote back"] },
-  { t: "The same questions stop eating the day", d: "Appointment details, prices, and the answers your team gives every week.", steps: ["Someone asks again", "The answer is in your notes", "They don't dig through old files"] },
-];
-
-function Solutions() {
-  return (
-    <section className="v7-section" id="process" aria-labelledby="solutions-title">
-      <div className="v7-wrap">
-        <h2 id="solutions-title">Here's what that looks like.</h2>
-        <p className="v9-lede">Three setups we build for everyday work.</p>
-        <div className="v9-flows">
-          {FLOWS.map(flow => (
-            <article key={flow.t} className="v9-flow">
-              <div>
-                <h3>{flow.t}</h3>
-                <p>{flow.d}</p>
-              </div>
-              <ol>
-                {flow.steps.map((step, n) => (
-                  <li key={step}><span>{n + 1}</span>{step}</li>
-                ))}
-              </ol>
-            </article>
-          ))}
-        </div>
-        <p className="re-next"><a className="btn btn-gold" data-cta="automate" href="/ai-automation-lauderhill">Automate my busywork</a></p>
-      </div>
-    </section>
-  );
-}
 
 const QUIZ_WHERE = [
   { id: "start", label: "Getting started" },
   { id: "stuck", label: "Stuck with AI" },
   { id: "auto", label: "Automation" },
-  { id: "unsure", label: "Not sure what’s right" },
+  { id: "unsure", label: "Not sure what's right" },
 ];
 const QUIZ_GOAL = [
   { id: "leads", label: "More leads" },
   { id: "time", label: "Save time" },
-  { id: "fix", label: "Fix what’s broken" },
+  { id: "fix", label: "Fix what's broken" },
   { id: "unsure", label: "Not sure" },
 ];
 const QUIZ_PLAN = {
-  "start|leads": ["Use an assistant account you already have.", "Point it at the form you already use.", "Send the follow-up after that form."],
-  "start|time": ["Name one task you still do by hand.", "Put that task on the assistant you already pay for.", "Keep the workflow short enough to see it run."],
-  "start|fix": ["Nothing's running yet, so we don't start with a repair.", "Get one thing working first.", "We'll talk about fixes after that."],
-  "start|unsure": ["We'll talk about the work before any tool.", "We'll say if an assistant belongs.", "If it doesn't, we'll leave it alone."],
-  "stuck|leads": ["Find the follow-up that only half-runs.", "Make the next step go out after a form or a missed call.", "Leave the rest until that works."],
-  "stuck|time": ["Find the reminder or the chase that stopped.", "Put it back on the job you repeat.", "Make sure you can see it run."],
-  "stuck|fix": ["Find the piece that isn't working.", "Get that one thing running.", "Leave a plain note on what it does."],
-  "stuck|unsure": ["Look at what's already set up.", "We'll say yes or no on what to fix.", "We won't add a new tool in that talk."],
-  "auto|leads": ["Start from a form or a missed call.", "Send a follow-up a person can continue.", "Keep a person on the conversation."],
-  "auto|time": ["Name the emails and the data entry you still do by hand.", "Turn that one job into a step you can see.", "Leave the rest with a person."],
-  "auto|fix": ["Find the follow-up that half-runs.", "Repair that one job.", "Leave a note on what it does."],
-  "auto|unsure": ["Name the tasks you repeat.", "We'll say which ones are worth setting up.", "The rest stays with a person."],
-  "unsure|leads": ["See how leads come in now.", "Pick a first move: a reply, a page, or a follow-up.", "Do that one thing before a second project."],
-  "unsure|time": ["Look at the emails and the booking you still do by hand.", "We'll say what's worth setting up.", "Leave the rest alone."],
-  "unsure|fix": ["See what's already broken.", "We'll choose a repair or a simpler start.", "We won't do both at once."],
-  "unsure|unsure": ["We'll start with the business, not a tool.", "We'll say what to do.", "We'll say what to leave alone."],
+  "start|leads": "Start with the form you already use, and send a follow-up after it.",
+  "start|time": "Name one task you still do by hand, and put that on an assistant you already have.",
+  "start|fix": "Nothing's running yet, so we get one thing working before we talk about repairs.",
+  "start|unsure": "We'll talk about the work first, and say if an assistant belongs.",
+  "stuck|leads": "Find the follow-up that only half-runs, and make the next step go out.",
+  "stuck|time": "Put the reminder or the chase back on the job you repeat.",
+  "stuck|fix": "Repair the one piece that isn't working, and leave a plain note on what it does.",
+  "stuck|unsure": "Look at what's already set up, and say yes or no on what to fix.",
+  "auto|leads": "Start from a form or a missed call, and keep a person on the conversation.",
+  "auto|time": "Turn one repeated job, like emails or data entry, into a step you can see.",
+  "auto|fix": "Repair the follow-up that half-runs.",
+  "auto|unsure": "Name the tasks you repeat, and we'll say which ones are worth setting up.",
+  "unsure|leads": "See how leads come in now, then pick one first move.",
+  "unsure|time": "Look at the emails and the booking you still do by hand.",
+  "unsure|fix": "We'll choose a repair or a simpler start. We won't do both at once.",
+  "unsure|unsure": "We'll start with the business, then say what to do and what to leave alone.",
 };
+
 function quizNote(whereId, goalId) {
   const where = QUIZ_WHERE.find(w => w.id === whereId);
   const goal = QUIZ_GOAL.find(g => g.id === goalId);
   return `Where I am: ${where ? where.label : whereId}. Biggest goal: ${goal ? goal.label : goalId}.`;
 }
 
-function WhereNow() {
-  React.useEffect(() => {
-    const root = document.getElementById("where");
-    const panel = root && root.querySelector(".v8-panel");
-    if (!root || !panel) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const count = root.querySelector(".v8-count");
-    let timer = 0;
-    const setStep = (n) => {
-      if (count) count.textContent = n === 3 ? "Starting point" : n + " of 2";
-      if (reduce) { root.dataset.step = String(n); panel.style.height = "auto"; return; }
-      const from = panel.offsetHeight;
-      root.dataset.step = String(n);
-      panel.style.height = from + "px";
-      requestAnimationFrame(() => { panel.style.height = panel.scrollHeight + "px"; });
-      const done = () => { panel.style.height = "auto"; panel.removeEventListener("transitionend", done); };
-      panel.addEventListener("transitionend", done);
-      clearTimeout(timer);
-      timer = setTimeout(done, 320);
-    };
-    const onChange = (e) => {
-      const w = root.querySelector('input[name="where"]:checked');
-      const g = root.querySelector('input[name="goal"]:checked');
-      if (w && !root.dataset.started) {
-        root.dataset.started = "1";
-        if (typeof trackEvent === "function") trackEvent("quiz_start", { where: w.value });
-      }
-      if (e.target && e.target.name === "where") setStep(2);
-      if (w && g) {
-        const message = quizNote(w.value, g.value);
-        const detail = { where: w.value, goal: g.value, message };
-        try { localStorage.setItem("re-quiz", JSON.stringify(detail)); } catch (err) {}
-        window.dispatchEvent(new CustomEvent("re-quiz", { detail }));
-        if (root.dataset.done !== w.value + "|" + g.value) {
-          root.dataset.done = w.value + "|" + g.value;
-          if (typeof trackEvent === "function") trackEvent("quiz_complete", { where: w.value, goal: g.value });
-        }
-        setStep(3);
-      }
-    };
-    const onClick = (e) => {
-      if (e.target.closest && e.target.closest("[data-quiz-back]")) {
-        root.querySelectorAll('input[name="goal"]').forEach(el => { el.checked = false; });
-        setStep(1);
-      }
-    };
-    root.addEventListener("change", onChange);
-    root.addEventListener("click", onClick);
-    return () => { root.removeEventListener("change", onChange); root.removeEventListener("click", onClick); clearTimeout(timer); };
-  }, []);
+function hostOf(url) {
+  return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+}
+
+function isDesktop() {
+  return window.matchMedia("(min-width: 901px)").matches;
+}
+
+const MENU_LINKS = [
+  { t: "AI Consulting", h: "/ai-services" },
+  { t: "Fractional CMO/CTO", h: "/consulting" },
+  { t: "Email Marketing", h: "/email-marketing" },
+  { t: "Marketing & Growth", h: "/services" },
+  { t: "Web Design", h: "/web-design" },
+  { t: "Work", h: "/work" },
+  { t: "About", h: "/about" },
+  { t: "Contact", h: "/contact" },
+];
+
+function ShowcaseNav({ slide, onSlide, menuOpen, setMenuOpen }) {
+  const active = SLIDES[slide] ? SLIDES[slide].nav : "";
   return (
-    <section className="v7-section v7-quiz v8-quiz" id="where" data-step="1" aria-labelledby="where-title">
-      <div className="v7-wrap v7-split">
-        <div>
-          <h2 id="where-title">Not sure where to start?</h2>
-          <p>Two questions, and we'll tell you what we'd do first.</p>
-        </div>
-        <div>
-          <div className="v8-quiz-bar">
-            <p className="v8-count" aria-live="polite">1 of 2</p>
-            <button type="button" className="v8-back" data-quiz-back>Back</button>
-          </div>
-          <div className="v8-panel">
-            <div className="v8-seg v8-where" role="radiogroup" aria-label="Where are you with AI?">
-              <span className="v8-ind" aria-hidden="true"></span>
-              {QUIZ_WHERE.map(item => (
-                <label key={item.id}>
-                  <input className="v6-radio" type="radio" name="where" id={"where-" + item.id} value={item.id}/>
-                  {item.label}
-                </label>
-              ))}
-            </div>
-            <div className="v8-seg v8-goal" role="radiogroup" aria-label="Biggest goal">
-              <span className="v8-ind" aria-hidden="true"></span>
-              {QUIZ_GOAL.map(item => (
-                <label key={item.id}>
-                  <input className="v6-radio" type="radio" name="goal" id={"goal-" + item.id} value={item.id}/>
-                  {item.label}
-                </label>
-              ))}
-            </div>
-            <div className="v6-results">
-              {QUIZ_WHERE.map(w => QUIZ_GOAL.map(g => {
-                const key = w.id + "|" + g.id;
-                const message = quizNote(w.id, g.id);
-                const href = "/contact?interest=consultation&where=" + encodeURIComponent(w.id) + "&goal=" + encodeURIComponent(g.id) + "&message=" + encodeURIComponent(message);
-                return (
-                  <article key={key} className={"v6-result w-" + w.id + " g-" + g.id}>
-                    <p className="v6-sounds">Sounds like you</p>
-                    <h3>Here’s where we’d start</h3>
-                    <ol className="v8-plan">
-                      {QUIZ_PLAN[key].map(line => <li key={line}>{line}</li>)}
-                    </ol>
-                    <a className="btn btn-gold" data-cta="quiz-book" href={href}>Book my free consultation</a>
-                    <p className="v6-soft">Talk it through with Roy, no pressure.</p>
-                  </article>
-                );
-              }))}
-            </div>
-          </div>
+    <>
+      <header className="bh-top">
+        <a href="/" className="bh-brand">Royal Eagle Web</a>
+        <nav className="bh-pill" aria-label="Homepage sections">
+          <button type="button" className={active === "work" ? "is-on" : ""} onClick={() => onSlide(2)}>Work</button>
+          <button type="button" className={active === "services" ? "is-on" : ""} onClick={() => onSlide(4)}>Services</button>
+          <button type="button" className={active === "quiz" ? "is-on" : ""} onClick={() => onSlide(3)}>Quiz</button>
+          <button type="button" className={active === "contact" ? "is-on" : ""} onClick={() => onSlide(5)}>Contact</button>
+        </nav>
+        <button type="button" className="bh-menu-btn" aria-expanded={menuOpen} aria-controls="bh-menu" onClick={() => setMenuOpen(v => !v)}>
+          {menuOpen ? "Close" : "Menu"}
+        </button>
+      </header>
+      <div id="bh-menu" className={`bh-overlay${menuOpen ? " is-open" : ""}`} hidden={!menuOpen}>
+        <nav aria-label="Site">
+          {MENU_LINKS.map(l => <a key={l.h} href={l.h} onClick={() => setMenuOpen(false)}>{l.t}</a>)}
+        </nav>
+        <p className="bh-overlay-cta">
+          <a href="/contact?interest=consultation" className="bh-cta" data-cta="menu">Schedule a Consultation</a>
+        </p>
+        <p className="bh-overlay-phone">
+          <a href="tel:+17542334037" data-cta="call">Call 754-233-4037</a>
+          <a href="sms:+17542334037" data-cta="text">Text 754-233-4037</a>
+        </p>
+      </div>
+    </>
+  );
+}
+
+function Hud({ slide, onSlide }) {
+  const n = String(slide + 1).padStart(2, "0");
+  return (
+    <div className="bh-hud">
+      {slide === 0 ? <p className="bh-scrollcue">Scroll to explore</p> : <span></span>}
+      <p className="bh-count"><span>{n}</span> ——— 06</p>
+      <div className="bh-ticks" aria-hidden="true">
+        {SLIDES.map((s, i) => (
+          <button key={s.id} type="button" className={i === slide ? "is-on" : ""} tabIndex={-1} onClick={() => onSlide(i)}></button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function HeroSlide() {
+  return (
+    <section className="bh-slide bh-hero" id="hero" aria-labelledby="hero-title">
+      <div className="bh-copy">
+        <p className="bh-eye"><span></span> AI &amp; business solutions</p>
+        <h1 id="hero-title">Royal Eagle<br/>Web<span className="bh-dot">.</span></h1>
+        <p className="bh-lead">We tell you what's right for your business, then build it. AI automations, marketing, and custom websites, not just a site.</p>
+        <div className="bh-actions">
+          <a href="/contact?interest=consultation" className="bh-cta" data-cta="hero">Schedule a Consultation →</a>
+          <a href="#work" className="bh-link" data-cta="see-work">Explore work ↗</a>
         </div>
       </div>
+    </section>
+  );
+}
+
+function ProblemsSlide() {
+  const [i, setI] = React.useState(0);
+  const pain = PAINS[i];
+  return (
+    <section className="bh-slide bh-problems" id="problems" aria-labelledby="problems-title">
+      <div className="bh-copy">
+        <p className="bh-eye"><span></span> Practical automation</p>
+        <h2 id="problems-title">Stop doing by hand what AI can run for you.</h2>
+        <div className="bh-pains" role="tablist" aria-label="Common problems">
+          {PAINS.map((item, n) => (
+            <button key={item.say} type="button" role="tab" aria-selected={n === i} className={n === i ? "is-on" : ""} onClick={() => setI(n)}>{item.say}</button>
+          ))}
+        </div>
+        <p className="bh-fix" role="tabpanel">{pain.fix}</p>
+        <a href="/contact?interest=consultation" className="bh-cta" data-cta="find-fit">Schedule a Consultation ↗</a>
+      </div>
+    </section>
+  );
+}
+
+function WorkSlide() {
+  const [i, setI] = React.useState(0);
+  const cs = CASE_STUDIES[i];
+  const prev = CASE_STUDIES[(i + CASE_STUDIES.length - 1) % CASE_STUDIES.length];
+  const next = CASE_STUDIES[(i + 1) % CASE_STUDIES.length];
+  const n = String(i + 1).padStart(2, "0");
+  return (
+    <section className="bh-slide bh-work" id="work" aria-labelledby="work-title">
+      <div className="bh-work-copy">
+        <p className="bh-eye"><span></span> Selected work</p>
+        <h2 id="work-title">{cs.brand}</h2>
+        <p className="bh-cat">{cs.tag}</p>
+        <p className="bh-lead">{cs.summary}</p>
+        <div className="bh-actions">
+          <a href={cs.url} className="bh-cta" target="_blank" rel="noopener" data-cta="view-project">View project ↗</a>
+          <a href="/work" className="bh-link">All projects</a>
+        </div>
+      </div>
+      <div className="bh-frames" aria-hidden="true">
+        <figure className="bh-frame is-back">
+          <img src={prev.shot} alt="" width="1200" height="750"/>
+        </figure>
+        <figure className="bh-frame is-front">
+          <div className="bh-chrome"><span></span><em>{hostOf(cs.url)}</em></div>
+          <img src={cs.shot} alt={`${cs.brand} website`} width="1200" height="750"/>
+        </figure>
+        <figure className="bh-frame is-side">
+          <img src={next.shot} alt="" width="1200" height="750"/>
+        </figure>
+      </div>
+      <div className="bh-pager">
+        <button type="button" aria-label="Previous project" onClick={() => setI((i + CASE_STUDIES.length - 1) % CASE_STUDIES.length)}>←</button>
+        <span>{n} / 06</span>
+        <button type="button" aria-label="Next project" onClick={() => setI((i + 1) % CASE_STUDIES.length)}>→</button>
+      </div>
+    </section>
+  );
+}
+
+function QuizSlide() {
+  const [step, setStep] = React.useState(1);
+  const [where, setWhere] = React.useState("");
+  const [goal, setGoal] = React.useState("");
+  const started = React.useRef(false);
+  function pickWhere(id) {
+    setWhere(id);
+    setStep(2);
+    if (!started.current) {
+      started.current = true;
+      if (typeof trackEvent === "function") trackEvent("quiz_start", { where: id });
+    }
+  }
+  function pickGoal(id) {
+    setGoal(id);
+    const message = quizNote(where, id);
+    const detail = { where, goal: id, message };
+    try { localStorage.setItem("re-quiz", JSON.stringify(detail)); } catch (e) {}
+    window.dispatchEvent(new CustomEvent("re-quiz", { detail }));
+    if (typeof trackEvent === "function") trackEvent("quiz_complete", { where, goal: id });
+    setStep(3);
+  }
+  const key = where && goal ? where + "|" + goal : "";
+  const href = key
+    ? "/contact?interest=consultation&where=" + encodeURIComponent(where) + "&goal=" + encodeURIComponent(goal) + "&message=" + encodeURIComponent(quizNote(where, goal))
+    : "/contact?interest=consultation";
+  return (
+    <section className="bh-slide bh-quiz" id="where" aria-labelledby="where-title">
+      <div className="bh-copy bh-quiz-copy">
+        <p className="bh-eye"><span></span> Consultation quiz</p>
+        <h2 id="where-title">What's right for your business?</h2>
+        <p className="bh-step">{step === 3 ? "A starting point" : step + " of 2"}</p>
+        {step === 1 && (
+          <div>
+            <p className="bh-q">Where are you now?</p>
+            <div className="bh-choices">
+              {QUIZ_WHERE.map(item => (
+                <button key={item.id} type="button" onClick={() => pickWhere(item.id)}>{item.label}</button>
+              ))}
+            </div>
+          </div>
+        )}
+        {step === 2 && (
+          <div>
+            <p className="bh-q">Biggest goal?</p>
+            <div className="bh-choices">
+              {QUIZ_GOAL.map(item => (
+                <button key={item.id} type="button" onClick={() => pickGoal(item.id)}>{item.label}</button>
+              ))}
+            </div>
+            <button type="button" className="bh-link" onClick={() => setStep(1)}>Back</button>
+          </div>
+        )}
+        {step === 3 && key && (
+          <div className="bh-result">
+            <p>{QUIZ_PLAN[key]}</p>
+            <a href={href} className="bh-cta" data-cta="quiz-book">Schedule a Consultation →</a>
+            <button type="button" className="bh-link" onClick={() => { setGoal(""); setStep(1); }}>Start over</button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+const LEFT_SERVICES = [
+  { t: "AI Consulting & Automations", h: "/ai-services" },
+  { t: "Fractional CMO & CTO", h: "/consulting" },
+  { t: "Email Marketing Systems", h: "/email-marketing" },
+  { t: "Marketing & Growth", h: "/services" },
+];
+const RIGHT_SERVICES = [
+  { t: "Custom Websites & Redesigns", h: "/web-design" },
+  { t: "SEO & Answer-Engine Optimization", h: "/web-design" },
+  { t: "Lead Capture & Follow-Up", h: "/ai-services" },
+  { t: "Ongoing Support & Strategy", h: "/consulting" },
+];
+
+function ServicesSlide() {
+  return (
+    <section className="bh-slide bh-services" id="services" aria-labelledby="services-title">
+      <h2 id="services-title" className="bh-sr">Services</h2>
+      <div className="bh-svc-col">
+        <p className="bh-eye">AI &amp; growth</p>
+        {LEFT_SERVICES.map(s => <a key={s.t} href={s.h}>{s.t} ↗</a>)}
+      </div>
+      <div className="bh-svc-gap" aria-hidden="true"></div>
+      <div className="bh-svc-col">
+        <p className="bh-eye">Web &amp; foundations</p>
+        {RIGHT_SERVICES.map(s => <a key={s.t} href={s.h}>{s.t} ↗</a>)}
+      </div>
+      <a href="/contact?interest=consultation" className="bh-hair" data-cta="services">Schedule a Consultation ↗</a>
     </section>
   );
 }
@@ -269,7 +301,7 @@ function readQuizPrefill() {
   return { where, message };
 }
 
-function HomeConsult() {
+function ConsultModal({ open, onClose }) {
   const [fields, setFields] = React.useState({ name: "", email: "", phone: "", where: "", message: "" });
   const noteTouched = React.useRef(false);
   const [errors, setErrors] = React.useState({});
@@ -290,6 +322,12 @@ function HomeConsult() {
     window.addEventListener("re-quiz", onQuiz);
     return () => window.removeEventListener("re-quiz", onQuiz);
   }, []);
+  React.useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
   function validate(next = fields) {
     const e = {};
     if (next.name.trim().length < 2) e.name = "Add your name.";
@@ -298,10 +336,6 @@ function HomeConsult() {
     if (digits && digits.length < 7) e.phone = "That number looks short, or leave it blank.";
     if (!next.where) e.where = "Pick where you are with AI.";
     return e;
-  }
-  function blur(key) {
-    const next = validate();
-    setErrors(prev => ({ ...prev, [key]: next[key] || "" }));
   }
   async function onSubmit(e) {
     e.preventDefault();
@@ -327,116 +361,97 @@ function HomeConsult() {
     }
   }
   return (
-    <section className="v7-section v7-talk" id="talk" aria-labelledby="talk-title">
-      <div className="v7-wrap v7-split">
-        <div>
-          <h2 id="talk-title">Tell me what's stuck. I'll reply.</h2>
-          <p>Free first conversation. No pressure, no jargon. Call, text, or leave three lines.</p>
-          <p className="v6-phones">
-            <a href="tel:+17542334037" data-cta="call">Call 754-233-4037</a>
-            <a href="sms:+17542334037" data-cta="text">Text 754-233-4037</a>
-          </p>
-        </div>
+    <div className={`bh-modal${open ? " is-open" : ""}`} hidden={!open} role="dialog" aria-modal="true" aria-labelledby="talk-form-title">
+      <div className="bh-modal-card">
+        <button type="button" className="bh-modal-close" onClick={onClose} aria-label="Close">Close</button>
+        <h2 id="talk-form-title">Schedule a Consultation</h2>
+        <p>Free first conversation. No pressure, no jargon.</p>
         {sent ? (
-          <div className="v8-done" role="status"><h3>Message received.</h3><p>We’ll reply within one business day. You can also call or text 754-233-4037.</p></div>
+          <p role="status">Message received. We'll reply within one business day.</p>
         ) : (
-          <form id="home-consult" className="v6-form" onSubmit={onSubmit} noValidate>
-            <label htmlFor="hc-name">Name<input id="hc-name" name="name" autoComplete="name" required aria-invalid={errors.name ? "true" : "false"} value={fields.name} onChange={e => setFields({ ...fields, name: e.target.value })} onBlur={() => blur("name")}/></label>
-            {errors.name ? <span className="field-error">{errors.name}</span> : null}
-            <label htmlFor="hc-email">Email<input id="hc-email" name="email" type="email" autoComplete="email" required aria-invalid={errors.email ? "true" : "false"} value={fields.email} onChange={e => setFields({ ...fields, email: e.target.value })} onBlur={() => blur("email")}/></label>
-            {errors.email ? <span className="field-error">{errors.email}</span> : null}
-            <label htmlFor="hc-phone">Phone, optional<input id="hc-phone" name="phone" type="tel" autoComplete="tel" aria-invalid={errors.phone ? "true" : "false"} value={fields.phone} onChange={e => setFields({ ...fields, phone: e.target.value })} onBlur={() => blur("phone")}/></label>
-            {errors.phone ? <span className="field-error">{errors.phone}</span> : null}
+          <form id="home-consult" className="bh-form" onSubmit={onSubmit} noValidate>
+            <label htmlFor="hc-name">Name<input id="hc-name" name="name" autoComplete="name" required value={fields.name} onChange={e => setFields({ ...fields, name: e.target.value })}/></label>
+            {errors.name ? <span className="bh-err">{errors.name}</span> : null}
+            <label htmlFor="hc-email">Email<input id="hc-email" name="email" type="email" autoComplete="email" required value={fields.email} onChange={e => setFields({ ...fields, email: e.target.value })}/></label>
+            {errors.email ? <span className="bh-err">{errors.email}</span> : null}
+            <label htmlFor="hc-phone">Phone, optional<input id="hc-phone" name="phone" type="tel" autoComplete="tel" value={fields.phone} onChange={e => setFields({ ...fields, phone: e.target.value })}/></label>
+            {errors.phone ? <span className="bh-err">{errors.phone}</span> : null}
             <label htmlFor="hc-where">Where are you with AI?
-              <select id="hc-where" name="where" required aria-invalid={errors.where ? "true" : "false"} value={fields.where} onChange={e => setFields({ ...fields, where: e.target.value })} onBlur={() => blur("where")}>
+              <select id="hc-where" name="where" required value={fields.where} onChange={e => setFields({ ...fields, where: e.target.value })}>
                 <option value="">Pick one</option>
                 {QUIZ_WHERE.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
               </select>
             </label>
-            {errors.where ? <span className="field-error">{errors.where}</span> : null}
+            {errors.where ? <span className="bh-err">{errors.where}</span> : null}
             <label htmlFor="hc-message">Short note
               <textarea id="hc-message" name="message" rows="3" value={fields.message} onChange={e => { noteTouched.current = true; setFields({ ...fields, message: e.target.value }); }}></textarea>
             </label>
-            {error ? <p className="field-error">{error}</p> : null}
-            <button className="btn btn-gold" type="submit" data-cta="home-form" disabled={sending} aria-busy={sending ? "true" : "false"}>{sending ? "Sending…" : "Book my free consultation"}</button>
+            {error ? <p className="bh-err">{error}</p> : null}
+            <button className="bh-cta" type="submit" data-cta="home-form" disabled={sending}>{sending ? "Sending…" : "Schedule a Consultation"}</button>
           </form>
         )}
       </div>
+    </div>
+  );
+}
+
+function ContactSlide({ onConsult }) {
+  return (
+    <section className="bh-slide bh-contact" id="talk" aria-labelledby="talk-title">
+      <p className="bh-eye"><span></span> Get in touch</p>
+      <h2 id="talk-title">Let's build<span className="bh-dot">.</span></h2>
+      <p className="bh-lead">Free first conversation. Lauderhill, FL · Est. 2014 · Rated 5.0 on Google.</p>
+      <p className="bh-direct">
+        <a href="tel:+17542334037" data-cta="call">Call 754-233-4037</a>
+        <a href="sms:+17542334037" data-cta="text">Text 754-233-4037</a>
+        <a href="mailto:roy@royaleagleweb.com">Contact / Email</a>
+      </p>
+      <div className="bh-actions">
+        <button type="button" className="bh-cta" data-cta="hero" onClick={onConsult}>Schedule a Consultation ↗</button>
+        <a href="/contact" className="bh-link">Ask a question</a>
+      </div>
+      <p className="bh-addr">4440 Inverrary Blvd, Lauderhill, FL 33319</p>
     </section>
   );
 }
 
-function RealWork() {
-  const [i, setI] = React.useState(0);
-  const cs = CASE_STUDIES[i];
-  function onKey(e) {
-    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-    e.preventDefault();
-    const next = e.key === "ArrowDown" ? (i + 1) % CASE_STUDIES.length : (i - 1 + CASE_STUDIES.length) % CASE_STUDIES.length;
-    setI(next);
-    const btn = e.currentTarget.querySelectorAll("button")[next];
-    if (btn) btn.focus();
-  }
+function ShowcaseFooter() {
   return (
-    <section className="v7-section" id="work" aria-labelledby="work-title">
-      <div className="v7-wrap">
-        <div className="v7-split">
-          <h2 id="work-title">Real businesses we've built for.</h2>
-          <p>Doctor Yachts, Capital Business Funding, and the rest are real clients. We built the sites, and we'll walk you through any of them. Rated 5.0 on Google. Est. 2014. Lauderhill.</p>
-        </div>
-        <div className="v8-viewer">
-          <div className="v8-names" role="tablist" aria-label="Client sites" onKeyDown={onKey}>
-            {CASE_STUDIES.map((item, n) => (
-              <button key={item.slug} type="button" role="tab" id={"work-tab-" + item.slug} aria-selected={n === i} aria-controls="work-panel" className={n === i ? "is-on" : ""} onClick={() => setI(n)}>{item.brand}</button>
-            ))}
-          </div>
-          <div className="v8-view" id="work-panel" role="tabpanel" aria-labelledby={"work-tab-" + cs.slug}>
-            <div className="v8-browser">
-              <div className="v8-chrome"><span className="v8-dots" aria-hidden="true"></span><span>{hostOf(cs.url)}</span></div>
-              <div className="v8-shots">
-                {CASE_STUDIES.map((item, n) => (
-                  <img key={item.slug} src={item.shot} alt="" width="1200" height="750" className={n === i ? "is-on" : ""}/>
-                ))}
-              </div>
-            </div>
-            <p className="v8-summary">{cs.summary}</p>
-            <dl className="v8-facts">
-              <div><dt>Industry</dt><dd>{cs.tag}</dd></div>
-              <div><dt>Built</dt><dd>{cs.services.join(", ")}</dd></div>
-              {cs.location ? <div><dt>Place</dt><dd>{cs.location}</dd></div> : null}
-              <div><dt>Live site</dt><dd><a href={cs.url} target="_blank" rel="noopener">{hostOf(cs.url)}</a></dd></div>
-            </dl>
-          </div>
-        </div>
-        <p className="re-next"><a className="btn btn-gold" data-cta="see-help" href="/contact?interest=consultation">See how we’d help</a></p>
-      </div>
-    </section>
-  );
-}
-
-function AboutRoy() {
-  return (
-    <section className="v7-section v9-roy" id="about" aria-labelledby="about-title">
-      <div className="v7-wrap v9-roy-grid">
-        <div>
-          <h2 id="about-title">A note from Roy.</h2>
-          <p>I'm Roy Bachar. I've run this practice from our Lauderhill office since 2014, and I also work as Director of Marketing and Web at a business lending company.</p>
-          <p>If you're just getting started with AI, or you already tried and it stalled, I'll tell you what's worth doing and what to leave alone.</p>
-          <p>The longer pages are separate: <a href="/ai-services">AI services</a>, <a href="/consulting">consulting</a>, <a href="/email-marketing">email marketing</a>, and <a href="/web-design">web design</a>.</p>
-          <p className="re-next"><a className="btn btn-gold" data-cta="fix-ai" href="#talk">Fix my AI setup</a></p>
-        </div>
-        <ul className="v7-facts">
-          <li><span>Since</span><strong>2014</strong></li>
-          <li><span>Office</span><strong>4440 Inverrary Blvd, Lauderhill, FL 33319</strong></li>
-          <li><span>Google</span><strong>Rated 5.0</strong></li>
-          <li><span>Phone</span><strong><a href="tel:+17542334037" data-cta="call">Call</a> or <a href="sms:+17542334037" data-cta="text">text</a> 754-233-4037</strong></li>
-        </ul>
-      </div>
-    </section>
+    <footer className="bh-foot">
+      <p>Royal Eagle Web, since 2014. Rated 5.0 on Google.</p>
+      <nav aria-label="Footer">
+        <a href="/ai-services">AI Consulting</a>
+        <a href="/consulting">Fractional CMO/CTO</a>
+        <a href="/email-marketing">Email Marketing</a>
+        <a href="/web-design">Web Design</a>
+        <a href="/work">Work</a>
+        <a href="/about">About</a>
+        <a href="/faq">FAQ</a>
+        <a href="/contact?interest=consultation" data-cta="footer">Schedule a Consultation</a>
+      </nav>
+      <p><a href="https://share.google/idV4zjUrBGsrRtZ19" target="_blank" rel="noopener">4440 Inverrary Blvd, Lauderhill, FL 33319</a> · <a href="tel:+17542334037">754-233-4037</a></p>
+    </footer>
   );
 }
 
 function HomePage() {
+  const [slide, setSlide] = React.useState(0);
+  const [menuOpen, setMenuOpen] = React.useState(false);
+  const [consult, setConsult] = React.useState(false);
+  const lock = React.useRef(false);
+  const slideRef = React.useRef(0);
+  slideRef.current = slide;
+
+  const go = React.useCallback((n) => {
+    const next = Math.max(0, Math.min(5, n));
+    setSlide(next);
+    const id = SLIDES[next].id;
+    if (!isDesktop()) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+  }, []);
+
   React.useEffect(() => {
     applyPageSeo({
       title: "Web Design in Fort Lauderdale, FL | Royal Eagle Web Design & Marketing",
@@ -447,16 +462,99 @@ function HomePage() {
       faq: AI_FAQS,
     });
   }, []);
+
+  React.useEffect(() => {
+    const onClick = (e) => {
+      const el = e.target.closest && e.target.closest("[data-cta]");
+      if (el) trackEvent("cta_click", { cta: el.getAttribute("data-cta") });
+      const a = e.target.closest && e.target.closest("a[href^='#']");
+      if (!a) return;
+      const id = a.getAttribute("href").slice(1);
+      const idx = SLIDES.findIndex(s => s.id === id);
+      if (idx >= 0) {
+        e.preventDefault();
+        go(idx);
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [go]);
+
+  React.useEffect(() => {
+    document.body.classList.add("bh-home");
+    const hash = (location.hash || "").replace("#", "");
+    const idx = SLIDES.findIndex(s => s.id === hash);
+    if (idx > 0) go(idx);
+    return () => document.body.classList.remove("bh-home");
+  }, [go]);
+
+  React.useEffect(() => {
+    document.body.classList.toggle("bh-lock", isDesktop() && !menuOpen && !consult);
+    const onResize = () => document.body.classList.toggle("bh-lock", isDesktop() && !menuOpen && !consult);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      document.body.classList.remove("bh-lock");
+    };
+  }, [menuOpen, consult]);
+
+  React.useEffect(() => {
+    const onWheel = (e) => {
+      if (!isDesktop() || menuOpen || consult) return;
+      e.preventDefault();
+      if (lock.current) return;
+      if (Math.abs(e.deltaY) < 18) return;
+      lock.current = true;
+      go(slideRef.current + (e.deltaY > 0 ? 1 : -1));
+      window.setTimeout(() => { lock.current = false; }, 720);
+    };
+    const onKey = (e) => {
+      if (menuOpen || consult) return;
+      if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); go(slideRef.current + 1); }
+      if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); go(slideRef.current - 1); }
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [go, menuOpen, consult]);
+
+  React.useEffect(() => {
+    if (isDesktop()) return;
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const idx = SLIDES.findIndex(s => s.id === entry.target.id);
+        if (idx >= 0) setSlide(idx);
+      });
+    }, { threshold: 0.55 });
+    SLIDES.forEach(s => {
+      const el = document.getElementById(s.id);
+      if (el) obs.observe(el);
+    });
+    return () => obs.disconnect();
+  }, []);
+
   return (
-    <PageShell active="home">
-      <Hero/>
-      <Problems/>
-      <Solutions/>
-      <WhereNow/>
-      <RealWork/>
-      <AboutRoy/>
-      <HomeConsult/>
-    </PageShell>
+    <div className="bh-root" data-slide={slide}>
+      <a href="#main" className="skip-link">Skip to content</a>
+      <ShowcaseCanvas mode={MODES[slide]}/>
+      <ShowcaseNav slide={slide} onSlide={go} menuOpen={menuOpen} setMenuOpen={setMenuOpen}/>
+      <main id="main" className="bh-stage">
+        <div className={`bh-panel${slide === 0 ? " is-on" : ""}`}><HeroSlide/></div>
+        <div className={`bh-panel${slide === 1 ? " is-on" : ""}`}><ProblemsSlide/></div>
+        <div className={`bh-panel${slide === 2 ? " is-on" : ""}`}><WorkSlide/></div>
+        <div className={`bh-panel${slide === 3 ? " is-on" : ""}`}><QuizSlide/></div>
+        <div className={`bh-panel${slide === 4 ? " is-on" : ""}`}><ServicesSlide/></div>
+        <div className={`bh-panel${slide === 5 ? " is-on" : ""}`}><ContactSlide onConsult={() => setConsult(true)}/></div>
+      </main>
+      <Hud slide={slide} onSlide={go}/>
+      <ShowcaseFooter/>
+      <ConsultModal open={consult} onClose={() => setConsult(false)}/>
+    </div>
   );
 }
 
