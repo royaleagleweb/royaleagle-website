@@ -58,7 +58,7 @@ function transform(code, filename) {
     babelrc: false,
     configFile: false,
     sourceType: "script",
-    presets: [["@babel/preset-react", { runtime: "classic" }]],
+    presets: [[require.resolve("@babel/preset-react", { paths: [__dirname] }), { runtime: "classic" }]],
   });
   return out.code;
 }
