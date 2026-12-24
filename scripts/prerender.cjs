@@ -34,6 +34,7 @@ const LIBS = [
   "lib-ai.jsx",
   "lib-ai-areas.jsx",
   "lib-showcase.jsx",
+  "preview-shared.jsx",
 ];
 
 const PAGES = [
@@ -50,6 +51,9 @@ const PAGES = [
   { html: "contractor-websites.html", jsx: "page-contractor-websites.jsx", component: "ContractorWebsitesPage", url: "https://royaleagleweb.com/contractor-websites" },
   { html: "yacht-websites.html", jsx: "page-yacht-websites.jsx", component: "YachtWebsitesPage", url: "https://royaleagleweb.com/yacht-websites" },
   { html: "locations.html", jsx: "page-locations.jsx", component: "LocationsPage", url: "https://royaleagleweb.com/locations" },
+  { html: "preview-a.html", jsx: "page-preview-a.jsx", component: "PreviewA", url: "https://royaleagleweb.com/preview-a" },
+  { html: "preview-b.html", jsx: "page-preview-b.jsx", component: "PreviewB", url: "https://royaleagleweb.com/preview-b" },
+  { html: "preview-c.html", jsx: "page-preview-c.jsx", component: "PreviewC", url: "https://royaleagleweb.com/preview-c" },
 ];
 
 function transform(code, filename) {
