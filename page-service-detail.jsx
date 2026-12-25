@@ -89,7 +89,7 @@ function ServiceDetail() {
           </div>
           {svc.img ? (
           <figure className="sd-hero-img">
-            <img src={svc.img} alt="A live site from the studio" loading="eager"/>
+            <img src={svc.img} alt="A live client website" loading="eager"/>
             <div className="sd-hero-img-overlay"></div>
           </figure>
           ) : null}

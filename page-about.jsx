@@ -5,10 +5,10 @@ function AboutStory() {
     <section className="re-studio">
       <div className="re-studio-grid">
         <div>
-          <p className="re-studio-kicker">The studio</p>
+          <p className="re-studio-kicker">Royal Eagle Web</p>
           <h2 className="re-studio-title">A Fort Lauderdale practice, since 2014.</h2>
           <div className="re-studio-copy">
-            <p>Royal Eagle is a senior-level studio for thoughtful WordPress and custom websites. We work with South Florida businesses that want a site that holds up — and a studio that stays in the work after launch.</p>
+            <p>Royal Eagle Web builds thoughtful WordPress and custom websites. We work with South Florida businesses that want a site that holds up — and we stay in the work after launch.</p>
             <p>The practice sits at 4440 Inverrary Blvd in Lauderhill, about eight minutes from the Sawgrass. Websites, WordPress, custom builds, marketing, and a little AI when it actually helps.</p>
             <p>When a project needs extra hands, we bring in senior specialists — without inventing a leadership grid or a headcount. That is the whole company story.</p>
           </div>
@@ -46,7 +46,7 @@ function AboutStory() {
 function FactStrip() {
   const facts = [
     { n: "2014", l: "Founded" },
-    { n: "Studio", l: "Fort Lauderdale" },
+    { n: "Office", l: "Fort Lauderdale" },
     { n: "Lauderhill", l: "4440 Inverrary Blvd" },
     { n: "5.0★", l: "Google rating" },
   ];
@@ -94,7 +94,7 @@ function AboutPage() {
   return (
     <PageShell active="about">
       <PageHero
-        kicker="The studio"
+        kicker="We"
         title='A Fort Lauderdale practice,<br/><span class="gradient-text">since 2014.</span>'
         sub="Royal Eagle. WordPress, custom sites, and marketing for South Florida businesses. 4440 Inverrary Blvd, Lauderhill."
       />
