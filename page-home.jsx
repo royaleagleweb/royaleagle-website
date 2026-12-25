@@ -12,20 +12,26 @@ const PAINS = [
   {
     say: "Missing calls and leads while you're working",
     fix: "When a call, text, or website form comes in, Grok, Claude, or ChatGPT can reply right away and help book the job. You stay with the work in front of you, and the customer is not left waiting.",
+    tools: ["gmail", "calendar", "chatgpt"],
   },
   {
     say: "Too many emails, follow-ups, and scheduling headaches",
     fix: "The same questions and appointment requests can be sorted and answered without you copying details from one place to another. You see what still needs a person, and the rest keeps moving.",
+    tools: ["gmail", "constantcontact", "claude"],
   },
   {
     say: "Want to use Grok, Claude, or ChatGPT—but don't know where to start",
     fix: "We set up Grok, Claude, and ChatGPT inside your business so they actually save you time every day. We connect them to the tools you already use, with custom add-ons built for the way you work.",
+    tools: ["grok", "claude", "chatgpt"],
   },
   {
     say: "Your website or marketing isn't bringing in enough business",
     fix: "We make the path from a visit to a call or a booked job easier to follow. The website, the follow-up, and the email after the visit work together so more people actually reach you.",
+    tools: ["wordpress", "googleads", "hubspot"],
   },
 ];
+
+const TOOL_STRIP = ["chatgpt", "claude", "grok", "googleads", "wordpress", "gmail", "calendar", "constantcontact", "hubspot", "salesforce"];
 
 const STORY = [
   { n: "1", t: "Customer reaches out", d: "A call, text, or website form comes in while you're busy." },
@@ -34,10 +40,10 @@ const STORY = [
 ];
 
 const HOME_SERVICES = [
-  { t: "AI & Everyday Automations", d: "Turn repetitive tasks and follow-ups into things that run on their own.", h: "/ai-services" },
-  { t: "Grok, Claude & ChatGPT for Your Business", d: "We connect AI and custom add-ons straight into the tools you already use.", h: "/ai-services" },
-  { t: "Marketing, Email & Websites", d: "Websites and email follow-ups built to turn visitors into calls and booked jobs.", h: "/web-design" },
-  { t: "Your Marketing & Tech Partner (Fractional CMO / CTO)", d: "A marketing and tech partner on your side—without hiring full-time. Clear advice on what's actually worth doing.", h: "/consulting" },
+  { t: "AI & Everyday Automations", d: "Turn repetitive tasks and follow-ups into things that run on their own.", h: "/ai-services", tools: ["gmail", "calendar", "chatgpt"] },
+  { t: "Grok, Claude & ChatGPT for Your Business", d: "We connect AI and custom add-ons straight into the tools you already use.", h: "/ai-services", tools: ["grok", "claude", "chatgpt"] },
+  { t: "Marketing, Email & Websites", d: "Websites and email follow-ups built to turn visitors into calls and booked jobs.", h: "/web-design", tools: ["wordpress", "googleads", "constantcontact"] },
+  { t: "Your Marketing & Tech Partner (Fractional CMO / CTO)", d: "A marketing and tech partner on your side—without hiring full-time. Clear advice on what's actually worth doing.", h: "/consulting", tools: ["hubspot", "salesforce", "googleads"] },
 ];
 
 const QUIZ_WHERE = [
@@ -141,16 +147,63 @@ function HeroSlide() {
         <p className="rx-trust">Rated 5.0 on Google · Est. 2014 · Free first conversation</p>
       </div>
       <ol className="rx-story">
-        {STORY.map(step => (
-          <li key={step.n}>
-            <span>{step.n}</span>
-            <div>
-              <strong>{step.t}</strong>
-              <p>{step.d}</p>
+        <li className="is-reach">
+          <span>1</span>
+          <div>
+            <strong>{STORY[0].t}</strong>
+            <p>{STORY[0].d}</p>
+            <div className="rx-live-row" aria-hidden="true">
+              <GlyphChip name="phone" label="Phone" live />
+              <GlyphChip name="text" label="Text" live />
+              <GlyphChip name="form" label="Web Form" live />
+              <ToolChip name="gmail" live />
             </div>
-          </li>
-        ))}
+          </div>
+        </li>
+        <li className="is-ai">
+          <span>2</span>
+          <div>
+            <strong>{STORY[1].t}</strong>
+            <p>{STORY[1].d}</p>
+            <div className="rx-ai-flow" aria-hidden="true">
+              <ToolChip name="chatgpt" live />
+              <i className="rx-ai-link"></i>
+              <ToolChip name="claude" live />
+              <i className="rx-ai-link"></i>
+              <ToolChip name="grok" live />
+            </div>
+          </div>
+        </li>
+        <li className="is-booked">
+          <span>3</span>
+          <div>
+            <strong>{STORY[2].t}</strong>
+            <p>{STORY[2].d}</p>
+            <div className="rx-live-row" aria-hidden="true">
+              <ToolChip name="calendar" live />
+              <span className="rx-chip rx-chip-check is-live"><Glyph name="check" size={15} /><em>Confirmed</em></span>
+            </div>
+          </div>
+        </li>
       </ol>
+    </section>
+  );
+}
+
+function ToolsStrip() {
+  const loop = TOOL_STRIP.concat(TOOL_STRIP);
+  return (
+    <section className="rx-tools" aria-labelledby="tools-title">
+      <p className="rx-tools-label" id="tools-title">Tools we connect & work with</p>
+      <div className="rx-tools-mask">
+        <div className="rx-tools-track">
+          {loop.map((name, i) => (
+            <span key={name + "-" + i} className="rx-tools-item" aria-hidden={i >= TOOL_STRIP.length ? "true" : undefined}>
+              <ToolChip name={name} />
+            </span>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
@@ -171,6 +224,9 @@ function ProblemsSlide() {
       </div>
       <div className="rx-problem-right" role="tabpanel">
         <p className="rx-fix">{pain.fix}</p>
+        <div className="rx-pain-tools" key={pain.say}>
+          {pain.tools.map(name => <ToolChip key={name} name={name} />)}
+        </div>
         <a href="#talk" className="rx-cta" data-cta="find-fit">Schedule a Consultation</a>
       </div>
     </section>
@@ -287,6 +343,9 @@ function ServicesSlide() {
       <div className="rx-svc-list">
         {HOME_SERVICES.map(s => (
           <a key={s.t} href={s.h}>
+            <span className="rx-svc-icons" aria-hidden="true">
+              {s.tools.map(name => <BrandMark key={name} name={name} size={18} />)}
+            </span>
             <strong>{s.t}</strong>
             <span>{s.d}</span>
           </a>
@@ -473,6 +532,7 @@ function HomePage() {
       <ShowcaseNav section={section} menuOpen={menuOpen} setMenuOpen={setMenuOpen}/>
       <main id="main" className="rx-stage">
         <HeroSlide/>
+        <ToolsStrip/>
         <ProblemsSlide/>
         <WorkSlide/>
         <QuizSlide/>

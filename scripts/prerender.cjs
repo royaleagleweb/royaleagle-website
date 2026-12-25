@@ -34,6 +34,7 @@ const LIBS = [
   "lib-ai.jsx",
   "lib-ai-areas.jsx",
   "lib-showcase.jsx",
+  "lib-marks.jsx",
   "preview-shared.jsx",
 ];
 
