@@ -45,6 +45,7 @@ function WordpressPage() {
         kicker="WordPress"
         title='WordPress web design<br/><span class="gradient-text">in Fort Lauderdale.</span>'
         sub={<>We build and maintain WordPress and Elementor sites. We are at 4440 Inverrary Blvd in Lauderhill. 754-233-4037. <span className="re-hub-trail"><a href="/services">Services</a> · <a href="/contractor-websites">Contractor websites</a> · <a href="/yacht-websites">Yacht websites</a> · <a href="/service?s=wordpress-elementor">WordPress and Elementor</a> · <a href="/work">Selected work</a></span></>}
+        tools={["wordpress", "googleads"]}
       />
 
       <section className="section">

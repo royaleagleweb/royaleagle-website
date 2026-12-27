@@ -196,6 +196,7 @@ function AiAreaPage({ slug }) {
         kicker={area.kicker}
         title={area.h1}
         sub={<>Serving {area.city} from 4440 Inverrary Blvd, Lauderhill. In person or online. No second office. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. Est. 2014. Rated 5.0 on Google.</>}
+        tools={["chatgpt", "claude", "grok", "gmail", "calendar"]}
         actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
       {area.sections.map(section => (

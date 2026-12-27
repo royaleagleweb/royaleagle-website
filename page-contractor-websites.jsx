@@ -45,6 +45,7 @@ function ContractorWebsitesPage() {
         kicker="Trades"
         title='Contractor websites<br/><span class="gradient-text">in Florida.</span>'
         sub={<>Construction, plumbing, and windows sites from Royal Eagle Web in South Florida — not a national contractor-marketing factory. 754-233-4037. <span className="re-hub-trail"><a href="/services">Services</a> · <a href="/wordpress">WordPress</a> · <a href="/yacht-websites">Yacht websites</a> · <a href="/case?s=florida-impact-windows">Florida Impact Windows</a> · <a href="/case?s=construction-95">Construction 95</a> · <a href="/work">Selected work</a></span></>}
+        tools={["wordpress", "googleads"]}
       />
 
       <section className="section">

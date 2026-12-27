@@ -91,50 +91,6 @@ function reduceMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-const MENU_LINKS = [
-  { t: "How We Help", h: "#problems" },
-  { t: "Real Work", h: "#work" },
-  { t: "Services", h: "#services" },
-  { t: "Contact", h: "#talk" },
-  { t: "AI Consulting", h: "/ai-services" },
-  { t: "Email Marketing", h: "/email-marketing" },
-  { t: "Web Design", h: "/web-design" },
-  { t: "About", h: "/about" },
-];
-
-function ShowcaseNav({ section, menuOpen, setMenuOpen }) {
-  const active = SECTIONS[section] ? SECTIONS[section].nav : "";
-  return (
-    <>
-      <header className="rx-top">
-        <a href="/" className="rx-brand">Royal Eagle Web</a>
-        <nav className="rx-links" aria-label="Homepage sections">
-          <a href="#problems" className={active === "help" ? "is-on" : ""}>How We Help</a>
-          <a href="#work" className={active === "work" ? "is-on" : ""}>Real Work</a>
-          <a href="#services" className={active === "services" ? "is-on" : ""}>Services</a>
-          <a href="#talk" className={active === "contact" ? "is-on" : ""}>Contact</a>
-        </nav>
-        <div className="rx-top-actions">
-          <a href="#talk" className="rx-cta rx-cta-line" data-cta="header">Schedule a Consultation</a>
-          <button type="button" className="rx-menu-btn" aria-expanded={menuOpen} aria-controls="rx-menu" onClick={() => setMenuOpen(v => !v)}>
-            {menuOpen ? "Close" : "Menu"}
-          </button>
-        </div>
-      </header>
-      <div id="rx-menu" className={`rx-overlay${menuOpen ? " is-open" : ""}`} hidden={!menuOpen}>
-        <nav aria-label="Site">
-          {MENU_LINKS.map(l => <a key={l.h} href={l.h} onClick={() => setMenuOpen(false)}>{l.t}</a>)}
-        </nav>
-        <p><a href="#talk" className="rx-cta" data-cta="menu" onClick={() => setMenuOpen(false)}>Schedule a Consultation</a></p>
-        <p className="rx-overlay-phone">
-          <a href="tel:+17542334037" data-cta="call">Call 754-233-4037</a>
-          <a href="sms:+17542334037" data-cta="text">Text 754-233-4037</a>
-        </p>
-      </div>
-    </>
-  );
-}
-
 function HeroSlide() {
   return (
     <section className="rx-slide rx-hero" id="hero" aria-labelledby="hero-title">
@@ -457,28 +413,8 @@ function ContactSlide() {
   );
 }
 
-function ShowcaseFooter() {
-  return (
-    <footer className="rx-foot">
-      <p>Royal Eagle Web, since 2014. Rated 5.0 on Google.</p>
-      <nav aria-label="Footer">
-        <a href="/ai-services">AI Consulting</a>
-        <a href="/consulting">Fractional CMO/CTO</a>
-        <a href="/email-marketing">Email Marketing</a>
-        <a href="/web-design">Web Design</a>
-        <a href="/work">Work</a>
-        <a href="/about">About</a>
-        <a href="/faq">FAQ</a>
-        <a href="/contact?interest=consultation" data-cta="footer">Schedule a Consultation</a>
-      </nav>
-      <p><a href="https://share.google/idV4zjUrBGsrRtZ19" target="_blank" rel="noopener">4440 Inverrary Blvd, Lauderhill, FL 33319</a> · <a href="tel:+17542334037">754-233-4037</a></p>
-    </footer>
-  );
-}
-
 function HomePage() {
   const [section, setSection] = React.useState(0);
-  const [menuOpen, setMenuOpen] = React.useState(false);
 
   React.useEffect(() => {
     applyPageSeo({
@@ -502,11 +438,11 @@ function HomePage() {
 
   React.useEffect(() => {
     document.body.classList.add("rx-home");
-    const onKey = (e) => { if (e.key === "Escape") setMenuOpen(false); };
-    window.addEventListener("keydown", onKey);
+    document.body.classList.add("rx-site");
+    if (typeof applyPalette === "function") applyPalette(PALETTES.kinetic, "kinetic");
     return () => {
       document.body.classList.remove("rx-home");
-      window.removeEventListener("keydown", onKey);
+      document.body.classList.remove("rx-site");
     };
   }, []);
 
@@ -529,7 +465,7 @@ function HomePage() {
     <div className="rx-root" data-slide={section}>
       <a href="#main" className="skip-link">Skip to content</a>
       <ShowcaseCanvas mode={MODES[section]} energy={0}/>
-      <ShowcaseNav section={section} menuOpen={menuOpen} setMenuOpen={setMenuOpen}/>
+      <Nav active="home"/>
       <main id="main" className="rx-stage">
         <HeroSlide/>
         <ToolsStrip/>
@@ -539,7 +475,7 @@ function HomePage() {
         <ServicesSlide/>
         <ContactSlide/>
       </main>
-      <ShowcaseFooter/>
+      <Footer/>
     </div>
   );
 }

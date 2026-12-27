@@ -68,7 +68,7 @@ function LocalServicePage() {
               </div>
             </div>
             <div className="sd-ctas">
-              <a href={`/contact?city=${city.slug}&svc=${svc.slug}`} className="btn btn-gold">Get a {city.n} quote</a>
+              <a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a>
               <a href="tel:+17542334037" className="btn btn-ghost">📞 754-233-4037</a>
             </div>
           </div>

@@ -50,6 +50,7 @@ function ConsultingPage() {
         kicker="Consulting"
         title='Fractional CMO, CTO,<br/><span class="gradient-text">and practical AI.</span>'
         sub={<>Royal Eagle Web, since 2014. Book a free consultation. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. <a href="/services">Services</a> · <a href="/web-design">Web design</a> · <a href="/work">Work</a> · <a href="/contact">Contact</a></>}
+        tools={["hubspot", "salesforce", "googleads"]}
         actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
 

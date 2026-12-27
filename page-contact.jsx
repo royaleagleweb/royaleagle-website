@@ -153,7 +153,7 @@ function ContactForm() {
               </label>
               {error && <p style={{ color: '#e55', fontSize: '0.9rem', margin: '0' }}>{error}</p>}
               <button type="submit" className="btn btn-gold" data-cta="contact-form" style={{ width: '100%', justifyContent: 'center' }} disabled={sending}>
-                {sending ? "Sending…" : "Send message"}
+                {sending ? "Sending…" : "Schedule a Consultation"}
                 {!sending && <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>}
               </button>
             </>
@@ -171,6 +171,7 @@ function ContactPage() {
         kicker="Start a project"
         title='Book a conversation.<br/><span class="gradient-text">We answer.</span>'
         sub="One short form or a phone call. Mon–Fri, 9am–6pm ET. roy@royaleagleweb.com · 754-233-4037."
+        actions={<div className="re-hero-ctas"><a href="#contact-name" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
       <ContactForm/>
       <section className="section contact-map-section">

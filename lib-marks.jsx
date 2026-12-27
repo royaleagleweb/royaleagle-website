@@ -119,3 +119,5 @@ function GlyphChip({ name, label, live }) {
     </span>
   );
 }
+
+Object.assign(window, { BrandMark, Glyph, ToolChip, GlyphChip, BRAND_MARKS, TOOL_LABELS });
