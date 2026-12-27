@@ -6,7 +6,7 @@ function ResourcesPage() {
       <PageHero
         kicker="Resources"
         title='Nothing to download<br/><span class="gradient-text">here.</span>'
-        sub="We do not publish a library of briefs, checklists, or calculators. If you want work, call the studio or start on Services."
+        sub="We do not publish a library of briefs, checklists, or calculators. If you want work, call us or start on Services."
       />
       <section className="section">
         <div className="kw-copy">

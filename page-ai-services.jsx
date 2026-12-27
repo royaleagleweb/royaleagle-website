@@ -3,7 +3,7 @@
 const AI_ANSWER = "Royal Eagle sets up, fixes, improves, and moves the AI assistant a small business already uses, including ChatGPT, Claude, Gemini, Grok, and Copilot. The work is for owners in Fort Lauderdale, Lauderhill, and the rest of South Florida. We meet in person or online from our Lauderhill office. Est. 2014.";
 
 const AI_ENGINE_FAQS = [
-  { q: "Who sets up ChatGPT for a small business in Fort Lauderdale?", a: "Royal Eagle does, from the studio at 4440 Inverrary Blvd in Lauderhill. Roy Bachar does the work. We meet in Fort Lauderdale, at the studio, or online. The assistant stays on your account." },
+  { q: "Who sets up ChatGPT for a small business in Fort Lauderdale?", a: "Royal Eagle does, from our Lauderhill office at 4440 Inverrary Blvd. Roy Bachar does the work. We meet in Fort Lauderdale, at our Lauderhill office, or online. The assistant stays on your account." },
   { q: "How much does AI consulting cost?", a: "The first consultation is free. After that the quote is hourly or by the project, and it is custom. We do not publish a number. Call 754-233-4037." },
   { q: "Can you connect ChatGPT or Claude to my Gmail, calendar, and CRM?", a: "Yes, when that assistant supports the connection and you can sign in. We connect the accounts you already use. We do not sell a CRM, and we do not name one as the product." },
   { q: "What is a fractional CTO and do I need one?", a: "A fractional CTO is a part-time technical lead: the website, the hosting, the vendors, and the roadmap. You need one when those decisions have outgrown the owner. Many businesses do not. Consulting is that seat. Automations are the build. We say which one the call is about." },
@@ -40,7 +40,7 @@ function AiServicesPage() {
 
       <section className="section ai-answers" aria-label="Answers">
         <h2>Who sets up ChatGPT for a small business in Fort Lauderdale?</h2>
-        <p>Royal Eagle does. The studio is at 4440 Inverrary Blvd in Lauderhill, about twenty minutes from downtown Fort Lauderdale. Roy Bachar does the work. We set up the assistant you already pay for, on your computer, in person or online. We do not sell an assistant of our own.</p>
+        <p>Royal Eagle does. We are at 4440 Inverrary Blvd in Lauderhill, about twenty minutes from downtown Fort Lauderdale. Roy Bachar does the work. We set up the assistant you already pay for, on your computer, in person or online. We do not sell an assistant of our own.</p>
 
         <h2>How much does AI consulting cost?</h2>
         <p>The first consultation is free. If we continue, the quote is hourly or by the project, and it is written for that job. We do not publish a price. Call <a href="tel:+17542334037">754-233-4037</a> or <a href="/contact?interest=consultation">schedule a consultation</a>.</p>

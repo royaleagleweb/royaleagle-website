@@ -3,7 +3,7 @@
 const DESIGN_FAQS = [
   {
     q: "Do you design websites in Fort Lauderdale?",
-    a: "Yes. The studio is at 4440 Inverrary Blvd in Lauderhill — Fort Lauderdale area — since 2014. Roy answers the phone.",
+    a: "Yes. We are at 4440 Inverrary Blvd in Lauderhill — Fort Lauderdale area — since 2014. Roy answers the phone.",
   },
   {
     q: "WordPress or a custom site?",
@@ -27,7 +27,7 @@ function WebDesignPage() {
   React.useEffect(() => {
     applyPageSeo({
       title: "Web Design Fort Lauderdale | Royal Eagle",
-      description: "Web design in Fort Lauderdale from a studio at 4440 Inverrary Blvd, Lauderhill. WordPress and custom sites since 2014. Rated 5.0 on Google. 754-233-4037.",
+      description: "Web design in Fort Lauderdale from our Lauderhill office at 4440 Inverrary Blvd, Lauderhill. WordPress and custom sites since 2014. Rated 5.0 on Google. 754-233-4037.",
       canonical: "web-design",
       keywords: "web design fort lauderdale, web designer fort lauderdale, website design fort lauderdale, south florida web design",
       breadcrumbs: [
@@ -37,7 +37,7 @@ function WebDesignPage() {
       ],
       service: {
         name: "Web design",
-        description: "Web design in Fort Lauderdale from a studio in Lauderhill. WordPress and custom sites since 2014.",
+        description: "Web design in Fort Lauderdale from our Lauderhill office in Lauderhill. WordPress and custom sites since 2014.",
       },
       faq: DESIGN_FAQS,
     });
@@ -48,22 +48,22 @@ function WebDesignPage() {
       <PageHero
         kicker="Web design"
         title='Web design<br/><span class="gradient-text">in Fort Lauderdale.</span>'
-        sub={<>A Fort Lauderdale studio, since 2014. WordPress and custom sites. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. <a href="/services">Services</a> · <a href="/wordpress">WordPress</a> · <a href="/contractor-websites">Contractor websites</a> · <a href="/yacht-websites">Yacht websites</a> · <a href="/work">Work</a> · <a href="/contact">Contact</a></>}
+        sub={<>Royal Eagle Web, since 2014. WordPress and custom sites. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. <a href="/services">Services</a> · <a href="/wordpress">WordPress</a> · <a href="/contractor-websites">Contractor websites</a> · <a href="/yacht-websites">Yacht websites</a> · <a href="/work">Work</a> · <a href="/contact">Contact</a></>}
       />
 
       <section className="section">
         <div className="section-head">
-          <div className="kicker"><span className="kicker-dot"></span>The studio</div>
+          <div className="kicker"><span className="kicker-dot"></span>Royal Eagle Web</div>
           <h2 className="section-title">A real address. A person on the line.</h2>
         </div>
         <div className="kw-copy">
-          <p>Royal Eagle is a Fort Lauderdale–area web studio at <strong>4440 Inverrary Blvd in Lauderhill</strong>. Founded in 2014. Roy Bachar does the work. When a project needs extra hands, we bring in specialists — and we say so.</p>
+          <p>Royal Eagle is a Fort Lauderdale–area practice at <strong>4440 Inverrary Blvd in Lauderhill</strong>. Founded in 2014. Roy Bachar does the work. When a project needs extra hands, we bring in specialists — and we say so.</p>
           <p>We design and build websites for South Florida businesses. Then we stay reachable. That is the whole offer. No invented headcount. No awards wall.</p>
         </div>
         <ul className="kw-list">
           <li><strong>WordPress</strong> When the people who will live in the site need to edit pages. See <a href="/wordpress">WordPress</a>.</li>
           <li><strong>Custom sites</strong> When a theme would fight the brand, or the job is not a CMS job.</li>
-          <li><strong>Care after launch</strong> Updates, backups, and small edits. A monthly conversation with the studio — not a factory plan.</li>
+          <li><strong>Care after launch</strong> Updates, backups, and small edits. A monthly conversation with we — not a factory plan.</li>
         </ul>
       </section>
 
@@ -73,7 +73,7 @@ function WebDesignPage() {
           <h2 className="section-title">Niches on the site. Not a roster we invented.</h2>
         </div>
         <div className="kw-copy">
-          <p>The portfolio already on this site is the proof — yachts, contractors, plumbing, impact windows, and two funding sites. Visit them. Then decide if the studio is a fit.</p>
+          <p>The portfolio already on this site is the proof — yachts, contractors, plumbing, impact windows, and two funding sites. Visit them. Then decide if we are a fit.</p>
           <p><a href="/contractor-websites">Contractor websites</a> · <a href="/yacht-websites">Yacht websites</a> · <a href="/work">Selected work</a> · <a href="/services">All services</a></p>
         </div>
       </section>

@@ -3,7 +3,7 @@
 const WP_FAQS = [
   {
     q: "Do you still build WordPress sites?",
-    a: "Yes. WordPress and Elementor are a regular part of the studio’s work — new sites and existing ones that need a grown-up looking after.",
+    a: "Yes. WordPress and Elementor are a regular part of our work — new sites and existing ones that need a grown-up looking after.",
   },
   {
     q: "Can our team update the site after launch?",
@@ -11,11 +11,11 @@ const WP_FAQS = [
   },
   {
     q: "Do you maintain WordPress after launch?",
-    a: "Yes. Updates, backups, and small content edits. A WordPress site is not finished the day it goes live. Call 754-233-4037 if you want the studio on the hook for that.",
+    a: "Yes. Updates, backups, and small content edits. A WordPress site is not finished the day it goes live. Call 754-233-4037 if you want we on the hook for that.",
   },
   {
     q: "Are you in Fort Lauderdale?",
-    a: "The studio is at 4440 Inverrary Blvd in Lauderhill — Fort Lauderdale area. Same time zone, a real address, a phone a person answers.",
+    a: "We are at 4440 Inverrary Blvd in Lauderhill — Fort Lauderdale area. Same time zone, a real address, a phone a person answers.",
   },
 ];
 
@@ -23,7 +23,7 @@ function WordpressPage() {
   React.useEffect(() => {
     applyPageSeo({
       title: "WordPress Web Design Fort Lauderdale | Royal Eagle",
-      description: "WordPress and Elementor sites from a Fort Lauderdale studio. Build and maintenance. 4440 Inverrary Blvd, Lauderhill. Rated 5.0 on Google. 754-233-4037.",
+      description: "WordPress and Elementor sites from Royal Eagle Web. Build and maintenance. 4440 Inverrary Blvd, Lauderhill. Rated 5.0 on Google. 754-233-4037.",
       canonical: "wordpress",
       keywords: "wordpress web design fort lauderdale, wordpress developer fort lauderdale, elementor, wordpress maintenance",
       breadcrumbs: [
@@ -33,7 +33,7 @@ function WordpressPage() {
       ],
       service: {
         name: "WordPress web design",
-        description: "WordPress and Elementor builds and maintenance from a Fort Lauderdale–area studio.",
+        description: "WordPress and Elementor builds and maintenance from a Fort Lauderdale–area practice.",
       },
       faq: WP_FAQS,
     });
@@ -44,7 +44,7 @@ function WordpressPage() {
       <PageHero
         kicker="WordPress"
         title='WordPress web design<br/><span class="gradient-text">in Fort Lauderdale.</span>'
-        sub={<>We build and maintain WordPress and Elementor sites. The studio is at 4440 Inverrary Blvd in Lauderhill. 754-233-4037. <span className="re-hub-trail"><a href="/services">Services</a> · <a href="/contractor-websites">Contractor websites</a> · <a href="/yacht-websites">Yacht websites</a> · <a href="/service?s=wordpress-elementor">WordPress and Elementor</a> · <a href="/work">Selected work</a></span></>}
+        sub={<>We build and maintain WordPress and Elementor sites. We are at 4440 Inverrary Blvd in Lauderhill. 754-233-4037. <span className="re-hub-trail"><a href="/services">Services</a> · <a href="/contractor-websites">Contractor websites</a> · <a href="/yacht-websites">Yacht websites</a> · <a href="/service?s=wordpress-elementor">WordPress and Elementor</a> · <a href="/work">Selected work</a></span></>}
       />
 
       <section className="section">
@@ -53,13 +53,13 @@ function WordpressPage() {
           <h2 className="section-title">Build it. Then keep it.</h2>
         </div>
         <div className="kw-copy">
-          <p>Royal Eagle is a Fort Lauderdale–area studio. <strong>WordPress is a real part of the work</strong> — new sites, Elementor builds, and the unglamorous care that keeps a site online after launch.</p>
-          <p>We do not publish a plugin catalog or a list of invented case metrics. If you need a WordPress site — or an existing one that needs looking after — call the studio.</p>
+          <p>Royal Eagle is a Fort Lauderdale–area practice. <strong>WordPress is a real part of the work</strong> — new sites, Elementor builds, and the unglamorous care that keeps a site online after launch.</p>
+          <p>We do not publish a plugin catalog or a list of invented case metrics. If you need a WordPress site — or an existing one that needs looking after — call us.</p>
         </div>
         <ul className="kw-list">
           <li><strong>New WordPress sites</strong> Including Elementor when it fits the editors who will live in the site.</li>
           <li><strong>Rebuilds</strong> When a theme has gotten away from you and the admin is no longer safe to touch.</li>
-          <li><strong>Hosting and email</strong> When you want one studio on the hook for the domain, the inbox, and the site.</li>
+          <li><strong>Hosting and email</strong> When you want one place on the hook for the domain, the inbox, and the site.</li>
         </ul>
       </section>
 
@@ -70,7 +70,7 @@ function WordpressPage() {
         </div>
         <div className="kw-copy">
           <p>A WordPress site is not done at launch. Core, themes, and plugins need updates. Backups need to exist. Someone has to notice when a form stops sending.</p>
-          <p>We offer that as ongoing care — a monthly conversation with the studio, not a productized factory. Small content edits are part of it. Larger work gets scoped.</p>
+          <p>We offer that as ongoing care — a monthly conversation with we, not a productized factory. Small content edits are part of it. Larger work gets scoped.</p>
           <p><a href="/service?s=maintenance">Maintenance</a> · <a href="/service?s=wordpress-elementor">WordPress / Elementor</a> · <a href="/work">Selected work</a></p>
         </div>
       </section>
@@ -80,7 +80,7 @@ function WordpressPage() {
           <div className="kicker"><span className="kicker-dot"></span>Work</div>
           <h2 className="section-title">Sites we shipped.</h2>
         </div>
-        <p className="kw-proof-note">We do not claim a CMS for a client unless we have verified it here. See the live sites on the work page — then decide if the studio is a fit.</p>
+        <p className="kw-proof-note">We do not claim a CMS for a client unless we have verified it here. See the live sites on the work page — then decide if we are a fit.</p>
         <p><a href="/work" className="btn btn-gold">Selected work</a></p>
       </section>
 

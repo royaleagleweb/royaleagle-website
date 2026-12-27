@@ -102,7 +102,7 @@ const LOCAL_BUSINESS_LD = {
   url: SITE.domain,
   logo: SITE.domain + "/logo.png",
   image: SITE.defaultOgImage,
-  description: "Hands-on web design, web development, marketing, and AI services for South Florida businesses. Fort Lauderdale–area studio in Lauderhill, founded 2014.",
+  description: "Hands-on web design, web development, marketing, and AI services for South Florida businesses. Fort Lauderdale–area practice in Lauderhill, founded 2014.",
   telephone: SITE.phone,
   email: SITE.email,
   foundingDate: SITE.founded,
@@ -186,7 +186,7 @@ function applyPageSeo(opts) {
 
   // Description
   const finalDesc = description ||
-    "Royal Eagle is a hands-on web design, web development, and digital marketing studio in the Fort Lauderdale area. Serving Broward, Miami-Dade, and Palm Beach since 2014. Rated 5.0 on Google.";
+    "Royal Eagle is a hands-on web design, web development, and digital marketing practice in the Fort Lauderdale area. Serving Broward, Miami-Dade, and Palm Beach since 2014. Rated 5.0 on Google.";
   setOrReplaceMeta("name", "description", finalDesc);
   if (keywords) setOrReplaceMeta("name", "keywords", keywords);
   if (noindex) {
@@ -219,12 +219,14 @@ function applyPageSeo(opts) {
     setJsonLd("breadcrumbs", {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
-      itemListElement: breadcrumbs.map((b, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        name: b.name,
-        item: b.url ? toCanonicalUrl(b.url) : undefined,
-      })),
+      itemListElement: breadcrumbs.map((b, i) => {
+        const entry = { "@type": "ListItem", position: i + 1, name: b.name };
+        const href = b.url || b.item;
+        // Every crumb except a URL-less current page needs item. The last crumb may omit it.
+        if (href && i < breadcrumbs.length - 1) entry.item = toCanonicalUrl(href);
+        else if (href && breadcrumbs.length === 1) entry.item = toCanonicalUrl(href);
+        return entry;
+      }),
     });
   }
 

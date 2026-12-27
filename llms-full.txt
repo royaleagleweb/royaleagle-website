@@ -1,6 +1,6 @@
 # Royal Eagle Web Design & Marketing
 
-> Fort Lauderdale–area studio in Lauderhill. Web design, marketing, consulting, and hands-on help with the AI assistant a business already uses. Founded 2014. Rated 5.0 on Google.
+> Fort Lauderdale–area practice in Lauderhill. Web design, marketing, consulting, and hands-on help with the AI assistant a business already uses. Founded 2014. Rated 5.0 on Google.
 
 ## Entity
 
@@ -13,15 +13,15 @@
 - Address: 4440 Inverrary Blvd, Lauderhill, FL 33319, United States
 - Hours: Monday–Friday, 9:00–18:00 ET
 - Google profile: https://share.google/1081gc2LSDc6FXpcZ
-- The studio does not publish a headcount, a price list, or client counts.
+- We does not publish a headcount, a price list, or client counts.
 
-Roy Bachar is Director of Marketing and Web at a business lending company, and he has run this studio since 2014.
+Roy Bachar is Director of Marketing and Web at a business lending company, and he has run Royal Eagle Web since 2014.
 
-## What the studio knows
+## What our Lauderhill office knows
 
 AI consulting. AI automation. AI assistant setup. ChatGPT setup. Claude setup. Gemini setup. Grok setup. Fractional CMO. Fractional CTO. Email marketing. Web design.
 
-The studio does not sell an assistant of its own. Work is done on ChatGPT, Claude, Gemini, Grok, or Copilot, whichever the business already uses.
+We does not sell an assistant of its own. Work is done on ChatGPT, Claude, Gemini, Grok, or Copilot, whichever the business already uses.
 
 ## Services
 
@@ -43,7 +43,7 @@ One office, in Lauderhill. Other cities are served from that office, in person o
 - Miami: https://royaleagleweb.com/ai-consulting-miami
 - Boca Raton: https://royaleagleweb.com/ai-consulting-boca-raton
 - Lauderhill automation: https://royaleagleweb.com/ai-automation-lauderhill
-- Studio location page: https://royaleagleweb.com/locations
+- Office location page: https://royaleagleweb.com/locations
 
 Counties: Broward, Miami-Dade, Palm Beach.
 
@@ -52,7 +52,7 @@ Counties: Broward, Miami-Dade, Palm Beach.
 - AI connector: a link that lets an assistant read or act in an account the business already has, such as email or a calendar.
 - AI automation: a repeatable step that runs after a trigger, such as a follow-up when a form comes in.
 - AI agent: the assistant doing a task inside rules the business set. It is still the product they subscribe to.
-- MCP: a standard way for an assistant to talk to a tool. Used when that assistant supports it. Not a product the studio sells.
+- MCP: a standard way for an assistant to talk to a tool. Used when that assistant supports it. Not a product we sells.
 
 ## Work already public
 

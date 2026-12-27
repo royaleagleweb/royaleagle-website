@@ -8,7 +8,7 @@ const CONSULTING_FAQS = [
   },
   {
     q: "Who does the work?",
-    a: "Roy Bachar. When a project needs extra hands, we bring in specialists and say so. The studio is still the same practice, at 4440 Inverrary Blvd in Lauderhill, since 2014.",
+    a: "Roy Bachar. When a project needs extra hands, we bring in specialists and say so. We are still the same practice, at 4440 Inverrary Blvd in Lauderhill, since 2014.",
   },
   {
     q: "Do you publish a price?",
@@ -20,7 +20,7 @@ const CONSULTING_FAQS = [
   },
   {
     q: "Is this only for Fort Lauderdale?",
-    a: "The studio is in Lauderhill, in the Fort Lauderdale area. Most of the work is in South Florida. Remote is fine when the project fits. Rated 5.0 on Google.",
+    a: "We are in Lauderhill, in the Fort Lauderdale area. Most of the work is in South Florida. Remote is fine when the project fits. Rated 5.0 on Google.",
   },
 ];
 
@@ -28,7 +28,7 @@ function ConsultingPage() {
   React.useEffect(() => {
     applyPageSeo({
       title: "Fractional CMO, CTO & AI Consulting | Royal Eagle",
-      description: "Fractional CMO, CTO, and AI consulting from a Fort Lauderdale studio at 4440 Inverrary Blvd, Lauderhill. Rated 5.0 on Google. 754-233-4037.",
+      description: "Fractional CMO, CTO, and AI consulting from Royal Eagle Web at 4440 Inverrary Blvd, Lauderhill. Rated 5.0 on Google. 754-233-4037.",
       canonical: "consulting",
       keywords: "fractional cmo fort lauderdale, fractional cto, ai consulting small business, marketing consulting south florida",
       breadcrumbs: [
@@ -38,7 +38,7 @@ function ConsultingPage() {
       ],
       service: {
         name: "Fractional CMO, CTO, and AI consulting",
-        description: "Fractional CMO, fractional CTO, and practical AI consulting from a Fort Lauderdale–area studio. Marketing strategy, technical oversight, and automations for small businesses.",
+        description: "Fractional CMO, fractional CTO, and practical AI consulting from a Fort Lauderdale–area practice. Marketing strategy, technical oversight, and automations for small businesses.",
       },
       faq: AI_FAQS.concat(CONSULTING_FAQS),
     });
@@ -49,14 +49,14 @@ function ConsultingPage() {
       <PageHero
         kicker="Consulting"
         title='Fractional CMO, CTO,<br/><span class="gradient-text">and practical AI.</span>'
-        sub={<>A Fort Lauderdale studio, since 2014. Book a free consultation. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. <a href="/services">Services</a> · <a href="/web-design">Web design</a> · <a href="/work">Work</a> · <a href="/contact">Contact</a></>}
+        sub={<>Royal Eagle Web, since 2014. Book a free consultation. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. <a href="/services">Services</a> · <a href="/web-design">Web design</a> · <a href="/work">Work</a> · <a href="/contact">Contact</a></>}
         actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
 
       <section className="section re-consult-people">
         <figure className="re-people-fig">
           <img src="images/people/workshop.webp" width="1280" height="854" alt="A facilitator pointing at notes during a working session" loading="lazy"/>
-          <figcaption>Stock photograph. Not the studio and not a client.</figcaption>
+          <figcaption>Stock photograph. Not us and not a client.</figcaption>
         </figure>
         <div>
           <div className="section-head">
@@ -64,9 +64,9 @@ function ConsultingPage() {
             <h2 className="section-title">The experience is not new. The offer is.</h2>
           </div>
           <div className="kw-copy">
-            <p>Royal Eagle is a Fort Lauderdale–area studio at <strong>4440 Inverrary Blvd in Lauderhill</strong>. Founded in 2014. Roy Bachar does the work. Rated 5.0 on Google.</p>
-            <p>Roy is Director of Marketing and Web at a business lending company, and he has run his own web and marketing businesses — including this studio. Consulting is that operator experience, offered part-time. Not a new agency with a new logo, and not a slide deck from someone who has never had to ship.</p>
-            <p>The studio still designs and builds websites. Consulting is for the owner who also needs someone in the marketing seat, the technical seat, or both. <a href="/ai-services">AI services</a>, <a href="/web-design">web design</a>, and <a href="/email-marketing">email marketing</a> stay their own pages.</p>
+            <p>Royal Eagle is a Fort Lauderdale–area practice at <strong>4440 Inverrary Blvd in Lauderhill</strong>. Founded in 2014. Roy Bachar does the work. Rated 5.0 on Google.</p>
+            <p>Roy is Director of Marketing and Web at a business lending company, and he has run his own web and marketing businesses — including Royal Eagle Web. Consulting is that operator experience, offered part-time. Not a new agency with a new logo, and not a slide deck from someone who has never had to ship.</p>
+            <p>We still design and build websites. Consulting is for the owner who also needs someone in the marketing seat, the technical seat, or both. <a href="/ai-services">AI services</a>, <a href="/web-design">web design</a>, and <a href="/email-marketing">email marketing</a> stay their own pages.</p>
           </div>
         </div>
       </section>
@@ -99,7 +99,7 @@ function ConsultingPage() {
         </div>
         <ul className="kw-list">
           <li><strong>Web and tech stack</strong> WordPress, a custom site, or neither. We will say which fits on the first call — not from a stack we are trying to place.</li>
-          <li><strong>Hosting and infrastructure</strong> Domain, hosting, DNS, and email. A person at the studio you can call when something breaks.</li>
+          <li><strong>Hosting and infrastructure</strong> Domain, hosting, DNS, and email. A person at our Lauderhill office you can call when something breaks.</li>
           <li><strong>Vendor and developer oversight</strong> Review the people building for you. Scope, quality, and whether the invoice matches the work.</li>
           <li><strong>Security basics</strong> Updates, backups, who has access, and passwords that should not live in a spreadsheet. This is not a compliance audit, and we do not sell a certification.</li>
           <li><strong>Roadmap</strong> What to build next, what to leave alone, and what can wait.</li>
