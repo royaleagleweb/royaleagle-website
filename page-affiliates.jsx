@@ -70,7 +70,7 @@ function AffiliatesPage() {
                 </div>
                 <label><span>Website or LinkedIn</span><input type="url" placeholder="https://..." value={fields.website} onChange={e => setFields({...fields, website: e.target.value})}/></label>
                 <label><span>Where will you promote our services?</span><textarea rows="3" placeholder="e.g. my newsletter, my agency referral pipeline, my consulting clients" value={fields.promo} onChange={e => setFields({...fields, promo: e.target.value})}></textarea></label>
-                {error && <p style={{ color: '#e55', fontSize: '0.9rem' }}>{error}</p>}
+                {error && <p style={{ color: '#fda4af', fontSize: '0.9rem' }}>{error}</p>}
                 <button type="submit" className="btn btn-gold" style={{ alignSelf: 'flex-start' }} disabled={sending}>{sending ? "Sending…" : "Submit application →"}</button>
               </form>
             );

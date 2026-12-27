@@ -151,7 +151,7 @@ function ContactForm() {
                 <span>Tell us a bit more</span>
                 <textarea id="contact-message" name="message" rows="5" placeholder="What are you trying to do? What's working? What isn't?" value={fields.message} onChange={e => setFields({...fields, message: e.target.value})}></textarea>
               </label>
-              {error && <p style={{ color: '#e55', fontSize: '0.9rem', margin: '0' }}>{error}</p>}
+              {error && <p style={{ color: '#fda4af', fontSize: '0.9rem', margin: '0' }}>{error}</p>}
               <button type="submit" className="btn btn-gold" data-cta="contact-form" style={{ width: '100%', justifyContent: 'center' }} disabled={sending}>
                 {sending ? "Sending…" : "Schedule a Consultation"}
                 {!sending && <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>}
