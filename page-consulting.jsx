@@ -49,16 +49,14 @@ function ConsultingPage() {
       <PageHero
         kicker="Consulting"
         title='Fractional CMO, CTO,<br/><span class="gradient-text">and practical AI.</span>'
-        sub={<>Royal Eagle Web, since 2014. Book a free consultation. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. <a href="/services">Services</a> · <a href="/web-design">Web design</a> · <a href="/work">Work</a> · <a href="/contact">Contact</a></>}
+        sub={<>Royal Eagle Web, since 2014. Book a free consultation. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>.</>}
         tools={["hubspot", "salesforce", "googleads"]}
         actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
 
+      {typeof QuickCallbackBar === "function" ? <QuickCallbackBar source="consulting" topic="Consultation" /> : null}
+
       <section className="section re-consult-people">
-        <figure className="re-people-fig">
-          <img src="images/people/workshop.webp" width="1280" height="854" alt="A facilitator pointing at notes during a working session" loading="lazy"/>
-          <figcaption>Stock photograph. Not us and not a client.</figcaption>
-        </figure>
         <div>
           <div className="section-head">
             <div className="kicker"><span className="kicker-dot"></span>The operator</div>
@@ -70,6 +68,16 @@ function ConsultingPage() {
             <p>We still design and build websites. Consulting is for the owner who also needs someone in the marketing seat, the technical seat, or both. <a href="/ai-services">AI services</a>, <a href="/web-design">web design</a>, and <a href="/email-marketing">email marketing</a> stay their own pages.</p>
           </div>
         </div>
+        {typeof FlowTrack === "function" ? (
+          <FlowTrack
+            label="Consulting seats"
+            steps={[
+              { t: "Marketing seat", d: "A fractional CMO for strategy, ads oversight, and the vendors already doing the work.", tools: ["googleads", "hubspot"] },
+              { t: "Technical seat", d: "A fractional CTO for the site, hosting, vendors, and what to build next.", tools: ["wordpress"] },
+              { t: "Practical AI", d: "ChatGPT, Claude, or Grok connected to the tools you already run, when that is worth doing.", tools: ["chatgpt", "claude", "grok"] },
+            ]}
+          />
+        ) : null}
       </section>
 
       <section className="section" id="fractional-cmo">

@@ -170,6 +170,7 @@ function Nav({ active }) {
                     className={`site-nav-top site-nav-dropbtn${l.keys.includes(active) ? " is-active" : ""}${drop === l.menu ? " is-open" : ""}`}
                     aria-expanded={drop === l.menu}
                     aria-controls={"nav-drop-" + l.menu}
+                    aria-current={l.keys.includes(active) ? "page" : undefined}
                     onClick={() => setDrop(drop === l.menu ? "" : l.menu)}
                   >
                     {l.t} <span aria-hidden="true">▾</span>
@@ -553,6 +554,7 @@ function PageShell({ active, children }) {
     };
     document.addEventListener("click", onClick);
     document.body.classList.add("rx-site");
+    if (typeof initMotion === "function") initMotion();
     return () => {
       document.removeEventListener("click", onClick);
       document.body.classList.remove("rx-site");

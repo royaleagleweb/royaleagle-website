@@ -36,7 +36,7 @@ function AiServicesPage() {
         title='Set up. Fix.<br/><span class="gradient-text">Improve. Move.</span>'
         sub={<>{AI_ANSWER} <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. Rated 5.0 on Google.</>}
         tools={["chatgpt", "claude", "grok", "gmail", "calendar"]}
-        actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a></div>}
+        actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation&topic=ai" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
 
       <section className="section ai-answers" aria-label="Answers">
@@ -65,6 +65,7 @@ function AiServicesPage() {
         </dl>
       </section>
 
+      {typeof QuickCallbackBar === "function" ? <QuickCallbackBar source="ai-services" topic="AI consulting" /> : null}
       <AiServices lead={false}/>
       <CTA sub="Tell us which assistant, and whether it needs a setup, a fix, an improvement, or a move. The first conversation is free. Rated 5.0 on Google."/>
     </PageShell>

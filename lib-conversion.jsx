@@ -242,4 +242,196 @@ function ComparisonTable() {
   );
 }
 
-Object.assign(window, { ServiceFinder, SocialProofFeed, ComparisonTable });
+const CONTACT_TOPICS = [
+  { id: "ai", label: "AI & Automations", service: "AI consulting", note: "I want help with AI and automations." },
+  { id: "email", label: "Email Marketing", service: "Email Marketing", note: "I want help with email marketing." },
+  { id: "web", label: "Website / WordPress", service: "Web Design", note: "I want help with a website or WordPress." },
+  { id: "unsure", label: "Not sure yet", service: "Consultation", note: "I'm not sure yet. I'd like a first conversation." },
+];
+
+const NEED_NOTES = {
+  leads: "I want AI to help answer leads faster.",
+  connect: "I want ChatGPT, Claude, or Grok connected to the tools I already use.",
+  admin: "I want help cleaning up repetitive admin.",
+  stuck: "I have an AI setup that is stuck and needs a fix.",
+};
+
+function topicFromQuery() {
+  try {
+    const q = new URLSearchParams(window.location.search);
+    const topic = q.get("topic");
+    const need = q.get("need");
+    if (topic && CONTACT_TOPICS.some(t => t.id === topic)) return topic;
+    if (need) return "ai";
+    if (q.get("interest") === "consultation" || q.get("where")) return "unsure";
+  } catch (e) {}
+  return "";
+}
+
+function noteFromQuery() {
+  try {
+    const q = new URLSearchParams(window.location.search);
+    if (q.get("message")) return q.get("message");
+    const need = q.get("need");
+    if (need && NEED_NOTES[need]) return NEED_NOTES[need];
+    const topic = CONTACT_TOPICS.find(t => t.id === q.get("topic"));
+    if (topic) return topic.note;
+  } catch (e) {}
+  return "";
+}
+
+function FlowTrack({ steps, label }) {
+  const [on, setOn] = React.useState(0);
+  const current = steps[on] || steps[0];
+  return (
+    <div className="re-work-flow" aria-label={label || "Workflow"}>
+      <ol className="re-work-flow-track">
+        {steps.map((step, i) => (
+          <li key={step.t} className={i === on ? "is-on" : ""}>
+            <button type="button" className="re-work-flow-step" aria-pressed={i === on} onClick={() => setOn(i)}>
+              <span className="re-work-flow-name">{step.t}</span>
+              {step.tools && step.tools.length ? (
+                <span className="re-work-flow-tools">
+                  {step.tools.map(name => (
+                    typeof ToolChip === "function" ? <ToolChip key={name} name={name} /> : <span key={name}>{name}</span>
+                  ))}
+                </span>
+              ) : null}
+            </button>
+          </li>
+        ))}
+      </ol>
+      <p className="re-work-flow-detail">{current.d}</p>
+    </div>
+  );
+}
+
+function WorkPreview({ limit }) {
+  const items = (typeof CASE_STUDIES !== "undefined" ? CASE_STUDIES : []).slice(0, limit || 6);
+  if (!items.length) return null;
+  return (
+    <div className="re-work-preview" aria-label="Live client websites">
+      {items.map(cs => (
+        <a key={cs.slug} href={cs.url} target="_blank" rel="noopener" className="re-work-preview-card">
+          {cs.shot ? <img src={cs.shot} alt={`${cs.brand} live website`} width="640" height="400" loading="lazy" /> : null}
+          <span>
+            <strong>{cs.brand}</strong>
+            <em>{cs.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</em>
+          </span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+function QuickCallbackBar({ source, topic }) {
+  const [fields, setFields] = React.useState({ name: "", reach: "" });
+  const [errors, setErrors] = React.useState({});
+  const [sending, setSending] = React.useState(false);
+  const [done, setDone] = React.useState(false);
+  const [error, setError] = React.useState("");
+
+  function validate(next = fields) {
+    const e = {};
+    if (next.name.trim().length < 2) e.name = "Add your name.";
+    const reach = next.reach.trim();
+    const digits = reach.replace(/\D/g, "");
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reach);
+    if (!reach) e.reach = "Add a phone number or email.";
+    else if (!emailOk && digits.length < 7) e.reach = "Use a phone number or an email we can reply to.";
+    return e;
+  }
+
+  async function handleSubmit(ev) {
+    ev.preventDefault();
+    const next = validate();
+    setErrors(next);
+    if (Object.keys(next).length) return;
+    setSending(true);
+    setError("");
+    const reach = fields.reach.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reach);
+    try {
+      const result = await submitForm({
+        _subject: `Callback request from ${fields.name} — Royal Eagle`,
+        name: fields.name.trim(),
+        email: emailOk ? reach : "",
+        phone: emailOk ? "" : reach,
+        service: topic || "Consultation",
+        message: `Quick callback from ${source || "a service page"}.`,
+        source: source || "service-page",
+      });
+      setSending(false);
+      if (result.success) {
+        setDone(true);
+        if (typeof trackEvent === "function") trackEvent("form_submit", { form: "callback", source: source || "service-page" });
+      } else {
+        setError("Something went wrong. Please try again or call 754-233-4037.");
+      }
+    } catch (err) {
+      setSending(false);
+      setError("Something went wrong. Please try again or call 754-233-4037.");
+    }
+  }
+
+  return (
+    <section className="re-callback" aria-labelledby={"callback-title-" + (source || "page")}>
+      <div className="re-callback-inner">
+        <div className="re-callback-copy">
+          <h2 id={"callback-title-" + (source || "page")}>Want a free call back?</h2>
+          <p>Leave a name and a phone or email. The first conversation is free. Or call <a href="tel:+17542334037">754-233-4037</a>.</p>
+        </div>
+        {done ? (
+          <p className="re-callback-done" role="status">Got it. We will reply within one business day. You can also call 754-233-4037.</p>
+        ) : (
+          <form className="re-callback-form" onSubmit={handleSubmit} noValidate>
+            <label htmlFor={"cb-name-" + (source || "page")}>
+              <span>Name</span>
+              <input
+                id={"cb-name-" + (source || "page")}
+                name="name"
+                type="text"
+                autoComplete="name"
+                value={fields.name}
+                aria-invalid={errors.name ? "true" : "false"}
+                onChange={e => setFields({ ...fields, name: e.target.value })}
+              />
+              {errors.name ? <span className="field-error">{errors.name}</span> : null}
+            </label>
+            <label htmlFor={"cb-reach-" + (source || "page")}>
+              <span>Phone or email</span>
+              <input
+                id={"cb-reach-" + (source || "page")}
+                name="reach"
+                type="text"
+                autoComplete="tel"
+                value={fields.reach}
+                aria-invalid={errors.reach ? "true" : "false"}
+                onChange={e => setFields({ ...fields, reach: e.target.value })}
+              />
+              {errors.reach ? <span className="field-error">{errors.reach}</span> : null}
+            </label>
+            <button type="submit" className="btn btn-gold" data-cta="callback" disabled={sending}>
+              {sending ? "Sending…" : "Schedule a Consultation"}
+            </button>
+            {error ? <p className="field-error" role="alert">{error}</p> : null}
+          </form>
+        )}
+      </div>
+    </section>
+  );
+}
+
+Object.assign(window, {
+  ServiceFinder,
+  SocialProofFeed,
+  ComparisonTable,
+  CONTACT_TOPICS,
+  NEED_NOTES,
+  topicFromQuery,
+  noteFromQuery,
+  FlowTrack,
+  WorkPreview,
+  QuickCallbackBar,
+  submitForm,
+});

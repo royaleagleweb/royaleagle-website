@@ -26,8 +26,11 @@ function ServicesHub() {
       <PageHero
         kicker="Services"
         title='Web, WordPress,<br/><span class="gradient-text">marketing, upkeep.</span>'
-        sub="The work we actually does. Start with web design, WordPress, contractor websites, or yacht websites — then the rest of the list."
+        sub="AI, automations, email, WordPress, and websites for South Florida businesses. Start with the page that matches the work."
+        tools={["chatgpt", "claude", "grok", "wordpress", "gmail"]}
+        actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
+      {typeof QuickCallbackBar === "function" ? <QuickCallbackBar source="services" topic="Consultation" /> : null}
       <section className="section" id="keyword-pages">
         <div className="section-head">
           <div className="kicker"><span className="kicker-dot"></span>Start here</div>

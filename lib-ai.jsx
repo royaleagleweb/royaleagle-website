@@ -10,10 +10,10 @@ const AI_FAQS = [
 ];
 
 const AI_VERBS = [
-  { n: "01", t: "Set up", d: "Get a business assistant running properly from day one. The account, the instructions, and the first workflows, on ChatGPT, Claude, Gemini, Grok, or Copilot." },
-  { n: "02", t: "Fix", d: "A connector that will not authorize. An automation that half-runs. A scheduled task that stopped. An integration that fails without saying so." },
-  { n: "03", t: "Improve", d: "Make it do much more of the real work. Custom instructions, skills and workflows, templates, and automations tied to the tools you already use." },
-  { n: "04", t: "Move", d: "From ChatGPT to Claude, or the other way. From an old Zapier zap to a direct connection. From spreadsheets or rented software into a system you own." },
+  { t: "Set up", d: "Get a business assistant running properly from day one. The account, the instructions, and the first workflows, on ChatGPT, Claude, Gemini, Grok, or Copilot.", tools: ["chatgpt", "claude", "grok"] },
+  { t: "Fix", d: "A connector that will not authorize. An automation that half-runs. A scheduled task that stopped. An integration that fails without saying so.", tools: ["gmail", "calendar"] },
+  { t: "Improve", d: "Make it do much more of the real work. Custom instructions, skills and workflows, templates, and automations tied to the tools you already use.", tools: ["chatgpt", "hubspot", "wordpress"] },
+  { t: "Move", d: "From ChatGPT to Claude, or the other way. From an old Zapier zap to a direct connection. From spreadsheets or rented software into a system you own.", tools: ["chatgpt", "claude"] },
 ];
 
 const AI_TABS = [
@@ -23,10 +23,45 @@ const AI_TABS = [
 ];
 
 const AI_STEPS = [
-  { n: "01", t: "Book a free consultation", d: "Call 754-233-4037 or use the contact page. The first conversation is free." },
-  { n: "02", t: "Meet in person in South Florida or online", d: "At our Lauderhill office, at your office, or on a call. You pick which one." },
-  { n: "03", t: "Hands-on work on your real accounts", d: "The assistant, the connections, and the workflows you actually use. Not a demo login." },
-  { n: "04", t: "You only pay when it's working", d: "We invoice when the setup is running. That is how the job is billed, not a warranty." },
+  { t: "Book a free consultation", d: "Call 754-233-4037 or use the contact page. The first conversation is free." },
+  { t: "Meet in person in South Florida or online", d: "At our Lauderhill office, at your office, or on a call. You pick which one." },
+  { t: "Hands-on work on your real accounts", d: "The assistant, the connections, and the workflows you actually use. Not a demo login." },
+  { t: "You only pay when it's working", d: "We invoice when the setup is running. That is how the job is billed, not a warranty." },
+];
+
+const AI_PLATE = [
+  {
+    id: "leads",
+    t: "Answer leads faster",
+    before: "A call, text, or website form comes in while you are with a customer. The person waiting does not hear back yet.",
+    after: "Grok, Claude, or ChatGPT can reply from the tools you already use, and a person still steps in when the conversation needs one.",
+    beforeTools: ["gmail"],
+    afterTools: ["chatgpt", "claude", "grok", "calendar"],
+  },
+  {
+    id: "connect",
+    t: "Connect ChatGPT / Claude / Grok to your tools",
+    before: "The assistant sits in its own window. Email, the calendar, and the website stay separate, so you still copy details by hand.",
+    after: "When the assistant you use allows it, we connect Gmail, Google Calendar, WordPress, HubSpot, or Salesforce — the accounts you already have.",
+    beforeTools: ["chatgpt"],
+    afterTools: ["chatgpt", "claude", "grok", "gmail", "calendar", "wordpress"],
+  },
+  {
+    id: "admin",
+    t: "Clean up repetitive admin",
+    before: "The same follow-ups, reminders, and inbox sorting eat the morning before the real work starts.",
+    after: "The repeat steps can run after a trigger, such as a form or a missed call. You see what still needs a person.",
+    beforeTools: ["gmail"],
+    afterTools: ["gmail", "calendar", "constantcontact"],
+  },
+  {
+    id: "stuck",
+    t: "Fix a setup that's stuck",
+    before: "A connector will not sign in. An automation half-runs. A scheduled task stopped, and nobody can tell why.",
+    after: "We work on the assistant and the accounts you already pay for, then show you what was broken and what now runs.",
+    beforeTools: ["claude"],
+    afterTools: ["claude", "gmail", "calendar"],
+  },
 ];
 
 const AI_INDUSTRIES = ["Yacht & Marine", "Contractors", "Impact Windows & Doors", "Plumbing", "Roofing", "Business Funding", "Real Estate", "Restaurants", "Law Firms", "Medical & Dental", "E-commerce", "Wholesale"];
@@ -63,6 +98,80 @@ function AiTabs() {
   );
 }
 
+function AiVerbFlow() {
+  return (
+    <ol className="ai-flow" aria-label="How we work with your assistant">
+      {AI_VERBS.map((v, i) => (
+        <li key={v.t} className="ai-flow-step" data-reveal>
+          <div className="ai-flow-rail" aria-hidden="true">
+            <span className="ai-flow-dot"></span>
+            {i < AI_VERBS.length - 1 ? <span className="ai-flow-line"></span> : null}
+          </div>
+          <div className="ai-flow-copy">
+            <h3>{v.t}</h3>
+            <p>{v.d}</p>
+            <div className="ai-flow-tools">
+              {v.tools.map(name => (
+                typeof ToolChip === "function" ? <ToolChip key={name} name={name} /> : <span key={name}>{name}</span>
+              ))}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function AiPlateSwitch() {
+  const [id, setId] = React.useState(AI_PLATE[0].id);
+  const current = AI_PLATE.find(item => item.id === id) || AI_PLATE[0];
+  return (
+    <div className="ai-plate">
+      <div className="ai-plate-head">
+        <h3 className="ai-subhead">What do you want AI to take off your plate?</h3>
+        <p>Pick the closest one. The picture on the right is the before and after, in plain English.</p>
+      </div>
+      <div className="ai-plate-switch" role="tablist" aria-label="What do you want AI to take off your plate?">
+        {AI_PLATE.map(item => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={item.id === id}
+            className={item.id === id ? "is-on" : ""}
+            onClick={() => setId(item.id)}
+          >
+            {item.t}
+          </button>
+        ))}
+      </div>
+      <div className="ai-plate-preview" role="tabpanel">
+        <article>
+          <p className="ai-plate-k">Before</p>
+          <p>{current.before}</p>
+          <div className="ai-flow-tools">
+            {current.beforeTools.map(name => (
+              typeof ToolChip === "function" ? <ToolChip key={name} name={name} /> : <span key={name}>{name}</span>
+            ))}
+          </div>
+        </article>
+        <article className="is-after">
+          <p className="ai-plate-k">After</p>
+          <p>{current.after}</p>
+          <div className="ai-flow-tools">
+            {current.afterTools.map(name => (
+              typeof ToolChip === "function" ? <ToolChip key={name} name={name} /> : <span key={name}>{name}</span>
+            ))}
+          </div>
+        </article>
+      </div>
+      <p className="re-next">
+        <a className="btn btn-gold" data-cta="ai-plate" href={"/contact?interest=consultation&topic=ai&need=" + current.id}>Schedule a Consultation</a>
+      </p>
+    </div>
+  );
+}
+
 function AiServices({ lead = true }) {
   const industryLine = (suffix) => AI_INDUSTRIES.map(name => <span key={name + suffix}>{name}</span>);
   return (
@@ -78,15 +187,8 @@ function AiServices({ lead = true }) {
         )}
         {!lead && <h2 id="ai-services-title" className="visually-hidden">Set up, fix, improve, and move</h2>}
 
-        <div className="ai-verbs">
-          {AI_VERBS.map((v, i) => (
-            <article key={v.t} className="ai-verb" style={{ animationDelay: (i * 70) + "ms" }} data-reveal>
-              <span>{v.n}</span>
-              <h3>{v.t}</h3>
-              <p>{v.d}</p>
-            </article>
-          ))}
-        </div>
+        <AiVerbFlow/>
+        <AiPlateSwitch/>
 
         <div className="ai-mid">
           <div>
@@ -116,11 +218,10 @@ function AiServices({ lead = true }) {
 
         <div className="ai-how">
           <p className="re-band-k">How it works</p>
-          <h3 className="ai-subhead">Four steps.</h3>
-          <ol className="ai-steps">
+          <h3 className="ai-subhead">From the first call to a setup that runs.</h3>
+          <ol className="ai-how-flow">
             {AI_STEPS.map(s => (
-              <li key={s.n}>
-                <span>{s.n}</span>
+              <li key={s.t}>
                 <h3>{s.t}</h3>
                 <p>{s.d}</p>
               </li>
@@ -161,7 +262,7 @@ function AiServices({ lead = true }) {
             ))}
           </div>
         </div>
-        <p className="re-next"><a className="btn btn-gold" data-cta="fix-ai" href="/contact?interest=consultation">Fix my AI setup</a></p>
+        <p className="re-next"><a className="btn btn-gold" data-cta="fix-ai" href="/contact?interest=consultation&topic=ai&need=stuck">Fix my AI setup</a></p>
       </div>
     </section>
   );
