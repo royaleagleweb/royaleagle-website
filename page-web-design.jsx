@@ -49,6 +49,7 @@ function WebDesignPage() {
         kicker="Web design"
         title='Web design<br/><span class="gradient-text">in Fort Lauderdale.</span>'
         sub={<>Royal Eagle Web, since 2014. WordPress and custom sites. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. <a href="/services">Services</a> · <a href="/wordpress">WordPress</a> · <a href="/contractor-websites">Contractor websites</a> · <a href="/yacht-websites">Yacht websites</a> · <a href="/work">Work</a> · <a href="/contact">Contact</a></>}
+        tools={["wordpress", "googleads"]}
       />
 
       <section className="section">

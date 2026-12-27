@@ -35,6 +35,7 @@ function AiServicesPage() {
         kicker="AI services"
         title='Set up. Fix.<br/><span class="gradient-text">Improve. Move.</span>'
         sub={<>{AI_ANSWER} <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. Rated 5.0 on Google.</>}
+        tools={["chatgpt", "claude", "grok", "gmail", "calendar"]}
         actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
 

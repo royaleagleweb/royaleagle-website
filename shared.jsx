@@ -1,23 +1,25 @@
-// Shared chrome — mega-menu nav + sitemap footer + page shell
+// Shared chrome — v17 dark kinetic nav, mega-menus, footer, page shell
 
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-  "palette": "atelier"
+  "palette": "kinetic"
 }/*EDITMODE-END*/;
 
-const ATELIER = { bg: "#FFFFFF", bg2: "#FFFFFF", surface: "#FFFFFF", ink: "#111111", inkDim: "#4A4A4A", gold: "#111111", goldHi: "#111111", accent: "#1A2744", line: "rgba(17,17,17,0.12)" };
+const KINETIC = { bg: "#050711", bg2: "#080c1c", surface: "#0c1226", ink: "#f8fafc", inkDim: "#94a3b8", gold: "#f8fafc", goldHi: "#ffffff", accent: "#60a5fa", line: "rgba(148,163,184,0.16)" };
 
 const PALETTES = {
-  atelier: ATELIER,
-  light: ATELIER,
-  midnight: ATELIER,
-  obsidian: ATELIER,
-  imperial: ATELIER,
+  kinetic: KINETIC,
+  atelier: KINETIC,
+  light: KINETIC,
+  midnight: KINETIC,
+  obsidian: KINETIC,
+  imperial: KINETIC,
 };
 
 function applyPalette(p, name) {
   const r = document.documentElement;
-  if (name) r.setAttribute('data-pal', name);
-  Object.entries({ '--bg': p.bg, '--bg2': p.bg2, '--surface': p.surface, '--ink': p.ink, '--ink-dim': p.inkDim, '--gold': p.gold, '--gold-hi': p.goldHi, '--accent': p.accent, '--accent-hi': '#111111', '--line': p.line }).forEach(([k, v]) => r.style.setProperty(k, v));
+  r.setAttribute("data-pal", name || "kinetic");
+  r.style.colorScheme = "dark";
+  Object.entries({ "--bg": p.bg, "--bg2": p.bg2, "--surface": p.surface, "--ink": p.ink, "--ink-dim": p.inkDim, "--gold": p.gold, "--gold-hi": p.goldHi, "--accent": p.accent, "--accent-hi": "#93c5fd", "--line": p.line }).forEach(([k, v]) => r.style.setProperty(k, v));
 }
 
 const EagleCrest = ({ size = 280, glow = false }) => (
@@ -36,8 +38,8 @@ const EagleCrest = ({ size = 280, glow = false }) => (
 );
 
 const EagleMark = () => (
-  <svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true">
-    <g fill="#0A5CFF">
+  <svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true">
+    <g fill="#93c5fd">
       <path d="M20 6 L17 11 L22 12 L20 16 L25 17 L20 22 L26 21 L24 26 L20 25 L16 26 L14 21 L20 22 L15 17 L20 16 L18 12 L23 11 Z" transform="scale(1.2) translate(-3 -2)"/>
     </g>
   </svg>
@@ -46,30 +48,51 @@ const EagleMark = () => (
 function BrandLockup() {
   return (
     <span className="brand-lockup">
+      <span className="rx-brand-dot" aria-hidden="true"></span>
       <span className="brand-name">Royal Eagle Web</span>
     </span>
   );
 }
+
+function NavMark({ name }) {
+  if (typeof BrandMark === "function") return <BrandMark name={name} size={18} />;
+  return null;
+}
+
+const SERVICE_MENU = [
+  { t: "AI services", d: "Set up ChatGPT, Claude, or Grok for daily work.", h: "/ai-services", tools: ["chatgpt", "claude", "grok"] },
+  { t: "Consulting", d: "A marketing and tech partner, without hiring full-time.", h: "/consulting", tools: ["hubspot", "salesforce", "googleads"] },
+  { t: "Email marketing", d: "Newsletters and follow-ups people asked to receive.", h: "/email-marketing", tools: ["gmail", "constantcontact", "hubspot"] },
+  { t: "Web design", d: "A website that makes it easy to call or book.", h: "/web-design", tools: ["wordpress", "googleads"] },
+  { t: "WordPress", d: "WordPress sites you can update, plus care after launch.", h: "/wordpress", tools: ["wordpress"] },
+  { t: "Contractor websites", d: "Sites for construction, plumbing, and windows businesses.", h: "/contractor-websites", tools: ["wordpress", "googleads"] },
+  { t: "Yacht websites", d: "The same kind of site we built for Doctor Yachts.", h: "/yacht-websites", tools: ["wordpress"] },
+  { t: "All services", d: "The full list of work we take on.", h: "/services", tools: ["wordpress", "gmail", "chatgpt"] },
+];
+
+const AREA_MENU = [
+  { t: "Lauderhill office", d: "4440 Inverrary Blvd. This is the only office.", h: "/locations" },
+  { t: "Fort Lauderdale", d: "AI consulting for Fort Lauderdale, from Lauderhill.", h: "/ai-consulting-fort-lauderdale" },
+  { t: "Miami", d: "Same practice. No second Miami address.", h: "/ai-consulting-miami" },
+  { t: "Boca Raton", d: "AI consulting for Boca Raton businesses.", h: "/ai-consulting-boca-raton" },
+  { t: "Lauderhill automation", d: "Everyday automations from the Lauderhill office.", h: "/ai-automation-lauderhill" },
+];
 
 const NAV_LINKS = [
   {
     t: "Services",
     h: "/services",
     keys: ["services", "service", "consulting", "ai-services", "email-marketing", "web-design", "wordpress", "contractor-websites", "yacht-websites"],
-    children: [
-      { t: "All services", h: "/services" },
-      { t: "AI services", h: "/ai-services" },
-      { t: "Consulting", h: "/consulting" },
-      { t: "Email marketing", h: "/email-marketing" },
-      { t: "Web design", h: "/web-design" },
-      { t: "WordPress", h: "/wordpress" },
-      { t: "Contractor websites", h: "/contractor-websites" },
-      { t: "Yacht websites", h: "/yacht-websites" },
-    ],
+    menu: "services",
   },
-  { t: "Work", h: "/work", keys: ["work", "case-studies", "portfolio"] },
+  { t: "Real Work", h: "/work", keys: ["work", "case-studies", "portfolio"] },
+  {
+    t: "Areas",
+    h: "/locations",
+    keys: ["regions", "locations", "ai-consulting-fort-lauderdale", "ai-consulting-miami", "ai-consulting-boca-raton", "ai-automation-lauderhill"],
+    menu: "areas",
+  },
   { t: "About", h: "/about", keys: ["about", "our-story", "team"] },
-  { t: "Process", h: "/#process", keys: ["process"] },
   { t: "Contact", h: "/contact", keys: ["contact"] },
 ];
 
@@ -81,92 +104,148 @@ function trackEvent(name, params) {
 
 function Nav({ active }) {
   const [open, setOpen] = React.useState(false);
+  const [drop, setDrop] = React.useState("");
   const [condensed, setCondensed] = React.useState(false);
-  const [pulse, setPulse] = React.useState(false);
-  const [section, setSection] = React.useState("");
-  const pulsed = React.useRef(false);
+  const closeTimer = React.useRef(null);
+
+  function openDrop(name) {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setDrop(name);
+  }
+  function closeDropSoon() {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setDrop(""), 140);
+  }
+
   React.useEffect(() => {
     document.body.classList.toggle("nav-lock", open);
-    return () => document.body.classList.remove("nav-lock");
+    document.body.classList.toggle("rx-lock", open);
+    return () => {
+      document.body.classList.remove("nav-lock");
+      document.body.classList.remove("rx-lock");
+    };
   }, [open]);
   React.useEffect(() => {
-    const onScroll = () => {
-      setCondensed(window.scrollY > 12);
-    };
+    const onScroll = () => setCondensed(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    const hero = document.querySelector(".v7-hero, .v5-hero, .page-hero");
-    let obs;
-    if (hero) {
-      obs = new IntersectionObserver(([entry]) => {
-        if (!pulsed.current && !entry.isIntersecting && window.scrollY > 80) {
-          pulsed.current = true;
-          setPulse(true);
-        }
-      }, { threshold: 0 });
-      obs.observe(hero);
-    }
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  React.useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        setDrop("");
+      }
+    };
+    const onPointer = (e) => {
+      if (!e.target.closest || !e.target.closest(".site-nav")) setDrop("");
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (obs) obs.disconnect();
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
     };
   }, []);
-  React.useEffect(() => {
-    if (!document.querySelector(".v8-hero")) return;
-    const names = { work: "work", process: "process", about: "about", talk: "contact" };
-    const watched = Object.keys(names).map(id => document.getElementById(id)).filter(Boolean);
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if (entry.isIntersecting) setSection(names[entry.target.id]); });
-    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
-    watched.forEach(el => spy.observe(el));
-    return () => spy.disconnect();
-  }, []);
-  React.useEffect(() => {
-    const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+
   return (
     <>
-      <nav className={`site-nav${condensed ? " is-condensed" : ""}`} aria-label="Primary">
+      <header className={`site-nav rx-site-nav${condensed ? " is-condensed" : ""}${drop ? " has-drop-open" : ""}`}>
         <div className="site-nav-inner">
-          <a href="/" className="brand">
-            <EagleMark/>
+          <a href="/" className="brand rx-brand-lockup">
             <BrandLockup/>
           </a>
-          <div className="site-nav-links">
+          <nav className="site-nav-links" aria-label="Primary">
             {NAV_LINKS.map(l => (
-              <div key={l.t} className={l.children ? "site-nav-item has-drop" : "site-nav-item"}>
-                <a href={l.h} className={`site-nav-top${l.keys.includes(active) ? " is-active" : ""}${section && section === ({ Work: "work", Process: "process", About: "about", Contact: "contact" }[l.t]) ? " is-section" : ""}`} aria-current={l.keys.includes(active) ? "page" : undefined}>{l.t}</a>
-                {l.children && (
-                  <div className="site-nav-drop">
-                    {l.children.map(c => (
-                      <a key={c.h} href={c.h}>{c.t}</a>
-                    ))}
+              <div
+                key={l.t}
+                className={l.menu ? "site-nav-item has-drop" : "site-nav-item"}
+                onMouseEnter={() => l.menu && openDrop(l.menu)}
+                onMouseLeave={() => l.menu && closeDropSoon()}
+              >
+                {l.menu ? (
+                  <button
+                    type="button"
+                    className={`site-nav-top site-nav-dropbtn${l.keys.includes(active) ? " is-active" : ""}${drop === l.menu ? " is-open" : ""}`}
+                    aria-expanded={drop === l.menu}
+                    aria-controls={"nav-drop-" + l.menu}
+                    onClick={() => setDrop(drop === l.menu ? "" : l.menu)}
+                  >
+                    {l.t} <span aria-hidden="true">▾</span>
+                  </button>
+                ) : (
+                  <a href={l.h} className={`site-nav-top${l.keys.includes(active) ? " is-active" : ""}`} aria-current={l.keys.includes(active) ? "page" : undefined}>{l.t}</a>
+                )}
+                {l.menu === "services" && (
+                  <div id="nav-drop-services" className={`site-nav-mega${drop === "services" ? " is-open" : ""}`} hidden={drop !== "services"}>
+                    <p className="site-nav-mega-k">What we do</p>
+                    <div className="site-nav-mega-grid">
+                      {SERVICE_MENU.map(item => (
+                        <a key={item.h} href={item.h} className="site-nav-mega-item">
+                          <span className="site-nav-mega-head">
+                            <strong>{item.t}</strong>
+                            <span className="site-nav-mega-marks" aria-hidden="true">
+                              {item.tools.map(name => <NavMark key={name} name={name} />)}
+                            </span>
+                          </span>
+                          <span>{item.d}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {l.menu === "areas" && (
+                  <div id="nav-drop-areas" className={`site-nav-mega site-nav-mega-areas${drop === "areas" ? " is-open" : ""}`} hidden={drop !== "areas"}>
+                    <p className="site-nav-mega-k">South Florida</p>
+                    <div className="site-nav-mega-grid">
+                      {AREA_MENU.map(item => (
+                        <a key={item.h} href={item.h} className="site-nav-mega-item">
+                          <strong>{item.t}</strong>
+                          <span>{item.d}</span>
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>
             ))}
+          </nav>
+          <div className="site-nav-actions">
+            <a href="/contact?interest=consultation" className="site-nav-cta" data-cta="header">Schedule a Consultation</a>
+            <button
+              type="button"
+              className={`rx-menu-btn${open ? " is-open" : ""}`}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="site-menu-drawer"
+              onClick={() => setOpen(v => !v)}
+            >
+              {open ? "Close" : "Menu"}
+            </button>
           </div>
-          <a href="/contact?interest=consultation" className={`site-nav-cta${pulse ? " is-pulse" : ""}`} data-cta="header">Schedule a Consultation</a>
-          <button
-            type="button"
-            className={`nav-burger ${open ? "is-open" : ""}`}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen(v => !v)}
-          >
-            <span></span>
-          </button>
         </div>
-      </nav>
-      <div className={`nav-drawer ${open ? "is-open" : ""}`} hidden={!open}>
-        {NAV_LINKS.flatMap(l => l.children ? l.children : [{ t: l.t, h: l.h }]).map(l => (
-          <a key={l.t} href={l.h} onClick={() => setOpen(false)}>{l.t}</a>
-        ))}
+      </header>
+      <div id="site-menu-drawer" className={`nav-drawer rx-drawer${open ? " is-open" : ""}`} hidden={!open}>
+        <nav aria-label="Site">
+          <p className="rx-drawer-k">Services</p>
+          {SERVICE_MENU.map(item => (
+            <a key={item.h} href={item.h} onClick={() => setOpen(false)}>{item.t}</a>
+          ))}
+          <p className="rx-drawer-k">Areas</p>
+          {AREA_MENU.map(item => (
+            <a key={item.h} href={item.h} onClick={() => setOpen(false)}>{item.t}</a>
+          ))}
+          <p className="rx-drawer-k">More</p>
+          <a href="/work" onClick={() => setOpen(false)}>Real Work</a>
+          <a href="/about" onClick={() => setOpen(false)}>About</a>
+          <a href="/faq" onClick={() => setOpen(false)}>FAQ</a>
+          <a href="/contact" onClick={() => setOpen(false)}>Contact</a>
+        </nav>
         <a href="/contact?interest=consultation" className="nav-drawer-call" data-cta="header" onClick={() => setOpen(false)}>Schedule a Consultation</a>
-        <a href="tel:+17542334037" className="nav-drawer-phone" data-cta="call" onClick={() => setOpen(false)}>Call 754-233-4037</a>
-        <a href="sms:+17542334037" className="nav-drawer-phone" data-cta="text" onClick={() => setOpen(false)}>Text 754-233-4037</a>
+        <p className="rx-drawer-phone">
+          <a href="tel:+17542334037" data-cta="call" onClick={() => setOpen(false)}>Call or text 754-233-4037</a>
+        </p>
       </div>
     </>
   );
@@ -174,54 +253,43 @@ function Nav({ active }) {
 
 function Footer() {
   const cols = [
-    { title: "Practice", links: [
-      { t: "Work", h: "/work" },
-      { t: "About", h: "/about" },
-      { t: "Consulting", h: "/consulting" },
-      { t: "Contact", h: "/contact" },
-      { t: "FAQ", h: "/faq" },
-    ]},
     { title: "Services", links: [
       { t: "All services", h: "/services" },
       { t: "AI services", h: "/ai-services" },
+      { t: "Consulting", h: "/consulting" },
       { t: "Email marketing", h: "/email-marketing" },
       { t: "Web design", h: "/web-design" },
       { t: "WordPress", h: "/wordpress" },
-      { t: "Contractor websites", h: "/contractor-websites" },
-      { t: "Yacht websites", h: "/yacht-websites" },
     ]},
-    { title: "AI areas", links: [
-      { t: "AI services", h: "/ai-services" },
+    { title: "Areas", links: [
+      { t: "Lauderhill", h: "/locations" },
       { t: "Fort Lauderdale", h: "/ai-consulting-fort-lauderdale" },
       { t: "Miami", h: "/ai-consulting-miami" },
       { t: "Boca Raton", h: "/ai-consulting-boca-raton" },
       { t: "Lauderhill automation", h: "/ai-automation-lauderhill" },
     ]},
-    { title: "More", links: [
-      { t: "Testimonials", h: "/testimonials" },
-      { t: "Pricing", h: "/pricing" },
-      { t: "Where we work", h: "/locations" },
+    { title: "Company", links: [
+      { t: "Real Work", h: "/work" },
+      { t: "About", h: "/about" },
+      { t: "FAQ", h: "/faq" },
+      { t: "Contact", h: "/contact" },
       { t: "Sitemap", h: "/sitemap" },
-      { t: "Privacy", h: "/legal?s=privacy" },
-      { t: "Terms", h: "/legal?s=terms" },
     ]},
   ];
   return (
-    <footer className="site-foot">
+    <footer className="site-foot rx-site-foot">
       <div className="site-foot-grid">
         <div className="site-foot-brand">
-          <a href="/" className="brand">
-            <EagleMark/>
+          <a href="/" className="brand rx-brand-lockup">
             <BrandLockup/>
           </a>
-          <p>Royal Eagle Web, since 2014. Rated 5.0 on Google.</p>
+          <p>Royal Eagle Web</p>
+          <p>Rated 5.0 on Google · Est. 2014 · Free first conversation</p>
           <a className="site-foot-cta" href="/contact?interest=consultation" data-cta="footer">Schedule a Consultation</a>
           <address>
-            <a href="https://share.google/idV4zjUrBGsrRtZ19" target="_blank" rel="noopener">4440 Inverrary Blvd<br/>Lauderhill, FL 33319</a>
-            <a href="tel:+17542334037" data-cta="call">Call 754-233-4037</a>
-            <a href="sms:+17542334037" data-cta="text">Text 754-233-4037</a>
+            <a href="https://share.google/idV4zjUrBGsrRtZ19" target="_blank" rel="noopener">4440 Inverrary Blvd, Lauderhill, FL 33319</a>
+            <a href="tel:+17542334037" data-cta="call">Call or text 754-233-4037</a>
             <a href="mailto:roy@royaleagleweb.com">roy@royaleagleweb.com</a>
-            <span>Mon–Fri, 9–6 ET</span>
           </address>
         </div>
         {cols.map(col => (
@@ -236,7 +304,7 @@ function Footer() {
         ))}
       </div>
       <div className="site-foot-legal">
-        <span>© 2026 Royal Eagle</span>
+        <span>© 2026 Royal Eagle Web</span>
         <a href="/legal?s=privacy">Privacy</a>
         <a href="/legal?s=terms">Terms</a>
         <a href="/sitemap">Sitemap</a>
@@ -245,7 +313,20 @@ function Footer() {
   );
 }
 
-function PageHero({ kicker, title, sub, eyebrow, actions }) {
+function ToolRow({ tools, label }) {
+  if (!tools || !tools.length) return null;
+  return (
+    <div className="rx-tool-row" aria-label={label || "Tools we work with"}>
+      {tools.map(name => (
+        typeof ToolChip === "function"
+          ? <ToolChip key={name} name={name} />
+          : <span key={name} className="rx-chip">{name}</span>
+      ))}
+    </div>
+  );
+}
+
+function PageHero({ kicker, title, sub, eyebrow, actions, tools }) {
   return (
     <section className="page-hero">
       <div className="hero-bg">
@@ -254,10 +335,15 @@ function PageHero({ kicker, title, sub, eyebrow, actions }) {
       </div>
       <div className="page-hero-inner">
         {eyebrow && <div className="page-hero-eyebrow">{eyebrow}</div>}
-        <div className="kicker"><span className="kicker-dot"></span>{kicker}</div>
+        {kicker ? <p className="page-hero-kicker">{kicker}</p> : null}
         <h1 className="page-hero-title" dangerouslySetInnerHTML={{ __html: title }}></h1>
         <p className="page-hero-sub">{sub}</p>
-        {actions}
+        {tools ? <ToolRow tools={tools} /> : null}
+        {actions || (
+          <div className="re-hero-ctas">
+            <a href="/contact?interest=consultation" className="btn btn-gold" data-cta="hero">Schedule a Consultation</a>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -466,28 +552,29 @@ function PageShell({ active, children }) {
       if (el) trackEvent("cta_click", { cta: el.getAttribute("data-cta") });
     };
     document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    document.body.classList.add("rx-site");
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.body.classList.remove("rx-site");
+    };
   }, []);
-  React.useEffect(() => { applyPalette(PALETTES.atelier, "atelier"); }, []);
+  React.useEffect(() => { applyPalette(PALETTES.kinetic, "kinetic"); }, []);
   return (
-    <>
+    <div className="rx-root rx-page">
       <a href="#main" className="skip-link">Skip to content</a>
-      <ScrollProgress/>
-      <CustomCursor/>
+      {typeof ShowcaseCanvas === "function" ? <ShowcaseCanvas mode="nebula" energy={0}/> : null}
       <Nav active={active}/>
       <main id="main">{children}</main>
       <Footer/>
-      <FloatingCTA/>
       <div className="re-mobile-bar">
         <a href="tel:+17542334037" data-cta="call">Call 754-233-4037</a>
         <a href="/contact?interest=consultation" data-cta="mobile-bar">Schedule a Consultation</a>
       </div>
-      <StartNudge/>
-    </>
+    </div>
   );
 }
 
-applyPalette(PALETTES.atelier, "atelier");
+applyPalette(PALETTES.kinetic, "kinetic");
 
 // Hydrate when #root was filled by scripts/prerender.cjs; otherwise mount fresh.
 function mountPage(element) {
@@ -500,4 +587,4 @@ function mountPage(element) {
   }
 }
 
-Object.assign(window, { EagleCrest, EagleMark, Nav, Footer, PageHero, CTA, CTAStrip, MeetYourLead, FloatingCTA, WorkCard, Counter, PageShell, PALETTES, applyPalette, TWEAK_DEFAULTS, getSlug, mountPage, trackEvent });
+Object.assign(window, { EagleCrest, EagleMark, Nav, Footer, PageHero, CTA, CTAStrip, MeetYourLead, FloatingCTA, WorkCard, Counter, PageShell, PALETTES, applyPalette, TWEAK_DEFAULTS, getSlug, mountPage, trackEvent, ToolRow });

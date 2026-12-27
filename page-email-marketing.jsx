@@ -34,6 +34,7 @@ function EmailMarketingPage() {
         kicker="Email marketing"
         title='Email that goes to<br/><span class="gradient-text">people who asked.</span>'
         sub={<>Campaigns, lists, and sequences from our Lauderhill office. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. <a href="/services">Services</a> · <a href="/consulting">Consulting</a> · <a href="/contact">Contact</a></>}
+        tools={["gmail", "constantcontact", "hubspot", "salesforce"]}
         actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
 
