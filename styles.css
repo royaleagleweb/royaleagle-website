@@ -11776,7 +11776,7 @@ html[data-pal="kinetic"] ::selection { background: rgba(96, 165, 250, 0.35); col
 }
 .rx-brand-lockup { display: inline-flex; align-items: center; text-decoration: none; color: #f8fafc; }
 .rx-brand-lockup .brand-lockup {
-  display: inline-flex; align-items: center; gap: 10px;
+  display: inline-flex; flex-direction: row; align-items: center; gap: 10px;
   font-family: "Space Grotesk", sans-serif;
   font-weight: 500; font-size: 17px; letter-spacing: -0.03em;
   text-transform: none; color: #f8fafc;
@@ -11829,14 +11829,14 @@ html[data-pal="kinetic"] ::selection { background: rgba(96, 165, 250, 0.35); col
 .site-nav-mega {
   position: absolute; top: calc(100% + 12px); left: 50%;
   transform: translateX(-50%);
-  width: min(920px, calc(100vw - 32px));
+  width: min(980px, calc(100vw - 32px));
   padding: 18px;
-  background: rgba(8, 12, 28, 0.88);
+  background: rgba(8, 12, 24, 0.94);
   border: 1px solid rgba(147, 197, 253, 0.18);
   border-radius: 20px;
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
   z-index: 50;
 }
 .site-nav-mega-areas { width: min(560px, calc(100vw - 32px)); }
@@ -11845,15 +11845,20 @@ html[data-pal="kinetic"] ::selection { background: rgba(96, 165, 250, 0.35); col
   font: 500 11px/1 "Inter", sans-serif; letter-spacing: 0.16em; text-transform: uppercase;
 }
 .site-nav-mega-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.site-nav.rx-site-nav .site-nav-links a.site-nav-mega-item,
 .site-nav-mega-item {
-  display: grid; gap: 6px; align-items: start;
-  padding: 14px; border-radius: 14px; text-decoration: none; color: #f8fafc;
-  background: rgba(12, 18, 38, 0.35);
+  display: grid !important; gap: 8px; align-items: start; justify-items: stretch;
+  padding: 16px 16px 14px; border-radius: 14px; text-decoration: none; color: #f8fafc;
+  background: rgba(12, 18, 38, 0.28);
+  min-height: 0; letter-spacing: 0; text-transform: none;
 }
-.site-nav-mega-item:hover { background: rgba(30, 41, 79, 0.7); }
+.site-nav-mega-item:hover { background: rgba(30, 41, 79, 0.72); }
+.site-nav-mega-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
 .site-nav-mega-item strong { font: 500 16px/1.25 "Space Grotesk", sans-serif; white-space: nowrap; }
-.site-nav-mega-item > span:last-child { color: #94a3b8; font-size: 13px; line-height: 1.4; }
-.site-nav-mega-marks { display: flex; flex-wrap: wrap; gap: 6px; color: #dbeafe; }
+.site-nav-mega-item > span:last-child { color: #94a3b8; font-size: 13px; line-height: 1.45; white-space: nowrap; }
+.site-nav-mega-marks { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 6px; color: #dbeafe; flex: 0 0 auto; }
 .site-nav-mega-areas .site-nav-mega-item { grid-template-columns: 1fr; }
 .site-nav-mega-areas .site-nav-mega-item strong,
 .site-nav-mega-areas .site-nav-mega-item > span:last-child { grid-column: 1; }
@@ -12044,4 +12049,38 @@ html[data-pal="kinetic"] .skip-link { background: #f8fafc; color: #050711; }
   color: #050711 !important;
   border: 0 !important;
   border-radius: 999px !important;
+}
+
+/* Header polish: inline brand, opaque mega menu, pill CTAs */
+html[data-pal="kinetic"] .brand-lockup,
+html[data-pal="kinetic"] .rx-brand-lockup .brand-lockup {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+html[data-pal="kinetic"] .brand-name { color: #f8fafc; }
+html[data-pal="kinetic"] .site-nav-cta,
+html[data-pal="kinetic"] .btn-gold,
+html[data-pal="kinetic"] .page-hero .btn-gold,
+html[data-pal="kinetic"] .re-hero .btn-gold,
+html[data-pal="kinetic"] .cta .btn-gold,
+html[data-pal="kinetic"] .rx-cta {
+  border-radius: 999px !important;
+}
+html[data-pal="kinetic"] .site-nav-cta,
+html[data-pal="kinetic"] .btn-gold,
+html[data-pal="kinetic"] .page-hero .btn-gold,
+html[data-pal="kinetic"] .re-hero .btn-gold {
+  background: #f8fafc !important;
+  color: #050711 !important;
+}
+html[data-pal="kinetic"] .site-nav-cta:hover,
+html[data-pal="kinetic"] .btn-gold:hover,
+html[data-pal="kinetic"] .page-hero .btn-gold:hover,
+html[data-pal="kinetic"] .re-hero .btn-gold:hover,
+html[data-pal="kinetic"] .rx-cta:hover {
+  background: #fff !important;
+  color: #050711 !important;
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.45), 0 0 28px rgba(59, 130, 246, 0.35);
 }

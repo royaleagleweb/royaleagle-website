@@ -60,9 +60,9 @@ function NavMark({ name }) {
 }
 
 const SERVICE_MENU = [
-  { t: "AI services", d: "Set up ChatGPT, Claude, or Grok for the work you already do.", h: "/ai-services", tools: ["chatgpt", "claude", "grok"] },
+  { t: "AI services", d: "Set up ChatGPT, Claude, or Grok for daily work.", h: "/ai-services", tools: ["chatgpt", "claude", "grok"] },
   { t: "Consulting", d: "A marketing and tech partner, without hiring full-time.", h: "/consulting", tools: ["hubspot", "salesforce", "googleads"] },
-  { t: "Email marketing", d: "Newsletters and follow-ups to people who asked to hear from you.", h: "/email-marketing", tools: ["gmail", "constantcontact", "hubspot"] },
+  { t: "Email marketing", d: "Newsletters and follow-ups people asked to receive.", h: "/email-marketing", tools: ["gmail", "constantcontact", "hubspot"] },
   { t: "Web design", d: "A website that makes it easy to call or book.", h: "/web-design", tools: ["wordpress", "googleads"] },
   { t: "WordPress", d: "WordPress sites you can update, plus care after launch.", h: "/wordpress", tools: ["wordpress"] },
   { t: "Contractor websites", d: "Sites for construction, plumbing, and windows businesses.", h: "/contractor-websites", tools: ["wordpress", "googleads"] },
@@ -183,10 +183,12 @@ function Nav({ active }) {
                     <div className="site-nav-mega-grid">
                       {SERVICE_MENU.map(item => (
                         <a key={item.h} href={item.h} className="site-nav-mega-item">
-                          <span className="site-nav-mega-marks" aria-hidden="true">
-                            {item.tools.map(name => <NavMark key={name} name={name} />)}
+                          <span className="site-nav-mega-head">
+                            <strong>{item.t}</strong>
+                            <span className="site-nav-mega-marks" aria-hidden="true">
+                              {item.tools.map(name => <NavMark key={name} name={name} />)}
+                            </span>
                           </span>
-                          <strong>{item.t}</strong>
                           <span>{item.d}</span>
                         </a>
                       ))}
