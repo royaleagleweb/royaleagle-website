@@ -44,9 +44,25 @@ function WordpressPage() {
       <PageHero
         kicker="WordPress"
         title='WordPress web design<br/><span class="gradient-text">in Fort Lauderdale.</span>'
-        sub={<>We build and maintain WordPress and Elementor sites. We are at 4440 Inverrary Blvd in Lauderhill. 754-233-4037. <span className="re-hub-trail"><a href="/services">Services</a> · <a href="/contractor-websites">Contractor websites</a> · <a href="/yacht-websites">Yacht websites</a> · <a href="/service?s=wordpress-elementor">WordPress and Elementor</a> · <a href="/work">Selected work</a></span></>}
+        sub={<>We build and maintain WordPress and Elementor sites. We are at 4440 Inverrary Blvd in Lauderhill. 754-233-4037.</>}
         tools={["wordpress", "googleads"]}
+        actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation&topic=web" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
+
+      {typeof QuickCallbackBar === "function" ? <QuickCallbackBar source="wordpress" topic="Web Design" /> : null}
+
+      <section className="section">
+        {typeof FlowTrack === "function" ? (
+          <FlowTrack
+            label="WordPress work"
+            steps={[
+              { t: "Build", d: "A WordPress or Elementor site the people who live in it can edit.", tools: ["wordpress"] },
+              { t: "Hand over", d: "You get the logins. We walk through the pages you will actually change.", tools: ["wordpress"] },
+              { t: "Keep it", d: "Updates, backups, and small edits after launch, if you want us on the hook.", tools: ["wordpress", "gmail"] },
+            ]}
+          />
+        ) : null}
+      </section>
 
       <section className="section">
         <div className="section-head">
@@ -82,6 +98,7 @@ function WordpressPage() {
           <h2 className="section-title">Sites we shipped.</h2>
         </div>
         <p className="kw-proof-note">We do not claim a CMS for a client unless we have verified it here. See the live sites on the work page — then decide if we are a fit.</p>
+        {typeof WorkPreview === "function" ? <WorkPreview /> : null}
         <p><a href="/work" className="btn btn-gold">Selected work</a></p>
       </section>
 

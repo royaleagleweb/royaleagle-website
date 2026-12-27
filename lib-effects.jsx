@@ -418,8 +418,19 @@ function initMotion() {
   if (typeof IntersectionObserver === "undefined") return;
   var reduce = false;
   try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-  if (reduce) return;
+  if (reduce) {
+    document.documentElement.classList.remove("js-motion");
+    return;
+  }
+  if (document.documentElement.getAttribute("data-motion-bound") === "1") {
+    document.querySelectorAll("main .section, main .ai-block, main .re-callback, main .re-studio, main .cta").forEach(function (el) {
+      if (!el.hasAttribute("data-reveal")) el.setAttribute("data-reveal", "");
+    });
+  }
   document.documentElement.classList.add("js-motion");
+  document.querySelectorAll("main .section, main .ai-block, main .re-callback, main .re-studio, main .cta").forEach(function (el) {
+    if (!el.hasAttribute("data-reveal")) el.setAttribute("data-reveal", "");
+  });
   var nodes = document.querySelectorAll("[data-reveal]");
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
@@ -428,11 +439,14 @@ function initMotion() {
         io.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.16 });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
   nodes.forEach(function (el, i) {
-    el.style.transitionDelay = (i % 4) * 70 + "ms";
+    if (el.classList.contains("is-in") || el.getAttribute("data-reveal-bound") === "1") return;
+    el.setAttribute("data-reveal-bound", "1");
+    el.style.transitionDelay = (i % 4) * 60 + "ms";
     io.observe(el);
   });
+  document.documentElement.setAttribute("data-motion-bound", "1");
   var proc = document.querySelector(".re-process");
   if (!proc) return;
   var onScroll = function () {

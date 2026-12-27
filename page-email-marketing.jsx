@@ -33,16 +33,14 @@ function EmailMarketingPage() {
       <PageHero
         kicker="Email marketing"
         title='Email that goes to<br/><span class="gradient-text">people who asked.</span>'
-        sub={<>Campaigns, lists, and sequences from our Lauderhill office. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. <a href="/services">Services</a> · <a href="/consulting">Consulting</a> · <a href="/contact">Contact</a></>}
+        sub={<>Campaigns, lists, and sequences from our Lauderhill office. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>.</>}
         tools={["gmail", "constantcontact", "hubspot", "salesforce"]}
-        actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a></div>}
+        actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation&topic=email" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
 
+      {typeof QuickCallbackBar === "function" ? <QuickCallbackBar source="email-marketing" topic="Email Marketing" /> : null}
+
       <section className="section re-consult-people">
-        <figure className="re-people-fig">
-          <img src="images/people/meeting.webp" width="960" height="640" alt="People gathered around a table reviewing work on a tablet" loading="lazy"/>
-          <figcaption>Stock photograph. Not us and not a client.</figcaption>
-        </figure>
         <div>
           <div className="section-head">
             <div className="kicker"><span className="kicker-dot"></span>The work</div>
@@ -53,6 +51,17 @@ function EmailMarketingPage() {
             <p>Email marketing is the campaigns and the list behind them. We do not buy addresses, and we do not publish a result we have not earned on your account.</p>
           </div>
         </div>
+        {typeof FlowTrack === "function" ? (
+          <FlowTrack
+            label="Email campaign flow"
+            steps={[
+              { t: "The list", d: "People who asked to hear from the business. No purchased addresses.", tools: [] },
+              { t: "The send", d: "Newsletters and campaigns you approve, in Constant Contact, HubSpot, or Gmail.", tools: ["constantcontact", "hubspot", "gmail"] },
+              { t: "Follow-up", d: "A welcome, or a reply after a form. Simple sequences, not a maze.", tools: ["gmail"] },
+              { t: "Booked call", d: "The next conversation lands on the calendar.", tools: ["calendar"] },
+            ]}
+          />
+        ) : null}
       </section>
 
       <section className="section">

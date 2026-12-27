@@ -48,9 +48,12 @@ function WebDesignPage() {
       <PageHero
         kicker="Web design"
         title='Web design<br/><span class="gradient-text">in Fort Lauderdale.</span>'
-        sub={<>Royal Eagle Web, since 2014. WordPress and custom sites. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. <a href="/services">Services</a> · <a href="/wordpress">WordPress</a> · <a href="/contractor-websites">Contractor websites</a> · <a href="/yacht-websites">Yacht websites</a> · <a href="/work">Work</a> · <a href="/contact">Contact</a></>}
+        sub={<>Royal Eagle Web, since 2014. WordPress and custom sites. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>.</>}
         tools={["wordpress", "googleads"]}
+        actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation&topic=web" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
+
+      {typeof QuickCallbackBar === "function" ? <QuickCallbackBar source="web-design" topic="Web Design" /> : null}
 
       <section className="section">
         <div className="section-head">
@@ -77,6 +80,7 @@ function WebDesignPage() {
           <p>The portfolio already on this site is the proof — yachts, contractors, plumbing, impact windows, and two funding sites. Visit them. Then decide if we are a fit.</p>
           <p><a href="/contractor-websites">Contractor websites</a> · <a href="/yacht-websites">Yacht websites</a> · <a href="/work">Selected work</a> · <a href="/services">All services</a></p>
         </div>
+        {typeof WorkPreview === "function" ? <WorkPreview /> : null}
       </section>
 
       <section className="section">

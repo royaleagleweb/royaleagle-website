@@ -8,16 +8,22 @@ async function submitForm(data) {
 }
 
 function ContactForm() {
+  const topics = typeof CONTACT_TOPICS !== "undefined" ? CONTACT_TOPICS : [];
   const [submitted, setSubmitted] = React.useState(false);
   const [sending, setSending] = React.useState(false);
   const [error, setError] = React.useState("");
+  const [topic, setTopic] = React.useState(() => (typeof topicFromQuery === "function" ? topicFromQuery() : ""));
+  const autoNote = React.useRef("");
   const [fields, setFields] = React.useState(() => {
     let service = "";
     let message = "";
     try {
       const q = new URLSearchParams(window.location.search);
-      if (q.get("interest") === "consultation" || q.get("where")) service = "Consultation";
-      message = q.get("message") || "";
+      const picked = typeof topicFromQuery === "function" ? topicFromQuery() : "";
+      const match = topics.find(t => t.id === picked);
+      if (match) service = match.service;
+      else if (q.get("interest") === "consultation" || q.get("where")) service = "Consultation";
+      message = (typeof noteFromQuery === "function" ? noteFromQuery() : "") || q.get("message") || "";
       if (!message) {
         const stored = JSON.parse(localStorage.getItem("re-quiz") || "null");
         if (stored && stored.message) message = stored.message;
@@ -27,6 +33,23 @@ function ContactForm() {
   });
 
   const [errors, setErrors] = React.useState({});
+
+  React.useEffect(() => {
+    autoNote.current = fields.message;
+  }, []);
+
+  function pickTopic(next) {
+    const match = topics.find(t => t.id === next);
+    if (!match) return;
+    setTopic(next);
+    setFields(prev => {
+      const keep = prev.message && prev.message !== autoNote.current;
+      const message = keep ? prev.message : match.note;
+      autoNote.current = match.note;
+      return { ...prev, service: match.service, message };
+    });
+    setErrors(prev => ({ ...prev, service: "", topic: "" }));
+  }
 
   function validate(next = fields) {
     const e = {};
@@ -53,6 +76,7 @@ function ContactForm() {
       const result = await submitForm({
         _subject: `New enquiry from ${fields.name} — Royal Eagle`,
         ...fields,
+        topic: topic || "",
       });
       setSending(false);
       if (result.success) {
@@ -67,44 +91,47 @@ function ContactForm() {
   }
 
   return (
-    <section className="section contact-section">
-      <div className="contact-grid">
-        <div className="contact-info">
-          <h2 className="section-title">Let's talk.</h2>
-          <p className="contact-lede">Tell us about your project. We'll come back within one business day with a real plan — not a sales pitch.</p>
-          <div className="contact-meta">
-            <div className="cm-row">
-              <div className="cm-label">Phone</div>
-              <a href="tel:+17542334037" className="cm-val" data-cta="call">Call 754-233-4037</a>
-              <a href="sms:+17542334037" className="cm-val" data-cta="text">Text 754-233-4037</a>
-            </div>
-            <div className="cm-row">
-              <div className="cm-label">Email</div>
-              <a href="mailto:roy@royaleagleweb.com" className="cm-val">roy@royaleagleweb.com</a>
-            </div>
-            <div className="cm-row">
-              <div className="cm-label">Office</div>
-              <a href="https://share.google/idV4zjUrBGsrRtZ19" target="_blank" rel="noopener" className="cm-val">4440 Inverrary Blvd<br/>Lauderhill, FL 33319 →</a>
-            </div>
-            <div className="cm-row">
-              <div className="cm-label">Hours</div>
-              <div className="cm-val">Mon – Fri · 9am – 6pm ET</div>
-            </div>
+    <section className="contact-fold" aria-labelledby="contact-title">
+      <div className="contact-fold-grid">
+        <div className="contact-fold-copy">
+          <p className="page-hero-kicker">Start a project</p>
+          <h1 id="contact-title" className="page-hero-title">Book a conversation.<br/><span className="gradient-text">We answer.</span></h1>
+          <p className="page-hero-sub">One short form or a phone call. The first conversation is free. Mon–Fri, 9am–6pm ET.</p>
+          <div className="contact-direct">
+            <a href="tel:+17542334037" data-cta="call">Call 754-233-4037</a>
+            <a href="sms:+17542334037" data-cta="text">Text 754-233-4037</a>
+            <a href="mailto:roy@royaleagleweb.com">roy@royaleagleweb.com</a>
+            <a href="https://share.google/idV4zjUrBGsrRtZ19" target="_blank" rel="noopener">4440 Inverrary Blvd, Lauderhill, FL 33319</a>
           </div>
-          <div className="contact-guarantee">
-            <span className="kicker-dot"></span>
-            <span>30-day money-back guarantee on every plan</span>
-          </div>
+          <p className="contact-trust">Rated 5.0 on Google · Est. 2014 · Free first conversation</p>
         </div>
         <form className="contact-form" onSubmit={handleSubmit} noValidate>
           {submitted ? (
             <div className="contact-success">
               <EagleCrest size={100} glow={false}/>
-              <h3>Message received.</h3>
+              <h2>Message received.</h2>
               <p>We'll be in touch within one business day. In the meantime — feel free to call us directly at 754-233-4037.</p>
             </div>
           ) : (
             <>
+              <fieldset className="contact-topics">
+                <legend>What do you want help with?</legend>
+                <div className="contact-topic-row" role="radiogroup" aria-label="What do you want help with?">
+                  {topics.map(item => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={topic === item.id}
+                      className={topic === item.id ? "is-on" : ""}
+                      onClick={() => pickTopic(item.id)}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+                {errors.service ? <span className="field-error">{errors.service}</span> : null}
+              </fieldset>
               <div className="field-row">
                 <label htmlFor="contact-name">
                   <span>Your name</span>
@@ -127,7 +154,7 @@ function ContactForm() {
                 {errors.phone ? <span id="contact-phone-error" className="field-error">{errors.phone}</span> : null}
               </label>
               <label htmlFor="contact-service">
-                <span>My project needs help with…</span>
+                <span>More specifically</span>
                 <select id="contact-service" name="service" required aria-invalid={errors.service ? "true" : "false"} aria-describedby={errors.service ? "contact-service-error" : undefined} value={fields.service} onChange={e => setFields({...fields, service: e.target.value})} onBlur={() => blur("service")}>
                   <option value="" disabled>Pick one</option>
                   <option>Consultation</option>
@@ -149,7 +176,7 @@ function ContactForm() {
               </label>
               <label htmlFor="contact-message">
                 <span>Tell us a bit more</span>
-                <textarea id="contact-message" name="message" rows="5" placeholder="What are you trying to do? What's working? What isn't?" value={fields.message} onChange={e => setFields({...fields, message: e.target.value})}></textarea>
+                <textarea id="contact-message" name="message" rows="3" placeholder="What are you trying to do? What's working? What isn't?" value={fields.message} onChange={e => setFields({...fields, message: e.target.value})}></textarea>
               </label>
               {error && <p style={{ color: '#fda4af', fontSize: '0.9rem', margin: '0' }}>{error}</p>}
               <button type="submit" className="btn btn-gold" data-cta="contact-form" style={{ width: '100%', justifyContent: 'center' }} disabled={sending}>
@@ -167,12 +194,6 @@ function ContactForm() {
 function ContactPage() {
   return (
     <PageShell active="contact">
-      <PageHero
-        kicker="Start a project"
-        title='Book a conversation.<br/><span class="gradient-text">We answer.</span>'
-        sub="One short form or a phone call. Mon–Fri, 9am–6pm ET. roy@royaleagleweb.com · 754-233-4037."
-        actions={<div className="re-hero-ctas"><a href="#contact-name" className="btn btn-gold">Schedule a Consultation</a></div>}
-      />
       <ContactForm/>
       <section className="section contact-map-section">
         <div className="contact-map-grid">
