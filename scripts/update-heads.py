@@ -54,7 +54,7 @@ PAGES = {
     ),
     "pricing.html": (
         "Pricing | Web Design and WordPress Care | Royal Eagle",
-        "Custom quotes on design and development. WordPress care plans. 30-day money-back guarantee. Call 754-233-4037.",
+        "Custom quotes on design and development. WordPress care plans. Call 754-233-4037.",
         "https://royaleagleweb.com/pricing",
     ),
     "faq.html": (

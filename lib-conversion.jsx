@@ -211,7 +211,6 @@ function ComparisonTable() {
     { f: "Who does the work", h: "Whoever you hired", fl: "Coin-flip", us: "Roy Bachar, hands-on" },
     { f: "If someone is out", h: "Project stops", fl: "Project stops", us: "You still have Roy's number" },
     { f: "If it isn't a fit", h: "Internal HR problem", fl: "Best effort", us: "We'll say so up front" },
-    { f: "30-day money-back guarantee", h: "—", fl: "—", us: "✓ Standard" },
   ];
   return (
     <section className="section comp-section">

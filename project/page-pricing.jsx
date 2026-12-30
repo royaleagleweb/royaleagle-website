@@ -29,8 +29,6 @@ function Pricing() {
         ))}
       </div>
       <div className="price-note">
-        <span>30-day money-back guarantee</span>
-        <span className="dot-sep">·</span>
         <span>Cancel anytime</span>
         <span className="dot-sep">·</span>
         <span>Volume discounts at 5+ sites</span>

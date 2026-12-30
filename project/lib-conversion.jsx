@@ -222,7 +222,6 @@ function ComparisonTable() {
     { f: "Senior-only on your project", h: "Whoever you hired", fl: "Coin-flip", us: "Guaranteed, in writing" },
     { f: "Coverage if someone's sick", h: "Project stops", fl: "Project stops", us: "Always covered" },
     { f: "Accountability if it underperforms", h: "Internal HR problem", fl: "Best effort", us: "Contractual KPI SLA" },
-    { f: "30-day money-back guarantee", h: "—", fl: "—", us: "✓ Standard" },
   ];
   return (
     <section className="section comp-section">
