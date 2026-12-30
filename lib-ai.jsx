@@ -64,7 +64,7 @@ const AI_PLATE = [
   },
 ];
 
-const AI_INDUSTRIES = ["Yacht & Marine", "Contractors", "Impact Windows & Doors", "Plumbing", "Roofing", "Business Funding", "Real Estate", "Restaurants", "Law Firms", "Medical & Dental", "E-commerce", "Wholesale"];
+const AI_INDUSTRIES = ["Any business", "Contractors", "Impact Windows & Doors", "Plumbing", "Roofing", "Business Funding", "Real Estate", "Restaurants", "Law Firms", "Medical & Dental", "E-commerce", "Wholesale"];
 
 function AiTabs() {
   const [open, setOpen] = React.useState(AI_TABS[0].id);
@@ -242,12 +242,11 @@ function AiServices({ lead = true }) {
         <nav className="ai-areas" aria-label="Areas we serve">
           <p className="re-band-k">Areas we serve</p>
           <h3 className="ai-subhead">From the Lauderhill office.</h3>
-          <p>No second address. These pages are the same practice, serving that city in person or online.</p>
+          <p>No second address. Fort Lauderdale has its own page. Miami, Boca Raton, Delray Beach, and Pompano Beach are served from the same Lauderhill office, in person or online.</p>
           <ul>
             <li><a href="/ai-consulting-fort-lauderdale">AI consulting in Fort Lauderdale</a></li>
-            <li><a href="/ai-consulting-miami">AI consulting in Miami</a></li>
-            <li><a href="/ai-consulting-boca-raton">AI consulting in Boca Raton</a></li>
             <li><a href="/ai-automation-lauderhill">AI automation in Lauderhill</a></li>
+            <li><a href="/locations">Lauderhill office</a></li>
           </ul>
         </nav>
         <div className="ai-faq">

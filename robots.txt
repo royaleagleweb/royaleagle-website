@@ -78,4 +78,3 @@ Disallow: /
 
 # Sitemaps
 Sitemap: https://royaleagleweb.com/sitemap.xml
-Sitemap: https://royaleagleweb.com/sitemap-locations.xml

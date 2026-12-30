@@ -6,17 +6,17 @@ function AboutStory() {
       <div className="re-studio-grid">
         <div>
           <p className="re-studio-kicker">Royal Eagle Web</p>
-          <h2 className="re-studio-title">AI, automations, and the tools a business already uses.</h2>
+          <h2 className="re-studio-title">Websites for any business, plus the tools that keep the work moving.</h2>
           <div className="re-studio-copy">
-            <p>Royal Eagle Web helps South Florida owners put AI to work, connect ChatGPT, Claude, and Grok to Gmail, Google Calendar, WordPress, and the other tools already in the business, and keep marketing, email, and the website moving.</p>
-            <p>The practice sits at 4440 Inverrary Blvd in Lauderhill, about eight minutes from the Sawgrass. We set up automations, fix what stalled, and stay reachable after the work is in place.</p>
-            <p>When a project needs extra hands, we bring in senior specialists — without inventing a leadership grid or a headcount. That is the whole company story.</p>
+            <p>If customers cannot find you, or the day is eaten by follow-up, that is the problem we take on. Royal Eagle Web builds websites for any business, then helps with WordPress, email, marketing, and AI on the tools already in the company.</p>
+            <p>The office is at 4440 Inverrary Blvd in Lauderhill, about eight minutes from the Sawgrass. We set up automations, fix what stalled, and stay reachable after the work is in place.</p>
+            <p>The work is hands-on, from the first call through launch. Est. 2014. Rated 5.0 on Google.</p>
           </div>
           <div className="re-studio-founder">
             <div className="founder-mark"><EagleMark/></div>
             <div className="re-studio-founder-meta">
               Founded by Roy Bachar<br/>
-              Fort Lauderdale, Florida
+              Lauderhill, Florida
             </div>
           </div>
           <div className="re-studio-ctas">
@@ -75,7 +75,7 @@ function LocalPresence() {
 function FactStrip() {
   const facts = [
     { n: "2014", l: "Founded" },
-    { n: "Office", l: "Fort Lauderdale" },
+    { n: "Office", l: "Lauderhill" },
     { n: "Lauderhill", l: "4440 Inverrary Blvd" },
     { n: "5.0★", l: "Google rating" },
   ];
@@ -119,12 +119,20 @@ function Values() {
 }
 
 function AboutPage() {
+  React.useEffect(() => {
+    applyPageSeo({
+      title: "About Royal Eagle Web | AI & Web Design in Lauderhill",
+      description: "Royal Eagle Web is Roy Bachar's Lauderhill practice for AI setup, automations, email marketing and websites. Founded 2014. Serving South Florida.",
+      canonical: "about",
+      breadcrumbs: [{ name: "Home", url: "/" }, { name: "About" }],
+    });
+  }, []);
   return (
     <PageShell active="about">
       <PageHero
-        kicker="We"
+        kicker="About"
         title='AI, marketing, and websites<br/><span class="gradient-text">for South Florida.</span>'
-        sub="Royal Eagle Web. AI consulting and automations, email, WordPress, and custom sites. 4440 Inverrary Blvd, Lauderhill. Est. 2014."
+        sub="Owners want a reachable person, not an agency handoff. Royal Eagle Web is Roy Bachar's practice in Lauderhill for AI setup, automations, email marketing and websites. Founded 2014. Serving South Florida."
         actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
       <FactStrip/>
@@ -136,4 +144,4 @@ function AboutPage() {
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<AboutPage/>);
+mountPage(<AboutPage/>);

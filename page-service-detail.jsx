@@ -66,8 +66,8 @@ function ServiceDetail() {
         <div className="sd-hero-grid">
           <div>
             <div className="kicker"><span className="kicker-dot"></span>{svc.cat}</div>
-            <h1 className="sd-title">{svc.title}</h1>
-            <p className="sd-hero-sub">{svc.hero}</p>
+            <h1 className="sd-title">{svc.title} in Fort Lauderdale</h1>
+            <p className="sd-hero-sub">{svc.hero} Royal Eagle Web builds this for any business from our Lauderhill office. The first conversation is free.</p>
             <div className="sd-meta">
               <div className="sd-meta-cell">
                 <div className="sd-meta-l">Engagement</div>
@@ -83,13 +83,13 @@ function ServiceDetail() {
               </div>
             </div>
             <div className="sd-ctas">
-              <a href="/contact" className="btn btn-gold">Schedule a consultation</a>
+              <a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a>
               <a href="/work" className="btn btn-ghost">Selected work</a>
             </div>
           </div>
           {svc.img ? (
           <figure className="sd-hero-img">
-            <img src={svc.img} alt="A live client website" loading="eager"/>
+            <img src={svc.img} alt={`${svc.title} example from a live client website`} width="1200" height="750" loading="eager"/>
             <div className="sd-hero-img-overlay"></div>
           </figure>
           ) : null}
@@ -195,4 +195,4 @@ function ServiceDetail() {
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<ServiceDetail/>);
+mountPage(<ServiceDetail/>);

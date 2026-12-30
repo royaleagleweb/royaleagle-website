@@ -3,19 +3,23 @@
 const DESIGN_FAQS = [
   {
     q: "Do you design websites in Fort Lauderdale?",
-    a: "Yes. We are at 4440 Inverrary Blvd in Lauderhill — Fort Lauderdale area — since 2014. Roy answers the phone.",
+    a: "Yes. We are at 4440 Inverrary Blvd in Lauderhill — Fort Lauderdale area — since 2014. Call or text 754-233-4037.",
+  },
+  {
+    q: "Do you build websites for any business?",
+    a: "Yes. We build websites for any business, not one niche. Contractors, funding companies, home services, and professional offices are all in the work we already shipped.",
   },
   {
     q: "WordPress or a custom site?",
-    a: "WordPress when it fits the people who will edit it. Custom when it does not. We will tell you which on the first call — not from a stack we are trying to sell.",
+    a: "WordPress when it fits the people who will edit it. Custom when it does not. We will tell you which on the first call.",
   },
   {
     q: "What does a website cost?",
-    a: "Custom quote. Sites are not the same job. We do not publish a fake starting price. Call 754-233-4037.",
+    a: "Custom quote. Sites are not the same job. We do not publish a fake starting price. The first conversation is free. Call 754-233-4037.",
   },
   {
     q: "Who does the work?",
-    a: "Roy. When a project needs extra hands, we bring in specialists and say so. No invented team page.",
+    a: "Roy Bachar is the person you talk to. The work is hands-on, from the first call through launch.",
   },
   {
     q: "What areas do you serve?",
@@ -27,7 +31,7 @@ function WebDesignPage() {
   React.useEffect(() => {
     applyPageSeo({
       title: "Web Design Fort Lauderdale | Royal Eagle",
-      description: "Web design in Fort Lauderdale from our Lauderhill office at 4440 Inverrary Blvd, Lauderhill. WordPress and custom sites since 2014. Rated 5.0 on Google. 754-233-4037.",
+      description: "Website not bringing in calls? We design WordPress and custom sites that make it easy to call or book, from our Lauderhill office in South Florida.",
       canonical: "web-design",
       keywords: "web design fort lauderdale, web designer fort lauderdale, website design fort lauderdale, south florida web design",
       breadcrumbs: [
@@ -37,7 +41,7 @@ function WebDesignPage() {
       ],
       service: {
         name: "Web design",
-        description: "Web design in Fort Lauderdale from our Lauderhill office in Lauderhill. WordPress and custom sites since 2014.",
+        description: "Web design in Fort Lauderdale for any business. WordPress, custom sites, and redesigns since 2014.",
       },
       faq: DESIGN_FAQS,
     });
@@ -47,8 +51,8 @@ function WebDesignPage() {
     <PageShell active="web-design">
       <PageHero
         kicker="Web design"
-        title='Web design<br/><span class="gradient-text">in Fort Lauderdale.</span>'
-        sub={<>Royal Eagle Web, since 2014. WordPress and custom sites. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>.</>}
+        title='Your website should be<br/><span class="gradient-text">bringing in calls.</span>'
+        sub={<>Website not bringing in calls? We design WordPress and custom sites that make it easy to call or book, for any business, from our Lauderhill office in South Florida. Royal Eagle Web, since 2014. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>.</>}
         tools={["wordpress", "googleads"]}
         actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation&topic=web" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
@@ -57,28 +61,29 @@ function WebDesignPage() {
 
       <section className="section">
         <div className="section-head">
-          <div className="kicker"><span className="kicker-dot"></span>Royal Eagle Web</div>
-          <h2 className="section-title">A real address. A person on the line.</h2>
+          <div className="kicker"><span className="kicker-dot"></span>The short answer</div>
+          <h2 className="section-title">We build websites for any business.</h2>
         </div>
         <div className="kw-copy">
-          <p>Royal Eagle is a Fort Lauderdale–area practice at <strong>4440 Inverrary Blvd in Lauderhill</strong>. Founded in 2014. Roy Bachar does the work. When a project needs extra hands, we bring in specialists — and we say so.</p>
-          <p>We design and build websites for South Florida businesses. Then we stay reachable. That is the whole offer. No invented headcount. No awards wall.</p>
+          <p>Royal Eagle Web Design &amp; Marketing builds websites that explain the work, show a real way to get in touch, and stay usable on a phone. The office is at <strong>4440 Inverrary Blvd in Lauderhill</strong>. Founded in 2014. Rated 5.0 on Google.</p>
+          <p>Roy Bachar is the person you talk to. The work is hands-on, from the first call through launch. You own the site, the domain, and the accounts.</p>
         </div>
         <ul className="kw-list">
+          <li><strong>New websites</strong> For a business that needs a site that matches the work it actually does. See <a href="/web-design">web design</a>.</li>
           <li><strong>WordPress</strong> When the people who will live in the site need to edit pages. See <a href="/wordpress">WordPress</a>.</li>
-          <li><strong>Custom sites</strong> When a theme would fight the brand, or the job is not a CMS job.</li>
-          <li><strong>Care after launch</strong> Updates, backups, and small edits. A monthly conversation with we — not a factory plan.</li>
+          <li><strong>Redesigns</strong> When the current site is slow, dated, or hard to update. We rebuild it so customers can finish the job on a phone.</li>
+          <li><strong>Care after launch</strong> Updates, backups, and small edits. A monthly conversation with us, if you want it. See <a href="/wordpress">WordPress care</a>.</li>
         </ul>
       </section>
 
       <section className="section">
         <div className="section-head">
           <div className="kicker"><span className="kicker-dot"></span>Work we already ship</div>
-          <h2 className="section-title">Niches on the site. Not a roster we invented.</h2>
+          <h2 className="section-title">Live sites. Not a roster we invented.</h2>
         </div>
         <div className="kw-copy">
-          <p>The portfolio already on this site is the proof — yachts, contractors, plumbing, impact windows, and two funding sites. Visit them. Then decide if we are a fit.</p>
-          <p><a href="/contractor-websites">Contractor websites</a> · <a href="/yacht-websites">Yacht websites</a> · <a href="/work">Selected work</a> · <a href="/services">All services</a></p>
+          <p>The portfolio on this site is the proof: contractors, plumbing, impact windows, funding companies, and a marine service business. Visit them. Then decide if we are a fit. We build websites for any business, including trades. See <a href="/contractor-websites">contractor websites</a> and <a href="/work">selected work</a>.</p>
+          <p><a href="/wordpress">WordPress</a> · <a href="/contractor-websites">Contractor websites</a> · <a href="/work">Selected work</a> · <a href="/services">All services</a> · <a href="/locations">Lauderhill office</a></p>
         </div>
         {typeof WorkPreview === "function" ? <WorkPreview /> : null}
       </section>
@@ -90,7 +95,7 @@ function WebDesignPage() {
         </div>
         <div className="kw-copy">
           <p>Most of the work is in Broward, Miami-Dade, and Palm Beach. The office is about eight minutes from the Sawgrass, twenty from downtown Fort Lauderdale. Remote is fine when the project fits.</p>
-          <p>We do not run a city-page mill. If you need a site, call <a href="tel:+17542334037">754-233-4037</a> or write <a href="mailto:roy@royaleagleweb.com">roy@royaleagleweb.com</a>.</p>
+          <p>If you need a site, call <a href="tel:+17542334037">754-233-4037</a> or write <a href="mailto:roy@royaleagleweb.com">roy@royaleagleweb.com</a>.</p>
         </div>
       </section>
 
@@ -109,7 +114,7 @@ function WebDesignPage() {
         </div>
       </section>
 
-      <CTA/>
+      <CTA title="Need a website that brings in calls?" sub="Tell us what the business does and what the current site is failing to do. The first conversation is free."/>
     </PageShell>
   );
 }

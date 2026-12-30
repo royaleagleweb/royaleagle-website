@@ -37,6 +37,17 @@ const LIBS = [
   "lib-ai-areas.jsx",
 ];
 
+const CASE_SLUGS = [
+  "doctor-yachts",
+  "florida-impact-windows",
+  "construction-95",
+  "yellow-plumbing",
+  "capital-business-funding",
+  "green-coast-capital",
+];
+
+const LEGAL_SLUGS = ["privacy", "terms", "accessibility"];
+
 const PAGES = [
   { html: "index.html", jsx: "page-home.jsx", component: "HomePage", url: "https://royaleagleweb.com/" },
   { html: "web-design.html", jsx: "page-web-design.jsx", component: "WebDesignPage", url: "https://royaleagleweb.com/web-design" },
@@ -49,8 +60,28 @@ const PAGES = [
   { html: "ai-automation-lauderhill.html", jsx: "page-ai-automation-lauderhill.jsx", component: "AiAutomationLauderhillPage", url: "https://royaleagleweb.com/ai-automation-lauderhill" },
   { html: "wordpress.html", jsx: "page-wordpress.jsx", component: "WordpressPage", url: "https://royaleagleweb.com/wordpress" },
   { html: "contractor-websites.html", jsx: "page-contractor-websites.jsx", component: "ContractorWebsitesPage", url: "https://royaleagleweb.com/contractor-websites" },
-  { html: "yacht-websites.html", jsx: "page-yacht-websites.jsx", component: "YachtWebsitesPage", url: "https://royaleagleweb.com/yacht-websites" },
   { html: "locations.html", jsx: "page-locations.jsx", component: "LocationsPage", url: "https://royaleagleweb.com/locations" },
+  { html: "services.html", jsx: "page-services.jsx", component: "ServicesHub", url: "https://royaleagleweb.com/services" },
+  { html: "about.html", jsx: "page-about.jsx", component: "AboutPage", url: "https://royaleagleweb.com/about" },
+  { html: "team.html", jsx: "page-team.jsx", component: "TeamPage", url: "https://royaleagleweb.com/team" },
+  { html: "work.html", jsx: "page-work.jsx", component: "WorkPage", url: "https://royaleagleweb.com/work" },
+  { html: "testimonials.html", jsx: "page-testimonials.jsx", component: "TestimonialsPage", url: "https://royaleagleweb.com/testimonials" },
+  { html: "pricing.html", jsx: "page-pricing.jsx", component: "PricingPage", url: "https://royaleagleweb.com/pricing" },
+  { html: "faq.html", jsx: "page-faq.jsx", component: "FAQPage", url: "https://royaleagleweb.com/faq" },
+  { html: "contact.html", jsx: "page-contact.jsx", component: "ContactPage", url: "https://royaleagleweb.com/contact" },
+  { html: "sitemap.html", jsx: "page-sitemap.jsx", component: "SitemapPage", url: "https://royaleagleweb.com/sitemap" },
+  ...CASE_SLUGS.map((slug) => ({
+    html: `case-${slug}.html`,
+    jsx: "page-case-detail.jsx",
+    component: "CaseDetail",
+    url: `https://royaleagleweb.com/case?s=${slug}`,
+  })),
+  ...LEGAL_SLUGS.map((slug) => ({
+    html: `legal-${slug}.html`,
+    jsx: "page-legal.jsx",
+    component: "LegalPage",
+    url: `https://royaleagleweb.com/legal?s=${slug}`,
+  })),
 ];
 
 function transform(code, filename) {
@@ -65,10 +96,18 @@ function transform(code, filename) {
 }
 
 function stripMount(code) {
-  return code.replace(/\nmountPage\([\s\S]*?\);\s*$/, "\n");
+  return code
+    .replace(/\nmountPage\([\s\S]*?\);\s*$/, "\n")
+    .replace(/\nReactDOM\.createRoot\([\s\S]*?\);\s*$/, "\n");
 }
 
 function makeSandbox(url) {
+  const store = {};
+  const localStorage = {
+    getItem(k) { return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null; },
+    setItem(k, v) { store[k] = String(v); },
+    removeItem(k) { delete store[k]; },
+  };
   const dom = new JSDOM("<!doctype html><html><head></head><body></body></html>", { url });
   const sandbox = {
     console,
@@ -97,6 +136,7 @@ function makeSandbox(url) {
     encodeURIComponent,
     decodeURIComponent,
     React,
+    localStorage,
     document: dom.window.document,
     navigator: dom.window.navigator,
     HTMLElement: dom.window.HTMLElement,
@@ -141,8 +181,8 @@ function renderPage(page) {
     run(sandbox, file, fs.readFileSync(path.join(ROOT, file), "utf8"));
   }
   const pageSrc = stripMount(fs.readFileSync(path.join(ROOT, page.jsx), "utf8"));
-  if (pageSrc.includes("mountPage(")) {
-    throw new Error(`${page.jsx}: failed to strip mountPage()`);
+  if (pageSrc.includes("mountPage(") || pageSrc.includes("ReactDOM.createRoot(")) {
+    throw new Error(`${page.jsx}: failed to strip mount`);
   }
   run(sandbox, page.jsx, pageSrc);
   const Component = sandbox[page.component];
@@ -151,7 +191,7 @@ function renderPage(page) {
   }
   const html = renderToString(React.createElement(Component));
   if (!html.includes("<h1") || html.length < 500) {
-    throw new Error(`${page.jsx}: render looks empty (${html.length} bytes)`);
+    throw new Error(`${page.jsx} (${page.html}): render looks empty (${html.length} bytes)`);
   }
   if (/gohighlevel/i.test(html)) {
     throw new Error(`${page.jsx}: rendered HTML mentions GoHighLevel`);
@@ -194,6 +234,11 @@ function main() {
   let failed = false;
   for (const page of PAGES) {
     const filePath = path.join(ROOT, page.html);
+    if (!fs.existsSync(filePath)) {
+      console.error(`${page.html}: missing HTML shell`);
+      failed = true;
+      continue;
+    }
     const before = fs.readFileSync(filePath, "utf8");
     const inner = renderPage(page);
     const after = replaceRoot(before, inner);

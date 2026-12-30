@@ -6,7 +6,7 @@ function SitemapPage() {
       <PageHero
         kicker="Sitemap"
         title='Every page,<br/><span class="gradient-text">one screen.</span>'
-        sub="A complete index of every page on royaleagleweb.com — for both humans and search engines."
+        sub="A complete index of the pages on royaleagleweb.com, for people and for search engines. Start with web design if you need a website."
       />
       <section className="section">
         <div className="sitemap-grid">
@@ -40,4 +40,4 @@ function SitemapPage() {
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<SitemapPage/>);
+mountPage(<SitemapPage/>);

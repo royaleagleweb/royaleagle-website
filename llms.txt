@@ -9,7 +9,7 @@
 - Address: 4440 Inverrary Blvd, Lauderhill, FL 33319 (Fort Lauderdale area)
 - Founded: 2014
 - Founder: Roy Bachar
-- What we are: a small Royal Eagle Web. No invented headcount.
+- What we are: Royal Eagle Web. Websites for any business, plus AI and marketing. No invented headcount.
 
 ## Work we shipped (live sites)
 
@@ -27,15 +27,12 @@
 - [Services](https://royaleagleweb.com/services)
 - [AI services](https://royaleagleweb.com/ai-services) — set up, fix, improve, or move the assistant a business already uses
 - [AI consulting in Fort Lauderdale](https://royaleagleweb.com/ai-consulting-fort-lauderdale) — served from the Lauderhill office
-- [AI consulting in Miami](https://royaleagleweb.com/ai-consulting-miami) — served from the Lauderhill office, no Miami address
-- [AI consulting in Boca Raton](https://royaleagleweb.com/ai-consulting-boca-raton) — served from the Lauderhill office, no Boca address
 - [AI automation in Lauderhill](https://royaleagleweb.com/ai-automation-lauderhill) — we address, 4440 Inverrary Blvd
 - [Consulting](https://royaleagleweb.com/consulting) — fractional CMO, fractional CTO, and practical AI consulting
 - [Email marketing](https://royaleagleweb.com/email-marketing) — campaign strategy, lists, newsletters, and automated sequences
 - [Web design](https://royaleagleweb.com/web-design)
 - [WordPress](https://royaleagleweb.com/wordpress)
 - [Contractor websites](https://royaleagleweb.com/contractor-websites)
-- [Yacht websites](https://royaleagleweb.com/yacht-websites)
 - [About](https://royaleagleweb.com/about)
 - [Contact](https://royaleagleweb.com/contact)
 - [FAQ](https://royaleagleweb.com/faq)

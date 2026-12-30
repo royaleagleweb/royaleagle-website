@@ -2,6 +2,21 @@
 /home / 301
 /.well-known/llms.txt /llms.txt 200
 
+# Yacht websites are no longer a marketed service. Doctor Yachts stays a portfolio entry.
+/yacht-websites /web-design 301
+/yacht-websites/ /web-design 301
+/yacht-websites.html /web-design 301
+/yacht-website /web-design 301
+/yacht-website/ /web-design 301
+/marine-websites /web-design 301
+/marine-websites/ /web-design 301
+/yacht-web-design /web-design 301
+/yacht-web-design/ /web-design 301
+/ai-consulting-miami /ai-services 301
+/ai-consulting-miami/ /ai-services 301
+/ai-consulting-boca-raton /ai-services 301
+/ai-consulting-boca-raton/ /ai-services 301
+
 # Work duplicates
 /portfolio /work 301
 /portfolio/ /work 301

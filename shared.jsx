@@ -66,15 +66,13 @@ const SERVICE_MENU = [
   { t: "Web design", d: "A website that makes it easy to call or book.", h: "/web-design", tools: ["wordpress", "googleads"] },
   { t: "WordPress", d: "WordPress sites you can update, plus care after launch.", h: "/wordpress", tools: ["wordpress"] },
   { t: "Contractor websites", d: "Sites for construction, plumbing, and windows businesses.", h: "/contractor-websites", tools: ["wordpress", "googleads"] },
-  { t: "Yacht websites", d: "The same kind of site we built for Doctor Yachts.", h: "/yacht-websites", tools: ["wordpress"] },
   { t: "All services", d: "The full list of work we take on.", h: "/services", tools: ["wordpress", "gmail", "chatgpt"] },
 ];
 
 const AREA_MENU = [
   { t: "Lauderhill office", d: "4440 Inverrary Blvd. This is the only office.", h: "/locations" },
   { t: "Fort Lauderdale", d: "AI consulting for Fort Lauderdale, from Lauderhill.", h: "/ai-consulting-fort-lauderdale" },
-  { t: "Miami", d: "Same practice. No second Miami address.", h: "/ai-consulting-miami" },
-  { t: "Boca Raton", d: "AI consulting for Boca Raton businesses.", h: "/ai-consulting-boca-raton" },
+  { t: "AI services", d: "Miami, Boca Raton, Delray Beach, and Pompano Beach, from Lauderhill.", h: "/ai-services" },
   { t: "Lauderhill automation", d: "Everyday automations from the Lauderhill office.", h: "/ai-automation-lauderhill" },
 ];
 
@@ -82,7 +80,7 @@ const NAV_LINKS = [
   {
     t: "Services",
     h: "/services",
-    keys: ["services", "service", "consulting", "ai-services", "email-marketing", "web-design", "wordpress", "contractor-websites", "yacht-websites"],
+    keys: ["services", "service", "consulting", "ai-services", "email-marketing", "web-design", "wordpress", "contractor-websites"],
     menu: "services",
   },
   { t: "Real Work", h: "/work", keys: ["work", "case-studies", "portfolio"] },
@@ -265,8 +263,7 @@ function Footer() {
     { title: "Areas", links: [
       { t: "Lauderhill", h: "/locations" },
       { t: "Fort Lauderdale", h: "/ai-consulting-fort-lauderdale" },
-      { t: "Miami", h: "/ai-consulting-miami" },
-      { t: "Boca Raton", h: "/ai-consulting-boca-raton" },
+      { t: "AI services", h: "/ai-services" },
       { t: "Lauderhill automation", h: "/ai-automation-lauderhill" },
     ]},
     { title: "Company", links: [
