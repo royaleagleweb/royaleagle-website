@@ -1,0 +1,10 @@
+worker.js
+wrangler.jsonc
+scripts
+project
+chats
+.git
+.gitignore
+.assetsignore
+README.md
+INDEXNOW.md

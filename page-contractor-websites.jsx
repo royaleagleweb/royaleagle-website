@@ -13,7 +13,7 @@ const TRADE_FAQS = [
   },
   {
     q: "Are you a contractor marketing agency?",
-    a: "No. We are Royal Eagle Web that has built sites for trades. We do not invent storm-season statistics or run a national ads machine.",
+    a: "No. Royal Eagle Web has built sites for trades. We do not invent storm-season statistics or run a national ads machine.",
   },
 ];
 
@@ -23,7 +23,7 @@ function ContractorWebsitesPage() {
   React.useEffect(() => {
     applyPageSeo({
       title: "Contractor Website Design Florida | Royal Eagle",
-      description: "Contractor, plumber, and construction company websites from Royal Eagle Web in South Florida. Construction 95, Yellow Plumbing, Florida Impact Windows. Rated 5.0 on Google. 754-233-4037.",
+      description: "Contractor website that does not bring in calls? We build sites for construction, plumbing and windows businesses in South Florida. Lauderhill office.",
       canonical: "contractor-websites",
       keywords: "contractor website design florida, plumber website, construction company website, contractor website fort lauderdale",
       breadcrumbs: [
@@ -43,8 +43,9 @@ function ContractorWebsitesPage() {
     <PageShell active="contractor-websites">
       <PageHero
         kicker="Trades"
-        title='Contractor websites<br/><span class="gradient-text">in Florida.</span>'
-        sub={<>Construction, plumbing, and windows sites from Royal Eagle Web in South Florida — not a national contractor-marketing factory. 754-233-4037. <span className="re-hub-trail"><a href="/services">Services</a> · <a href="/wordpress">WordPress</a> · <a href="/yacht-websites">Yacht websites</a> · <a href="/case?s=florida-impact-windows">Florida Impact Windows</a> · <a href="/case?s=construction-95">Construction 95</a> · <a href="/work">Selected work</a></span></>}
+        title='Contractor websites that turn<br/><span class="gradient-text">searches into calls.</span>'
+        sub={<>A contractor site has to show the work, a phone that is easy to tap, and pages a person can finish between jobs. Construction, plumbing, and windows sites from Royal Eagle Web in South Florida. We also build websites for any other business. 754-233-4037. <span className="re-hub-trail"><a href="/web-design">Web design</a> · <a href="/wordpress">WordPress</a> · <a href="/case?s=florida-impact-windows">Florida Impact Windows</a> · <a href="/case?s=construction-95">Construction 95</a> · <a href="/work">Selected work</a></span></>}
+        actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation&topic=web" className="btn btn-gold">Schedule a Consultation</a></div>}
         tools={["wordpress", "googleads"]}
       />
 

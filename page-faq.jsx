@@ -14,8 +14,6 @@ function FAQItem({ q, a, open, onClick }) {
 
 function FAQPage() {
   const groups = [...new Set(FAQS.map(f => f.group))];
-  const [active, setActive] = React.useState(groups[0]);
-  const [open, setOpen] = React.useState(null);
   React.useEffect(() => {
     applyPageSeo({
       title: "FAQ | Common Questions | Royal Eagle",
@@ -29,27 +27,28 @@ function FAQPage() {
     <PageShell active="faq">
       <PageHero
         kicker="FAQ"
-        title='Common questions,<br/><span class="gradient-text">straight answers.</span>'
-        sub="Questions we hear most often — engagement, pricing, process, and whether AI belongs in the job."
+        title='Questions owners ask<br/><span class="gradient-text">before they hire us.</span>'
+        sub="If you need a website, a WordPress rebuild, or help with AI and marketing, these are the questions we hear most. Straight answers. No invented prices."
+        actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
       <section className="section faq-section">
-        <div className="faq-grid">
-          <aside className="faq-side">
-            <div className="bp-toc-h">Topics</div>
-            {groups.map(g => (
-              <button key={g} onClick={() => setActive(g)} className={`faq-side-btn ${active === g ? "is-active" : ""}`}>{g}</button>
-            ))}
-          </aside>
-          <div className="faq-list">
-            {FAQS.filter(f => f.group === active).map((f, i) => (
-              <FAQItem key={i} {...f} open={open === i} onClick={() => setOpen(open === i ? null : i)}/>
-            ))}
+        {groups.map(g => (
+          <div key={g} className="faq-group">
+            <h2 className="section-title">{g}</h2>
+            <div className="faq-list">
+              {FAQS.filter(f => f.group === g).map((f) => (
+                <div key={f.q} className="faq faq-open">
+                  <div className="faq-q"><span>{f.q}</span></div>
+                  <p className="faq-a">{f.a}</p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        ))}
       </section>
-      <CTA title="Still have a question?" sub="Send us a note — we answer every inquiry within one business day."/>
+      <CTA title="Still have a question?" sub="Schedule a consultation. We reply within one business day. The first conversation is free."/>
     </PageShell>
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<FAQPage/>);
+mountPage(<FAQPage/>);

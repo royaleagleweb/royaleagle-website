@@ -12,8 +12,8 @@ const AI_ENGINE_FAQS = [
 function AiServicesPage() {
   React.useEffect(() => {
     applyPageSeo({
-      title: "AI Services | Royal Eagle",
-      description: "Set up, fix, improve, or move the AI a South Florida business already uses. In person or online from Lauderhill. Est. 2014. Rated 5.0 on Google.",
+      title: "AI Services for Small Business, South Florida | Royal Eagle",
+      description: "AI assistant not connected to your inbox or calendar? We set up, fix, improve or move ChatGPT, Claude, Gemini, Grok or Copilot for South Florida.",
       canonical: "/ai-services",
       keywords: "ai services fort lauderdale, chatgpt setup, claude migration, business ai automation south florida",
       breadcrumbs: [
@@ -33,8 +33,8 @@ function AiServicesPage() {
     <PageShell active="ai-services">
       <PageHero
         kicker="AI services"
-        title='Set up. Fix.<br/><span class="gradient-text">Improve. Move.</span>'
-        sub={<>{AI_ANSWER} <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. Rated 5.0 on Google.</>}
+        title='Your AI assistant should be<br/><span class="gradient-text">doing more of your work.</span>'
+        sub={<>The problem is usually a half-setup: the assistant is open, but it is not connected to the inbox, the calendar, or the follow-up. {AI_ANSWER} We also build websites for any business. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>. Rated 5.0 on Google.</>}
         tools={["chatgpt", "claude", "grok", "gmail", "calendar"]}
         actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation&topic=ai" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
@@ -67,6 +67,16 @@ function AiServicesPage() {
 
       {typeof QuickCallbackBar === "function" ? <QuickCallbackBar source="ai-services" topic="AI consulting" /> : null}
       <AiServices lead={false}/>
+      <section className="section">
+        <div className="section-head">
+          <div className="kicker"><span className="kicker-dot"></span>Areas we serve</div>
+          <h2 className="section-title">South Florida, from one Lauderhill office.</h2>
+        </div>
+        <div className="kw-copy">
+          <p>The office is at 4440 Inverrary Blvd, Lauderhill. We meet in person or online. Fort Lauderdale has its own page. Miami, Boca Raton, Delray Beach, and Pompano Beach are served from the same office. There is no second address.</p>
+          <p><a href="/ai-consulting-fort-lauderdale">AI consulting in Fort Lauderdale</a> · <a href="/locations">Lauderhill office</a> · <a href="/web-design">Web design</a></p>
+        </div>
+      </section>
       <CTA sub="Tell us which assistant, and whether it needs a setup, a fix, an improvement, or a move. The first conversation is free. Rated 5.0 on Google."/>
     </PageShell>
   );

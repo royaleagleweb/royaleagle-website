@@ -11,7 +11,7 @@ const WP_FAQS = [
   },
   {
     q: "Do you maintain WordPress after launch?",
-    a: "Yes. Updates, backups, and small content edits. A WordPress site is not finished the day it goes live. Call 754-233-4037 if you want we on the hook for that.",
+    a: "Yes. Updates, backups, and small content edits. A WordPress site is not finished the day it goes live. Call 754-233-4037 if you want us on the hook for that.",
   },
   {
     q: "Are you in Fort Lauderdale?",
@@ -23,7 +23,7 @@ function WordpressPage() {
   React.useEffect(() => {
     applyPageSeo({
       title: "WordPress Web Design Fort Lauderdale | Royal Eagle",
-      description: "WordPress and Elementor sites from Royal Eagle Web. Build and maintenance. 4440 Inverrary Blvd, Lauderhill. Rated 5.0 on Google. 754-233-4037.",
+      description: "WordPress site hard to update, or nobody keeping it maintained? We build WordPress and Elementor sites you can edit, plus care after launch. Lauderhill.",
       canonical: "wordpress",
       keywords: "wordpress web design fort lauderdale, wordpress developer fort lauderdale, elementor, wordpress maintenance",
       breadcrumbs: [
@@ -43,8 +43,8 @@ function WordpressPage() {
     <PageShell active="wordpress">
       <PageHero
         kicker="WordPress"
-        title='WordPress web design<br/><span class="gradient-text">in Fort Lauderdale.</span>'
-        sub={<>We build and maintain WordPress and Elementor sites. We are at 4440 Inverrary Blvd in Lauderhill. 754-233-4037.</>}
+        title='A WordPress site you can<br/><span class="gradient-text">actually update.</span>'
+        sub={<>We build and maintain WordPress and Elementor sites for any business. You should be able to change a page without breaking the layout. We are at 4440 Inverrary Blvd in Lauderhill. 754-233-4037.</>}
         tools={["wordpress", "googleads"]}
         actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation&topic=web" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
@@ -87,8 +87,8 @@ function WordpressPage() {
         </div>
         <div className="kw-copy">
           <p>A WordPress site is not done at launch. Core, themes, and plugins need updates. Backups need to exist. Someone has to notice when a form stops sending.</p>
-          <p>We offer that as ongoing care — a monthly conversation with we, not a productized factory. Small content edits are part of it. Larger work gets scoped.</p>
-          <p><a href="/service?s=maintenance">Maintenance</a> · <a href="/service?s=wordpress-elementor">WordPress / Elementor</a> · <a href="/work">Selected work</a></p>
+          <p>We offer that as ongoing care — a monthly conversation with us, not a productized factory. Small content edits are part of it. Larger work gets scoped.</p>
+          <p><a href="/wordpress">WordPress care</a> · <a href="/work">Selected work</a> · <a href="/web-design">Web design</a></p>
         </div>
       </section>
 

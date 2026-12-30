@@ -72,7 +72,7 @@ function CaseDetail() {
           </div>
           <div className="case-prose">
             <p>{cs.summary} Roy built it. We don't publish traffic percentages, conversion lifts, or LCP scores we can't show you.</p>
-            <p>If you want the same kind of site for your business, call 754-233-4037 or send a note. Roy answers.</p>
+            <p>If you want a website for your business, call 754-233-4037 or schedule a consultation. We build websites for any business. This page is a portfolio entry, not a niche service pitch.</p>
           </div>
         </div>
       </section>
@@ -99,4 +99,4 @@ function CaseDetail() {
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<CaseDetail/>);
+mountPage(<CaseDetail/>);

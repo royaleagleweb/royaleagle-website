@@ -96,7 +96,7 @@ function HeroSlide() {
     <section className="rx-slide rx-hero" id="hero" aria-labelledby="hero-title">
       <div className="rx-copy">
         <h1 id="hero-title">Let AI handle the busywork so you can run your business.</h1>
-        <p className="rx-lead">We set up automations, custom plugins, and AI tools like Grok, Claude, and ChatGPT to solve what slows you down—plus marketing and websites that bring in customers.</p>
+        <p className="rx-lead">Put AI to work in your South Florida business: automations, custom plugins, ChatGPT, Claude and Grok setup, email marketing and websites. We build websites for any business. Lauderhill, FL. <a href="/web-design">Web design in Fort Lauderdale</a> · <a href="/wordpress">WordPress</a> · <a href="/ai-services">AI services</a> · <a href="/work">Selected work</a> · <a href="/locations">Lauderhill office</a></p>
         <div className="rx-actions">
           <a href="#talk" className="rx-cta" data-cta="hero">Schedule a Consultation</a>
         </div>
@@ -212,7 +212,7 @@ function WorkSlide() {
       <div className="rx-frames" onMouseMove={onMove} onMouseLeave={() => setTilt({ x: 0, y: 0 })}>
         <figure className="rx-frame is-back" style={{ transform: `perspective(1200px) rotateY(${-16 + tilt.x * 0.3}deg) rotateX(${5 + tilt.y * 0.3}deg)` }}>
           <div className="rx-chrome"><span></span><em>{hostOf(prev.url)}</em></div>
-          <img src={prev.shot} alt="" width="1200" height="750"/>
+          <img src={prev.shot} alt={`${prev.brand} website`} width="1200" height="750" loading="lazy"/>
         </figure>
         <figure className="rx-frame is-front" key={cs.slug} style={{ transform: `perspective(1200px) rotateY(${-10 + tilt.x}deg) rotateX(${4 + tilt.y}deg)` }}>
           <div className="rx-chrome"><span></span><em>{hostOf(cs.url)}</em></div>
@@ -418,12 +418,11 @@ function HomePage() {
 
   React.useEffect(() => {
     applyPageSeo({
-      title: "Web Design in Fort Lauderdale, FL | Royal Eagle Web Design & Marketing",
-      description: "Royal Eagle Web helps South Florida businesses with AI, marketing, and websites. Est. 2014. Rated 5.0 on Google.",
+      title: "AI Consulting & Web Design, Fort Lauderdale | Royal Eagle",
+      description: "Put AI to work in your South Florida business: automations, custom plugins, ChatGPT, Claude and Grok setup, email marketing and websites. Lauderhill, FL.",
       canonical: "/",
-      keywords: "web design fort lauderdale, wordpress fort lauderdale, royal eagle",
+      keywords: "ai consulting fort lauderdale, web design fort lauderdale, ai automation south florida",
       breadcrumbs: [{ name: "Home" }],
-      faq: AI_FAQS,
     });
   }, []);
 

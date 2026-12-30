@@ -8,7 +8,7 @@ const CONSULTING_FAQS = [
   },
   {
     q: "Who does the work?",
-    a: "Roy Bachar. When a project needs extra hands, we bring in specialists and say so. We are still the same practice, at 4440 Inverrary Blvd in Lauderhill, since 2014.",
+    a: "Roy Bachar is the person you talk to. The work is hands-on, from the first call through launch. The office is at 4440 Inverrary Blvd in Lauderhill, since 2014.",
   },
   {
     q: "Do you publish a price?",
@@ -27,8 +27,8 @@ const CONSULTING_FAQS = [
 function ConsultingPage() {
   React.useEffect(() => {
     applyPageSeo({
-      title: "Fractional CMO, CTO & AI Consulting | Royal Eagle",
-      description: "Fractional CMO, CTO, and AI consulting from Royal Eagle Web at 4440 Inverrary Blvd, Lauderhill. Rated 5.0 on Google. 754-233-4037.",
+      title: "Fractional CMO & Fractional CTO, South Florida | Royal Eagle",
+      description: "Need marketing or tech leadership without a full-time hire? Fractional CMO and CTO support from Roy Bachar, plus practical AI advice. Lauderhill, FL.",
       canonical: "consulting",
       keywords: "fractional cmo fort lauderdale, fractional cto, ai consulting small business, marketing consulting south florida",
       breadcrumbs: [
@@ -48,8 +48,8 @@ function ConsultingPage() {
     <PageShell active="consulting">
       <PageHero
         kicker="Consulting"
-        title='Fractional CMO, CTO,<br/><span class="gradient-text">and practical AI.</span>'
-        sub={<>Royal Eagle Web, since 2014. Book a free consultation. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>.</>}
+        title='Marketing and tech decisions piling up,<br/><span class="gradient-text">with no one senior to own them?</span>'
+        sub={<>You need a person in the marketing seat, the technical seat, or both, without a full-time hire. Royal Eagle Web, since 2014. We still build websites for any business. The first conversation is free. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>.</>}
         tools={["hubspot", "salesforce", "googleads"]}
         actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a></div>}
       />

@@ -48,7 +48,7 @@ function ServiceFinder() {
     {
       key: 'scale',
       q: "How big is the project, roughly?",
-      sub: "A rough sense of scale helps us match you with we and a realistic timeline. No commitment — just orientation.",
+      sub: "A rough sense of scale helps us match the work and a realistic timeline. No commitment — just orientation.",
       options: [
         { id: 'small', t: 'Small / single-page', d: 'Landing page or quick refresh', emoji: '🌱', icon: 'dollar1' },
         { id: 'medium', t: 'Standard marketing site', d: '5 – 15 pages, brand-driven', emoji: '🪴', icon: 'dollar2' },
@@ -75,6 +75,14 @@ function ServiceFinder() {
   };
   const rec = RECS[answers.goal] || RECS.unsure;
   const recSvc = SERVICES.find(s => s.slug === rec.slug) || SERVICES[0];
+  const recHref = ({
+    "website-builds": "/web-design",
+    "wordpress-elementor": "/wordpress",
+    ppc: "/consulting",
+    ecommerce: "/web-design",
+    "ai-strategy": "/ai-services",
+    marketing: "/consulting",
+  })[recSvc.slug] || "/services";
 
   const pick = (key, value) => {
     setAnswers(a => ({ ...a, [key]: value }));
@@ -97,7 +105,7 @@ function ServiceFinder() {
           <p className="sf-success-p">We've got your brief. Based on your answers we think <strong>{recSvc.title}</strong> is your best fit.</p>
           <p className="sf-success-p sf-success-p-quiet">Roy will reach out within one business day. In the meantime — feel free to read up on what's coming, or call 754-233-4037.</p>
           <div className="sf-success-actions">
-            <a href={`/service?s=${recSvc.slug}`} className="btn btn-gold">Read about {recSvc.title} →</a>
+            <a href={recHref} className="btn btn-gold">Read about {recSvc.title} →</a>
             <a href="tel:+17542334037" className="btn btn-ghost">Or call now: 754-233-4037</a>
           </div>
         </div>
@@ -200,10 +208,9 @@ function ComparisonTable() {
     { f: "Time to start", h: "2 – 4 months hiring cycle", fl: "1 – 2 weeks", us: "First call this week" },
     { f: "First-year commitment", h: "Full-time salary + benefits", fl: "Project-by-project", us: "Quoted to scope, milestone-billed" },
     { f: "Specialist breadth", h: "1 – 2 disciplines", fl: "Usually one", us: "Design · Eng · Paid · AI" },
-    { f: "Who does the work", h: "Whoever you hired", fl: "Coin-flip", us: "Roy — plus specialists he names" },
+    { f: "Who does the work", h: "Whoever you hired", fl: "Coin-flip", us: "Roy Bachar, hands-on" },
     { f: "If someone is out", h: "Project stops", fl: "Project stops", us: "You still have Roy's number" },
     { f: "If it isn't a fit", h: "Internal HR problem", fl: "Best effort", us: "We'll say so up front" },
-    { f: "30-day money-back guarantee", h: "—", fl: "—", us: "✓ Standard" },
   ];
   return (
     <section className="section comp-section">

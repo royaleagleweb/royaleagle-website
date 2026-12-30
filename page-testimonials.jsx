@@ -6,7 +6,7 @@ function TestimonialsPage() {
       <PageHero
         kicker="Client feedback"
         title='What people wrote<br/>on <span class="gradient-text">Google.</span>'
-        sub="Short excerpts from the Google Business profile. Read the originals yourself — we don't invent testimonials."
+        sub="If you want to know how the work feels, read the Google reviews. These are short excerpts from the Google Business profile. Rated 5.0 on Google. We do not invent testimonials."
       />
       <section className="section">
         <div className="testi-stats">
@@ -33,9 +33,9 @@ function TestimonialsPage() {
           <a href="https://share.google/1081gc2LSDc6FXpcZ" target="_blank" rel="noopener" className="btn btn-gold">Read reviews on Google →</a>
         </p>
       </section>
-      <CTA/>
+      <CTA title="Ready to talk?" sub="Schedule a consultation. The first conversation is free."/>
     </PageShell>
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<TestimonialsPage/>);
+mountPage(<TestimonialsPage/>);

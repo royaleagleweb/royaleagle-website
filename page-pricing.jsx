@@ -29,8 +29,6 @@ function Pricing() {
         ))}
       </div>
       <div className="price-note">
-        <span>30-day money-back guarantee</span>
-        <span className="dot-sep">·</span>
         <span>Cancel anytime</span>
         <span className="dot-sep">·</span>
         <span>Volume discounts at 5+ sites</span>
@@ -42,12 +40,12 @@ function Pricing() {
 function FAQ() {
   const [open, setOpen] = React.useState(0);
   const qs = [
-    { q: "Do you really offer unlimited Help Desk Support?", a: "Yes — once you're on a Professional or Enterprise plan, you can submit unlimited tasks. Each task is capped at ~30 minutes, but there's no limit on the number of tasks per month." },
-    { q: "Can multiple websites share one plan?", a: "Each domain requires its own plan. If you have 5+ sites, book a call — we'll put together a multi-site bundle." },
-    { q: "What if a task takes more than 30 minutes?", a: "Larger tasks are scoped separately. Most things you'd want — content edits, plugin tweaks, layout changes — fit comfortably inside the 30-minute window." },
+    { q: "Do you publish a monthly price?", a: "No. Care plans are custom-quoted. The first conversation is free. Call 754-233-4037." },
+    { q: "Can multiple websites share one plan?", a: "Each site is its own job. If you have more than one site, say so on the call and we will quote the work." },
+    { q: "What if a task is larger than a small edit?", a: "Larger work is scoped separately. Small content edits, plugin tweaks, and layout changes are the usual care work." },
     { q: "What are your hours and response times?", a: "Mon–Fri, 9am–6pm ET. We answer the phone. Most notes get a same-day or next-business-day reply." },
-    { q: "How does onboarding work?", a: "You'll receive a welcome email with secure credential-collection. Once we have access, your plan is fully implemented within 24–48 hours — backups verified, monitoring connected, updates applied." },
-    { q: "Do you support WooCommerce?", a: "Absolutely. E-commerce sites require Professional or Enterprise plans because they need additional resources to keep fast, secure, and at 100% uptime." },
+    { q: "How does onboarding work?", a: "You send the access we need. We confirm backups, updates, and how to reach us. Timing depends on the site." },
+    { q: "Do you support WooCommerce?", a: "Yes, when the store is on WordPress. We will say on the call what care that site needs." },
   ];
   return (
     <section className="section">
@@ -72,8 +70,9 @@ function PricingPage() {
     <PageShell active="pricing">
       <PageHero
         kicker="Plans & pricing"
-        title='Fully managed,<br/><span class="gradient-text">flat monthly fee.</span>'
-        sub="Pick a plan, ship the work, sleep at night. Every engagement is quoted to your scope — talk to us for a tailored proposal."
+        title='If the site needs care after launch,<br/><span class="gradient-text">we can stay on it.</span>'
+        sub="Updates, backups, and small edits. Every engagement is custom-quoted. We do not publish a monthly price. The first conversation is free."
+        actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
       <Pricing/>
       <FAQ/>
@@ -82,4 +81,4 @@ function PricingPage() {
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<PricingPage/>);
+mountPage(<PricingPage/>);

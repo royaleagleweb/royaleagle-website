@@ -5,7 +5,7 @@ const LEGAL_PAGES = {
     title: "Privacy Policy",
     eyebrow: "Effective May 25, 2026",
     sections: [
-      { h: "Who we are", p: "Royal Eagle Web Design & Marketing LLC operates royaleagleweb.com and provides web design, marketing, and AI consulting services to clients in the United States and abroad. We are headquartered at 4440 Inverrary Blvd, Fort Lauderdale, FL 33319, and can be contacted at privacy@royaleagleweb.com." },
+      { h: "Who we are", p: "Royal Eagle Web Design & Marketing operates royaleagleweb.com and provides web design, marketing, and AI consulting services. The office is at 4440 Inverrary Blvd, Lauderhill, FL 33319. Contact roy@royaleagleweb.com or 754-233-4037." },
       { h: "What we collect", p: "We collect information you provide directly — name, email address, phone number, and company information you submit through forms on our website. We also collect anonymized analytics data including page views, referral source, device type, and approximate location (city level), through Google Analytics 4 and Plausible Analytics. When you contact us by phone or email, we retain that correspondence for the duration of our engagement plus seven years for tax and contractual recordkeeping." },
       { h: "How we use it", p: "We use the information you provide to respond to inquiries, deliver services we've agreed to, send transactional and project-related communications, and (with your explicit opt-in) send periodic newsletter content about web design and marketing topics. We do not sell, rent, or trade personal information to third parties under any circumstance." },
       { h: "Cookies and tracking", p: "Our site uses functional cookies necessary for the site to operate, and analytics cookies which you can opt out of via the cookie banner. We do not deploy advertising cookies or third-party pixels on royaleagleweb.com itself. Sites we build for clients may use different cookie configurations as directed by those clients." },
@@ -103,4 +103,4 @@ function LegalPage() {
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<LegalPage/>);
+mountPage(<LegalPage/>);

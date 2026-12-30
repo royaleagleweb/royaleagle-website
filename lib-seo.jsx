@@ -102,7 +102,7 @@ const LOCAL_BUSINESS_LD = {
   url: SITE.domain,
   logo: SITE.domain + "/logo.png",
   image: SITE.defaultOgImage,
-  description: "Hands-on web design, web development, marketing, and AI services for South Florida businesses. Fort Lauderdale–area practice in Lauderhill, founded 2014.",
+  description: "AI consulting, automations, email marketing, fractional CMO and CTO support, and websites for any business. Office in Lauderhill, founded 2014.",
   telephone: SITE.phone,
   email: SITE.email,
   foundingDate: SITE.founded,

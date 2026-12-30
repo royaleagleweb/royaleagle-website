@@ -95,8 +95,8 @@ function ContactForm() {
       <div className="contact-fold-grid">
         <div className="contact-fold-copy">
           <p className="page-hero-kicker">Start a project</p>
-          <h1 id="contact-title" className="page-hero-title">Book a conversation.<br/><span className="gradient-text">We answer.</span></h1>
-          <p className="page-hero-sub">One short form or a phone call. The first conversation is free. Mon–Fri, 9am–6pm ET.</p>
+          <h1 id="contact-title" className="page-hero-title">Tell us what's slowing<br/><span className="gradient-text">your business down.</span></h1>
+          <p className="page-hero-sub">Call or text 754-233-4037 or send a brief. 4440 Inverrary Blvd, Lauderhill, FL. The first conversation is free. We reply within one business day.</p>
           <div className="contact-direct">
             <a href="tel:+17542334037" data-cta="call">Call 754-233-4037</a>
             <a href="sms:+17542334037" data-cta="text">Text 754-233-4037</a>
@@ -192,6 +192,14 @@ function ContactForm() {
 }
 
 function ContactPage() {
+  React.useEffect(() => {
+    applyPageSeo({
+      title: "Contact Royal Eagle Web | Lauderhill, FL",
+      description: "Tell us what is slowing your business down. Call or text 754-233-4037 or send a brief. 4440 Inverrary Blvd, Lauderhill, FL. Reply within one business day.",
+      canonical: "contact",
+      breadcrumbs: [{ name: "Home", url: "/" }, { name: "Contact" }],
+    });
+  }, []);
   return (
     <PageShell active="contact">
       <ContactForm/>
@@ -200,19 +208,15 @@ function ContactPage() {
           <div className="contact-map-card">
             <div className="kicker"><span className="kicker-dot"></span>Find us</div>
             <h2 className="section-title">4440 Inverrary Blvd<br/><span className="gradient-text">Lauderhill, FL.</span></h2>
-            <p className="contact-map-p">Our office sits on the south side of Inverrary, about eight minutes from the Sawgrass Expressway and twenty from downtown Fort Lauderdale. Drop in for a meeting — we have coffee that's actually good.</p>
+            <p className="contact-map-p">Our office is at 4440 Inverrary Blvd in Lauderhill, about eight minutes from the Sawgrass Expressway and twenty from downtown Fort Lauderdale. Call first if you want to meet in person.</p>
             <div className="contact-map-meta">
               <div>
                 <div className="cm-label">Hours</div>
                 <div className="cm-val cm-val-sm">Mon – Fri · 9am – 6pm ET</div>
               </div>
               <div>
-                <div className="cm-label">Parking</div>
-                <div className="cm-val cm-val-sm">Free, on-site</div>
-              </div>
-              <div>
-                <div className="cm-label">Nearest exit</div>
-                <div className="cm-val cm-val-sm">FL Turnpike, Commercial Blvd</div>
+                <div className="cm-label">Phone</div>
+                <div className="cm-val cm-val-sm">Call or text 754-233-4037</div>
               </div>
             </div>
             <a href="https://share.google/idV4zjUrBGsrRtZ19" target="_blank" rel="noopener" className="btn btn-gold">
@@ -241,4 +245,4 @@ function ContactPage() {
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<ContactPage/>);
+mountPage(<ContactPage/>);

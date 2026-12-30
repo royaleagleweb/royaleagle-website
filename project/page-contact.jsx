@@ -24,10 +24,6 @@ function ContactForm() {
               <div className="cm-val">Sat – Thu · 8am – 5pm ET</div>
             </div>
           </div>
-          <div className="contact-guarantee">
-            <span className="kicker-dot"></span>
-            <span>30-day money-back guarantee on every plan</span>
-          </div>
         </div>
         <form className="contact-form" onSubmit={e => { e.preventDefault(); setSubmitted(true); }}>
           {submitted ? (

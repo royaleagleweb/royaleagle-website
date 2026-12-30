@@ -10,8 +10,8 @@ const EMAIL_FAQS = [
 function EmailMarketingPage() {
   React.useEffect(() => {
     applyPageSeo({
-      title: "Email Marketing | Royal Eagle",
-      description: "Email campaigns, lists, newsletters, and sequences from Royal Eagle Web at 4440 Inverrary Blvd, Lauderhill. Rated 5.0 on Google. 754-233-4037.",
+      title: "Email Marketing Services, South Florida | Royal Eagle",
+      description: "No follow-up after a lead comes in? We plan email campaigns, build your list and set up simple sequences. No purchased lists. Lauderhill, South Florida.",
       canonical: "/email-marketing",
       keywords: "email marketing fort lauderdale, newsletter campaigns, email sequences south florida",
       breadcrumbs: [
@@ -32,8 +32,8 @@ function EmailMarketingPage() {
     <PageShell active="email-marketing">
       <PageHero
         kicker="Email marketing"
-        title='Email that goes to<br/><span class="gradient-text">people who asked.</span>'
-        sub={<>Campaigns, lists, and sequences from our Lauderhill office. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>.</>}
+        title='Leads come in and<br/><span class="gradient-text">nobody follows up?</span>'
+        sub={<>The problem is a list that sits unused, or mail that never gets a follow-up. We write campaigns, lists, and sequences from our Lauderhill office, only to people who asked. <a href="tel:+17542334037" className="nowrap">754-233-4037</a>.</>}
         tools={["gmail", "constantcontact", "hubspot", "salesforce"]}
         actions={<div className="re-hero-ctas"><a href="/contact?interest=consultation&topic=email" className="btn btn-gold">Schedule a Consultation</a></div>}
       />
