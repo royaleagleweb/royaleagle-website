@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Concept 1 — Bold editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;1,9..144,520&family=Inter:wght@400;500;600&display=swap"/>
+<style>
+:root { --ink:#141414; --blue:#0A5CFF; --paper:#f4f1ea; --line:rgba(20,20,20,.14); }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:Inter,system-ui,sans-serif; }
+a { color:inherit; }
+.bar { display:flex; justify-content:space-between; align-items:center; padding:22px 40px; }
+.mark { font-weight:600; letter-spacing:.14em; font-size:12px; text-transform:uppercase; }
+.bar a.cta { background:var(--blue); color:#fff; text-decoration:none; padding:12px 16px; border-radius:999px; font-size:14px; }
+.hero { display:grid; grid-template-columns:1.15fr .85fr; gap:28px; padding:12px 40px 48px; align-items:end; }
+h1 { font-family:Fraunces,Georgia,serif; font-weight:520; font-size:clamp(64px,7vw,108px); line-height:.88; letter-spacing:-.035em; margin:0; }
+h1 em { font-style:italic; color:var(--blue); }
+.lede { max-width:42ch; font-size:18px; line-height:1.5; margin:22px 0 0; }
+.actions { display:flex; gap:16px; align-items:center; margin-top:28px; }
+.actions .cta { background:var(--ink); color:#fff; text-decoration:none; padding:14px 18px; border-radius:999px; }
+.actions span { font-size:14px; }
+.shot { margin:0; }
+.shot img { width:100%; height:520px; object-fit:cover; object-position:top; display:block; }
+.shot figcaption { font-size:12px; margin-top:8px; letter-spacing:.04em; }
+.services { display:grid; grid-template-columns:.7fr 1.3fr; gap:40px; padding:64px 40px; border-top:1px solid var(--line); }
+.k { font-size:12px; letter-spacing:.16em; text-transform:uppercase; margin:0 0 12px; }
+.services h2 { font-family:Fraunces,Georgia,serif; font-size:48px; line-height:.95; margin:0; font-weight:520; }
+ol { list-style:none; margin:0; padding:0; }
+ol li { display:grid; grid-template-columns:64px 1fr 1.2fr; gap:12px; padding:18px 0; border-top:1px solid var(--line); }
+ol strong { font-size:18px; }
+ol p { margin:4px 0 0; color:#3a3a3a; }
+.work { display:grid; grid-template-columns:1.4fr .8fr; gap:16px; padding:0 40px 72px; }
+.work figure { margin:0; }
+.work img { width:100%; height:360px; object-fit:cover; object-position:top; display:block; }
+.work figcaption { margin-top:8px; font-size:14px; }
+.band { margin:0 40px 48px; background:var(--ink); color:#fff; padding:48px; display:flex; justify-content:space-between; align-items:end; gap:24px; }
+.band h2 { font-family:Fraunces,Georgia,serif; font-weight:520; font-size:56px; line-height:.95; margin:0; }
+.band a { background:#fff; color:#141414; text-decoration:none; padding:14px 18px; border-radius:999px; }
+@media (max-width:800px) {
+  .bar,.hero,.services,.work { padding-left:20px; padding-right:20px; }
+  .hero,.services,.work,.band { display:block; }
+  .shot img,.work img { height:220px; }
+  h1 { font-size:52px; }
+  .band { margin:0 20px 32px; }
+  ol li { grid-template-columns:40px 1fr; }
+  ol p { grid-column:2; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="mark">Royal Eagle Web</div>
+  <a class="cta" href="/contact?interest=consultation">Schedule a Consultation</a>
+</header>
+<section class="hero">
+  <div>
+    <h1>AI and business solutions that <em>grow</em> your company.</h1>
+    <p class="lede">A Fort Lauderdale studio, since 2014. AI automation, growth strategy, and fractional CMO/CTO leadership, plus the websites to back it up. Rated 5.0 on Google.</p>
+    <div class="actions">
+      <a class="cta" href="/contact?interest=consultation">Schedule a Consultation</a>
+      <span>754-233-4037</span>
+    </div>
+  </div>
+  <figure class="shot">
+    <img src="../work/doctor-yachts.png" alt="Doctor Yachts live website"/>
+    <figcaption>Doctor Yachts — live site</figcaption>
+  </figure>
+</section>
+<section class="services">
+  <div>
+    <p class="k">What we do</p>
+    <h2>Five ways to hire the studio.</h2>
+  </div>
+  <ol>
+    <li><span>01</span><div><strong>AI consulting &amp; automations</strong><p>Set up, fix, improve, or move the assistant you already use.</p></div></li>
+    <li><span>02</span><div><strong>Fractional CMO / CTO</strong><p>Part-time marketing and technical leadership.</p></div></li>
+    <li><span>03</span><div><strong>Marketing &amp; growth</strong><p>Local SEO, search, and paid ads oversight when that is the right spend.</p></div></li>
+    <li><span>04</span><div><strong>Web design &amp; development</strong><p>WordPress and custom sites from the Lauderhill studio.</p></div></li>
+    <li><span>05</span><div><strong>Email marketing</strong><p>Campaigns, lists, newsletters, and simple sequences.</p></div></li>
+  </ol>
+</section>
+<section class="work">
+  <figure>
+    <img src="../work/florida-impact.png" alt="Florida Impact Windows live website"/>
+    <figcaption>Florida Impact Windows &amp; Doors — Hollywood, FL</figcaption>
+  </figure>
+  <figure>
+    <img src="../work/construction-95.png" alt="Construction 95 live website"/>
+    <figcaption>Construction 95 — South Florida</figcaption>
+  </figure>
+</section>
+<section class="band">
+  <h2>The first conversation is free.</h2>
+  <a href="/contact?interest=consultation">Schedule a Consultation</a>
+</section>
+</body>
+</html>

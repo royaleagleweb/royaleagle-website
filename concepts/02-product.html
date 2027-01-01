@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Concept 2 — Dark-to-blue AI product</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@450;560;680&family=Inter:wght@400;500&display=swap"/>
+<style>
+* { box-sizing:border-box; }
+body { margin:0; color:#f4f7ff; font-family:Inter,system-ui,sans-serif; background:#070b16; }
+a { color:inherit; }
+.nav { display:flex; justify-content:space-between; align-items:center; padding:20px 36px; }
+.nav a.btn { background:#fff; color:#07122e; text-decoration:none; padding:12px 16px; border-radius:12px; font-weight:600; }
+.hero { position:relative; padding:28px 36px 64px; background:radial-gradient(700px 420px at 70% 20%, rgba(80,140,255,.55), transparent 60%), radial-gradient(500px 300px at 20% 80%, rgba(10,40,140,.8), transparent 55%), linear-gradient(160deg,#070b16,#0A2A8A 70%, #1a6bff); overflow:hidden; }
+h1 { font-family:Outfit,sans-serif; font-weight:560; font-size:clamp(48px,5.6vw,78px); letter-spacing:-.045em; line-height:.96; margin:0; max-width:12em; }
+.sub { max-width:46ch; line-height:1.55; color:#d7e3ff; }
+.row { display:flex; gap:12px; align-items:center; margin-top:22px; }
+.row .btn { background:#fff; color:#07122e; text-decoration:none; padding:14px 18px; border-radius:12px; font-weight:650; }
+.flow { margin-top:42px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; position:relative; }
+.flow::before { content:""; position:absolute; left:8%; right:8%; top:36px; height:2px; background:linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); }
+.dot { position:absolute; top:31px; width:12px; height:12px; border-radius:50%; background:#fff; box-shadow:0 0 16px #fff; animation:run 4.5s linear infinite; }
+@keyframes run { from { left:8%; } to { left:88%; } }
+.glass { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.28); backdrop-filter:blur(10px); border-radius:18px; padding:18px 16px 16px; min-height:140px; }
+.glass b { display:block; font-family:Outfit,sans-serif; font-size:20px; margin:18px 0 6px; }
+.glass span { font-size:13px; color:#d5e2ff; }
+.n { width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:#fff; color:#0A2A8A; font-weight:700; font-size:13px; }
+.sec { padding:64px 36px; }
+.sec h2 { font-family:Outfit,sans-serif; font-size:40px; letter-spacing:-.03em; margin:0 0 18px; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.card { border:1px solid rgba(255,255,255,.16); border-radius:16px; padding:18px; background:#0d1424; }
+.card strong { display:block; margin-bottom:6px; }
+.card p { margin:0; color:#c5d2ea; font-size:14px; line-height:1.45; }
+.cta { margin:0 36px 48px; border-radius:24px; padding:40px; background:linear-gradient(120deg,#0A5CFF,#7aa6ff); color:#07122e; display:flex; justify-content:space-between; align-items:center; }
+.cta h2 { font-family:Outfit,sans-serif; margin:0; font-size:36px; }
+.cta a { background:#07122e; color:#fff; text-decoration:none; padding:14px 16px; border-radius:12px; }
+@media (prefers-reduced-motion:reduce) { .dot { animation:none; left:50%; } }
+@media (max-width:800px) {
+  .hero,.sec { padding-left:20px; padding-right:20px; }
+  .flow,.grid { grid-template-columns:1fr; }
+  .flow::before,.dot { display:none; }
+  .cta { margin:0 20px 32px; display:block; }
+}
+</style>
+</head>
+<body>
+<nav class="nav"><strong>Royal Eagle</strong><a class="btn" href="/contact?interest=consultation">Schedule a Consultation</a></nav>
+<section class="hero">
+  <p style="letter-spacing:.14em;text-transform:uppercase;font-size:12px;">Est. 2014 · Rated 5.0 on Google</p>
+  <h1>AI and business solutions that grow your company.</h1>
+  <p class="sub">The assistant you already use, connected to the work you already do. Fort Lauderdale studio. 754-233-4037.</p>
+  <div class="row"><a class="btn" href="/contact?interest=consultation">Schedule a Consultation</a><a href="/work">See our work</a></div>
+  <div class="flow" aria-label="How a lead can move">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="glass"><span class="n">1</span><b>A form</b><span>Someone asks.</span></div>
+    <div class="glass"><span class="n">2</span><b>The assistant</b><span>ChatGPT, Claude, Gemini, Grok, or Copilot.</span></div>
+    <div class="glass"><span class="n">3</span><b>A next step</b><span>Follow-up, without a product we sell.</span></div>
+    <div class="glass"><span class="n">4</span><b>A booked call</b><span>A person can take it.</span></div>
+  </div>
+</section>
+<section class="sec">
+  <h2>What the studio actually does.</h2>
+  <div class="grid">
+    <article class="card"><strong>AI consulting</strong><p>Set up, fix, improve, or move the assistant on your accounts.</p></article>
+    <article class="card"><strong>Fractional CMO / CTO</strong><p>Part-time leadership for marketing and the technical seat.</p></article>
+    <article class="card"><strong>Marketing &amp; growth</strong><p>Local SEO, search, and ads oversight when paid is the right spend.</p></article>
+    <article class="card"><strong>Email marketing</strong><p>Lists, newsletters, sequences, and a report of opens and clicks.</p></article>
+    <article class="card"><strong>Web design</strong><p>WordPress and custom sites from Lauderhill, since 2014.</p></article>
+    <article class="card"><strong>Selected work</strong><p>Doctor Yachts, Florida Impact, Construction 95, Yellow Plumbing, and two funding sites.</p></article>
+  </div>
+</section>
+<section class="cta">
+  <h2>The first conversation is free.</h2>
+  <a href="/contact?interest=consultation">Schedule a Consultation</a>
+</section>
+</body>
+</html>
